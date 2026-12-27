@@ -1,0 +1,67 @@
+# jisu.log (@quo77a) 퍼스널 브랜드 가이드
+
+AI가 매끈하고 획일적인 화면과 도식을 쏟아내는 시대에, **호기심 많은 엔지니어가 직접 만년필로 그리고 머스타드 형광펜으로 밑줄 그은 스케치북 감성**으로 차별화하기 위한 공식 디자인 시스템입니다. 블로그(`jisu.log`), LinkedIn 카드, 발표 자료, 기술 다이어그램 모두 이 규칙을 따릅니다.
+
+---
+
+## 1. 브랜드 슬로건 & 페르소나
+
+- **헤드라인**: `"Hi, I'm just a curious animal in the IT world"`
+- **캐릭터 시그니처**: 동그란 안경을 쓴 흑백 잉크 펜화 쿼카 (`@quo77a`)
+- **핵심 인상**: 어렵고 추상적인 인프라·AI·보안 원리를 한 겹 아래까지 파고들어 손그림 노트로 명쾌하게 풀어주는 엔지니어
+
+---
+
+## 2. 컬러 & 노트 질감 토큰
+
+| 역할 | 색상 코드 | 설명 |
+| :--- | :--- | :--- |
+| **배경 (Warm Paper)** | `#FCFBF7` | 눈이 편안한 따뜻한 미색 크림지 + 은은한 도트 모눈(`22px` 간격) |
+| **카드 표면 (Card Surface)** | `#FFFEFB` | 잉크 테두리(`1.5px solid #27272A`)와 오프셋 그림자(`3~4px`)가 들어간 종이 카드 |
+| **만년필 잉크 (Primary Ink)** | `#18181B` / `#27272A` | 본문 텍스트, 손그림 박스 외곽선, 쿼카 펜화 라인 |
+| **시그니처 머스타드 (Accent)** | `#B88200` / `#F6D365` | **유일한 포인트 컬러**. 제목 형광펜 스와이프, 밑줄, 핵심 강조에만 제한 사용 |
+| **코드 배경 (Code Surface)** | `#F4F1E8` | 본문 크림지 위에서 이질감 없이 구분되는 따뜻한 코드 블록 배경 |
+
+> **원칙**: 다이어그램과 UI 모두 다채로운 무지개 색상을 쓰지 않고 **검정 만년필 잉크 + 따뜻한 머스타드 형광펜 1색**으로만 포인트를 줍니다.
+
+---
+
+## 3. 타이포그래피 시스템 (2번 스케치북 조합)
+
+| 영역 | 한글 서체 | 영문 서체 | 용도 |
+| :--- | :--- | :--- | :--- |
+| **히어로 슬로건 / 배지** | — | `Caveat` (700) | 블로그 로고(`jisu.log`), 메인 슬로건, 섹션 라벨, 카테고리 배지 |
+| **글 제목 / 소제목 (`h1`~`h3`)** | `Gowun Dodum` (고운돋움) | `Gowun Dodum` | 딱딱한 기계식 고딕 대신 따뜻하고 단정한 인상을 주는 제목 |
+| **본문 텍스트 (`body`)** | `Pretendard` | `Pretendard` | 긴 기술 아티클에서도 피로감 없이 읽히는 본문 가독성 확보 |
+| **손글씨 메모 & 캡션** | `Gaegu` (개구쟁이체) | `Patrick Hand` | `✎ Jisu's Note` 콜아웃 박스 및 다이어그램 하단 캡션 |
+| **코드 & 메타데이터** | `JetBrains Mono` | `JetBrains Mono` | 코드 블록, 날짜·읽기 시간 메타 정보 |
+
+---
+
+## 4. 시그니처 그림체 & 다이어그램 규칙
+
+### 4-1. 대표 글 표지 일러스트 (`cover-*-bw.png`)
+- **비율**: `16:9` 가로형
+- **화풍**: Peanuts/Snoopy 스타일의 순백(`#FFFFFF`) 바탕 흑백 만년필 잉크 스팟 일러스트 (회색 그라데이션·컬러 없음, 웹에서는 `mix-blend-mode: multiply`로 크림지 위에 자연스럽게 합성)
+
+### 4-2. 본문 아키텍처·개념 다이어그램 (`Editorial Ink Zine` 스타일)
+모든 본문 기술 다이어그램과 LinkedIn 공유용 도식은 아래 5가지 요소를 고정합니다.
+1. **바탕**: 따뜻한 크림지(`#FCFBF7`)
+2. **외곽선**: 손으로 그린 듯 자연스러운 검정 만년필 잉크 박스 + 모서리 미세 사선 해칭(Corner Hatching) + 손그림 화살표
+3. **원포인트 형광펜**: 상단 제목 밑줄과 각 단계 소제목 뒤에만 **머스타드 형광펜(`#F6D365`)** 스와이프 적용 (파랑·초록·빨강 등 다른 색상 배제)
+4. **레터링**: 둥글고 또렷한 손글씨풍 텍스트로 핵심 키워드만 간결하게 표기
+5. **쿼카 한 줄 코멘트**: 우측 하단 구석에 **동그란 안경을 쓴 흑백 잉크 쿼카**가 돋보기·주사위·포인터 등을 들고 말풍선으로 핵심 통찰 한 줄을 던짐
+
+### 4-3. 다이어그램 생성 프롬프트 템플릿
+새 글을 쓸 때 아래 템플릿의 `[...]` 부분만 바꿔 생성하면 언제든 동일한 화풍을 유지할 수 있습니다.
+
+```text
+Create a 16:9 technical diagram in the exact "Editorial Ink Zine" hand-drawn style on a warm cream paper background (#FCFBF7), using ONLY black fountain-pen ink lines (with subtle corner hatching on boxes and sketchy thick arrows) and warm mustard-yellow highlighter (#F6D365) swipes as the single accent color (NO other colors).
+Title at top in neat rounded hand-lettering with a long mustard highlighter underline: "[DIAGRAM TITLE]"
+Show [2 or 3] connected hand-drawn ink boxes:
+- Box 1 header (mustard highlighter): "[1. STEP ONE]" — bullets: [SHORT BULLETS]
+- Box 2 header (mustard highlighter): "[2. STEP TWO]" — bullets: [SHORT BULLETS]
+- Box 3 header (mustard highlighter): "[3. STEP THREE]" — bullets: [SHORT BULLETS]
+In the bottom-right corner, draw a cute black-and-white ink Quokka wearing round glasses with a hand-drawn speech bubble saying: "[SHORT 3-5 WORD TAKEAWAY!]".
+Keep every word neat, large, legible, and accurately spelled with generous whitespace.
+```
