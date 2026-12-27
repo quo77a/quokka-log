@@ -1,17 +1,15 @@
 const I18N = {
   ko: {
+    "brand.tagline": "호기심 많은 쿼카의 기술 스케치북",
     "nav.articles": "전체 아티클",
     "nav.playbooks": "플레이북",
-    "nav.velog": "Velog 64편",
     "feed.heading": "전체 아티클",
-    "cat.all": "전체",
-    "sidebar.popular": "인기 있는 글",
-    "author.name": "장지수",
+    "cat.all": "전체 (9)",
     "intro.title": "Curious Quokka",
-    "intro.desc": "Datadog에서 Sales Engineer로 고객의 기술 도입을 돕고 있습니다. 평소 무심코 지나쳤던 기술적 원리와 개념들을 깊이 공부해 정리하고 소개합니다!",
+    "intro.desc": "Datadog에서 Sales Engineer로 일하며 무심코 지나쳤던 인프라·AI·보안의 밑바닥 원리를 직접 그리고 기록합니다.",
+    "sketch.quote": "\"AI가 매끈한 요약본을 쏟아낼수록, 직접 손으로 그려보며 이해한 원리 노트가 더 오래 남습니다.\"",
+    "sketch.recent": "자주 찾는 원리 노트",
     "social.linkedin": "LinkedIn 소통하기",
-    "social.velog": "Velog 아카이브 (64편)",
-    "social.velogShort": "Velog 64편",
     "sec.title": "소프트웨어 보안은 어떻게 시작하면 좋을까요?",
     "sec.hook": "OWASP Top 10과 CVE 같은 위협 분류부터 Log·Event·Trace·Kernel Event 데이터, 그리고 Signal·Triage·Investigate 대응 흐름까지 보안을 처음 시작하는 팀을 위한 기본 지도.",
     "post1.title": "AI의 추론이란 무엇일까요?",
@@ -30,7 +28,6 @@ const I18N = {
     "post7.hook": "컨테이너는 가상머신이 아닙니다. Linux Namespace와 cgroups로 프로세스의 시야와 자원을 격리하는 커널 메커니즘을 정리합니다.",
     "post8.title": "Time_WAIT Socket 이란 ?",
     "post8.hook": "TCP 4-Way Handshake 종료 뒤에도 소켓이 바로 사라지지 않고 TIME_WAIT 상태로 대기하는 이유와 커널 파라미터 튜닝 포인트를 짚어봅니다.",
-    "ui.readmore": "더 읽어보기",
     "playbooks.label": "Playbooks & Kits (Upcoming)",
     "pb1.desc": "AI Agent의 Silent Failure를 검증하기 위한 OpenTelemetry GenAI 트레이싱 및 Evaluation 체크리스트 모음.",
     "pb2.desc": "Kubernetes, Istio, TCP 소켓, APM 현장에서 자주 만나는 장애 패턴을 재현과 함께 정리한 실전 노트.",
@@ -38,18 +35,16 @@ const I18N = {
     "article.title": "AI의 추론이란 무엇일까요?"
   },
   en: {
-    "nav.articles": "Articles",
+    "brand.tagline": "A curious quokka's tech sketchbook",
+    "nav.articles": "All Notes",
     "nav.playbooks": "Playbooks",
-    "nav.velog": "Velog (64)",
-    "feed.heading": "All Articles",
-    "cat.all": "All",
-    "sidebar.popular": "Popular Reads",
-    "author.name": "Jisu Jang",
+    "feed.heading": "All Notes",
+    "cat.all": "All (9)",
     "intro.title": "Curious Quokka",
-    "intro.desc": "I work as a Sales Engineer at Datadog, helping customers adopt technology effectively. Here, I dig into technical principles and concepts that are easy to overlook and share what I learn!",
+    "intro.desc": "Working as a Sales Engineer at Datadog—sketching and documenting the under-the-hood principles of infra, AI, and security.",
+    "sketch.quote": "\"The more AI floods us with polished summaries, the longer hand-sketched first-principles notes stay with you.\"",
+    "sketch.recent": "Core Deep-Dive Notes",
     "social.linkedin": "Connect on LinkedIn",
-    "social.velog": "Velog Archive (64 posts)",
-    "social.velogShort": "Velog (64)",
     "sec.title": "How Should You Get Started with Software Security?",
     "sec.hook": "A practical starter map for teams new to security: OWASP Top 10 & CVE threats, Log·Event·Trace·Kernel telemetry, and the Signal → Triage → Investigate response loop.",
     "post1.title": "What Is AI Inference?",
@@ -68,26 +63,23 @@ const I18N = {
     "post7.hook": "Containers aren't lightweight VMs. A look under the hood at Linux Namespaces and cgroups process isolation.",
     "post8.title": "What is a TIME_WAIT Socket?",
     "post8.hook": "Why TCP sockets linger in TIME_WAIT after a 4-way handshake closes, and what it means under high connection churn.",
-    "ui.readmore": "Read more",
     "playbooks.label": "Playbooks & Kits (Upcoming)",
     "pb1.desc": "OpenTelemetry GenAI tracing and Evaluation checklists designed to catch silent failures in production AI agents.",
     "pb2.desc": "Field notes covering recurring Kubernetes, Istio, TCP socket, and APM incident patterns with reproducible steps.",
-    "article.back": "← All Articles",
+    "article.back": "← All Notes",
     "article.title": "What Is AI Inference?"
   },
   zh: {
-    "nav.articles": "全部文章",
+    "brand.tagline": "好奇短尾矮袋鼠的技术手绘本",
+    "nav.articles": "全部笔记",
     "nav.playbooks": "实战手册",
-    "nav.velog": "Velog (64篇)",
-    "feed.heading": "全部文章",
-    "cat.all": "全部",
-    "sidebar.popular": "热门文章",
-    "author.name": "张智秀",
+    "feed.heading": "全部笔记",
+    "cat.all": "全部 (9)",
     "intro.title": "Curious Quokka",
-    "intro.desc": "目前在 Datadog 担任 Sales Engineer，帮助客户顺利落地技术方案。在这里，我深入研究平时容易被忽略的技术原理与底层概念，并整理分享出来！",
+    "intro.desc": "在 Datadog 担任 Sales Engineer，亲手绘制并记录平时容易忽略的基础设施、AI 与安全底层原理。",
+    "sketch.quote": "“AI 越是源源不断地输出精美的摘要，亲手画图推演过的底层原理笔记就越能留在脑海里。”",
+    "sketch.recent": "精选底层原理笔记",
     "social.linkedin": "LinkedIn 交流",
-    "social.velog": "Velog 归档（64篇）",
-    "social.velogShort": "Velog (64篇)",
     "sec.title": "软件安全应该从哪里开始入手？",
     "sec.hook": "面向初次建立安全体系的团队：从 OWASP Top 10 与 CVE 威胁分类，到 Log·Event·Trace·Kernel 遥测数据，再到 Signal → Triage → Investigate 响应闭环。",
     "post1.title": "什么是 AI 的推理？",
@@ -106,78 +98,15 @@ const I18N = {
     "post7.hook": "容器并不是轻量级虚拟机。从内核视角拆解 Linux Namespace 与 cgroups 的进程隔离原理。",
     "post8.title": "什么是 TIME_WAIT Socket？",
     "post8.hook": "解析 TCP 四次挥手后套接字保持 TIME_WAIT 状态的原因，以及高并发场景下的内核调优要点。",
-    "ui.readmore": "阅读全文",
     "playbooks.label": "Playbooks & Kits（筹备中）",
     "pb1.desc": "用于检测生产环境 AI Agent 静默失败的 OpenTelemetry GenAI 链路追踪与 Evaluation 检查清单。",
     "pb2.desc": "汇总 Kubernetes、Istio、TCP Socket 与 APM 现场高频故障模式及复现步骤的实战笔记。",
-    "article.back": "← 返回全部文章",
+    "article.back": "← 返回全部笔记",
     "article.title": "什么是 AI 的推理？"
   }
 };
 
-const HERO_SLIDES = [
-  {
-    category: "Security",
-    readMin: "6 min read",
-    titleKey: "sec.title",
-    descKey: "sec.hook",
-    url: "./posts/software-security-basics.html",
-    image: "./images/cover-security-bw.png"
-  },
-  {
-    category: "AI & LLM",
-    readMin: "7 min read",
-    titleKey: "post1.title",
-    descKey: "post1.hook",
-    url: "./posts/ai-inference.html",
-    image: "./images/cover-ai-inference-bw.png"
-  },
-  {
-    category: "Observability",
-    readMin: "7 min read",
-    titleKey: "post2.title",
-    descKey: "post2.hook",
-    url: "./posts/ai-agent-monitoring.html",
-    image: "./images/cover-silent-failure-bw.png"
-  },
-  {
-    category: "Infra & K8s",
-    readMin: "8 min read",
-    titleKey: "post4.title",
-    descKey: "post4.hook",
-    url: "./posts/infra-metrics.html",
-    image: "./images/cover-infra-metrics-bw.png"
-  }
-];
-
 let currentLang = "ko";
-let currentSlide = 0;
-
-function renderHeroSlide(index) {
-  const heroTitle = document.getElementById("hero-title");
-  if (!heroTitle) return;
-
-  currentSlide = (index + HERO_SLIDES.length) % HERO_SLIDES.length;
-  const slide = HERO_SLIDES[currentSlide];
-  const dict = I18N[currentLang] || I18N.ko;
-
-  document.getElementById("hero-category").textContent = slide.category;
-  document.getElementById("hero-meta").textContent = slide.readMin;
-  heroTitle.setAttribute("data-i18n", slide.titleKey);
-  heroTitle.textContent = dict[slide.titleKey];
-
-  const heroDesc = document.getElementById("hero-desc");
-  heroDesc.setAttribute("data-i18n", slide.descKey);
-  heroDesc.textContent = dict[slide.descKey];
-
-  document.getElementById("hero-link").setAttribute("href", slide.url);
-  document.getElementById("hero-visual-link").setAttribute("href", slide.url);
-  document.getElementById("hero-image").setAttribute("src", slide.image);
-
-  document.querySelectorAll(".hero-dot").forEach((dot, i) => {
-    dot.classList.toggle("active", i === currentSlide);
-  });
-}
 
 function applyLang(lang) {
   const safeLang = I18N[lang] ? lang : "ko";
@@ -199,8 +128,19 @@ function applyLang(lang) {
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.classList.toggle("active", btn.getAttribute("data-set-lang") === safeLang);
   });
+}
 
-  renderHeroSlide(currentSlide);
+function setCategoryFilter(filter) {
+  const catTabs = document.querySelectorAll(".cat-tab");
+  const feedItems = document.querySelectorAll(".feed-item");
+  catTabs.forEach((t) => {
+    t.classList.toggle("active", t.getAttribute("data-filter") === filter);
+  });
+  feedItems.forEach((item) => {
+    const cats = (item.getAttribute("data-category") || "").split(/\s+/);
+    const show = filter === "all" || cats.includes(filter);
+    item.classList.toggle("hidden", !show);
+  });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -213,31 +153,22 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Hero Carousel Controls
-  const prevBtn = document.getElementById("hero-prev");
-  const nextBtn = document.getElementById("hero-next");
-  if (prevBtn && nextBtn) {
-    prevBtn.addEventListener("click", () => renderHeroSlide(currentSlide - 1));
-    nextBtn.addEventListener("click", () => renderHeroSlide(currentSlide + 1));
-    document.querySelectorAll(".hero-dot").forEach((dot) => {
-      dot.addEventListener("click", () => {
-        renderHeroSlide(Number(dot.getAttribute("data-slide") || 0));
-      });
-    });
-  }
-
   // Category Tabs Filtering
-  const catTabs = document.querySelectorAll(".cat-tab");
-  const feedItems = document.querySelectorAll(".feed-item");
-  catTabs.forEach((tab) => {
+  document.querySelectorAll(".cat-tab").forEach((tab) => {
     tab.addEventListener("click", () => {
-      const filter = tab.getAttribute("data-filter");
-      catTabs.forEach((t) => t.classList.toggle("active", t === tab));
-      feedItems.forEach((item) => {
-        const cats = (item.getAttribute("data-category") || "").split(/\s+/);
-        const show = filter === "all" || cats.includes(filter);
-        item.classList.toggle("hidden", !show);
-      });
+      setCategoryFilter(tab.getAttribute("data-filter") || "all");
+    });
+  });
+
+  // Bento Profile Card Topic Chips -> Filter & Smooth Scroll
+  document.querySelectorAll("[data-jump-filter]").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const targetFilter = chip.getAttribute("data-jump-filter") || "all";
+      setCategoryFilter(targetFilter);
+      const articlesEl = document.getElementById("articles");
+      if (articlesEl) {
+        articlesEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     });
   });
 });
