@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>소프트웨어 보안은 어떻게 시작하면 좋을까요? — jisu.log</title>
+  <meta name="description" content="처음 보안을 시작하는 팀을 위해 OWASP Top 10·CVE 같은 위협 종류부터 Log·Event·Trace·Device·Kernel Event 데이터 타입, Signal·Triage·Investigate 대응 프로세스까지 정리한 입문 가이드" />
+  <link rel="icon" type="image/png" href="../images/avatar.png" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <a class="brand" href="../index.html">jisu<span>.log</span></a>
+      <nav class="nav">
+        <a href="../index.html#writing" class="active">Writing</a>
+        <a href="../index.html#playbooks">Playbooks</a>
+        <a href="https://www.linkedin.com/in/jisu0031/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/quo77a" target="_blank" rel="noopener">GitHub</a>
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-set-lang="ko">KO</button>
+          <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="zh">中文</button>
+        </div>
+      </nav>
+    </header>
+
+    <article>
+      <div class="article-header">
+        <a class="back-link" href="../index.html" data-i18n="article.back">← 전체 글 목록으로</a>
+        <div class="post-meta">
+          <time datetime="2026-12-27">2026. 12. 27</time>
+          <span class="tag">Security</span>
+          <span class="tag">OWASP Top 10</span>
+          <span class="tag">CVE</span>
+          <span class="tag">Detection &amp; Triage</span>
+        </div>
+        <h1 data-i18n="sec.title">소프트웨어 보안은 어떻게 시작하면 좋을까요?</h1>
+      </div>
+
+      <!-- KOREAN -->
+      <div class="article-body lang-content active" data-lang="ko">
+        <h2>배경: 보안을 처음 시작할 때 가장 막막한 이유</h2>
+        <p>
+          Sales Engineer로 현장에서 다양한 고객사들을 만나다 보면, 보안이 중요하다는 데에는 모두가 고개를 끄덕인다. 그런데 막상 보안을 처음 체계적으로 도입하려는 팀들과 이야기를 나눠보면 <strong>"도대체 어디서부터 어떻게 시작해야 할지 모르겠다"</strong>는 반응이 정말 많다.
+        </p>
+        <p>
+          방화벽이나 WAF를 먼저 세워야 할지, 오픈소스 취약점 스캐너를 CI/CD에 붙여야 할지, 아니면 보안 관제(SIEM)를 도입해야 할지 용어 자체가 낯설고 방대하기 때문이다. 그래서 이번 글에서는 보안을 처음 시작하는 개발자와 인프라 팀이 전체 그림을 한눈에 잡을 수 있도록 <strong>위협의 종류 → 탐지용 데이터 타입 → 탐지·대응 프로세스</strong> 순으로 기본 개념을 정리해보려고 한다.
+        </p>
+        <div class="callout">
+          거창한 보안 아키텍처를 세우기 전에, 최소한 우리 팀이 알아야 할 보안의 기본 지도와 첫 단추를 정리하는 글이다!
+        </div>
+
+        <h2>1. 먼저 무엇을 막아야 할까? — 보안 위협의 종류</h2>
+        <p>
+          막연히 "해킹을 막자"고 접근하면 끝이 없다. 실무에서는 소프트웨어 환경의 보안 위협을 몇 가지 대표적인 기준과 범주로 나눠서 관리한다.
+        </p>
+        <table>
+          <thead>
+            <tr><th>위협 분류</th><th>대표 개념</th><th>핵심 의미</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>애플리케이션 로직·설계 취약점</strong></td><td><strong>OWASP Top 10</strong></td><td>웹 애플리케이션과 API에서 가장 빈번하고 치명적인 보안 위험 10가지(접근 제어 실패, Injection, 인증 허점 등)를 정리한 글로벌 표준</td></tr>
+            <tr><td><strong>알려진 패키지·소프트웨어 결함</strong></td><td><strong>CVE</strong></td><td>오픈소스 라이브러리, 프레임워크, OS, 컨테이너 이미지에서 발견되어 고유 번호(예: <code>CVE-2021-44228</code>)가 부여된 공개 취약점</td></tr>
+            <tr><td><strong>인프라 설정 오류 &amp; 런타임 침투</strong></td><td><strong>Misconfiguration / Credential Abuse</strong></td><td>퍼블릭으로 열린 스토리지, 과도한 IAM 권한, 탈취된 API Key 악용, 실행 중인 컨테이너 내부 침투 같은 운영 환경 위협</td></tr>
+          </tbody>
+        </table>
+        <ul>
+          <li><strong>OWASP Top 10</strong>은 우리가 직접 짠 코드와 인증·인가 구조의 구멍을 점검하는 기준이다.</li>
+          <li><strong>CVE (Common Vulnerabilities and Exposures)</strong>는 내 코드에 버그가 없더라도 가져다 쓴 오픈소스 패키지에 이미 알려진 취약점이 섞여 들어오는 공급망 위험을 추적하는 기준이다.</li>
+          <li>여기에 클라우드 설정 실수(Misconfiguration)와 계정·키 탈취까지 더해지면, 현대 소프트웨어 보안은 코드·라이브러리·인프라 세 층을 함께 봐야 한다는 결론에 닿는다.</li>
+        </ul>
+
+        <h2>2. 위협은 어떤 데이터로 탐지할까? — 보안 데이터의 타입</h2>
+        <p>
+          위협의 종류를 알았다면 다음 질문은 자연스럽다. <em>"공격 시도가 들어왔을 때 우리는 무엇을 보고 그걸 알아챌 수 있을까?"</em> 보안 위협은 단일 데이터 하나만으로 모두 잡히지 않기 때문에, 계층별로 서로 다른 텔레메트리 데이터를 수집한다.
+        </p>
+        <table>
+          <thead>
+            <tr><th>데이터 타입</th><th>무엇을 담고 있나?</th><th>보안 탐지에서의 역할</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Log</strong></td><td>인증·로그인 성공/실패, 401/403 접근 거부, WAF 차단, 클라우드 감사 로그(CloudTrail 등)</td><td>누가 언제 어떤 리소스에 접근했는지 남기는 가장 기본적인 보안 원천 데이터</td></tr>
+            <tr><td><strong>Event</strong></td><td>IAM 권한 변경, 보안 그룹 수정, 쿠버네티스 Pod 생성·배포, 설정 변경</td><td>인프라와 플랫폼에서 발생하는 주요 상태 변화와 이상 행위 추적</td></tr>
+            <tr><td><strong>Trace / Span</strong></td><td>API 요청의 진입점부터 DB 쿼리·외부 호출까지 이어지는 실행 흐름</td><td>공격 페이로드가 실제 비즈니스 로직과 취약한 라이브러리까지 도달했는지 런타임 문맥 파악</td></tr>
+            <tr><td><strong>Device / Endpoint</strong></td><td>서버 호스트, 컨테이너, 사내 단말의 OS 버전, 설치 패키지 목록, 열린 포트</td><td>자산 현황 파악 및 치명적인 CVE에 노출된 서버·라이브러리 식별</td></tr>
+            <tr><td><strong>Kernel Event</strong></td><td>OS 커널 레벨의 프로세스 실행(<code>execve</code>), 민감 파일 접근, 소켓 연결(eBPF 등)</td><td>애플리케이션 로그를 남기지 않고 우회하는 리버스 쉘·권한 상승·컨테이너 탈출 실시간 탐지</td></tr>
+          </tbody>
+        </table>
+        <p>
+          예를 들어 웹 공격자가 취약한 API를 통해 컨테이너 내부 쉘을 따냈다고 해보자. <strong>Log</strong>와 <strong>Trace/Span</strong>으로는 어떤 HTTP 요청이 들어와 취약한 코드를 탔는지 확인하고, <strong>Kernel Event</strong>로는 그 직후 컨테이너 안에서 비정상적으로 <code>/bin/sh</code>나 외부 소켓 연결이 실행된 순간을 잡아낼 수 있다.
+        </p>
+
+        <h2>3. 탐지하고 처리하는 흐름 — Signal · Triage · Investigate</h2>
+        <p>
+          데이터를 아무리 열심히 모아도 쌓아두기만 하면 비싼 저장소에 불과하다. 수집된 원시 데이터(Log, Event, Trace, Device, Kernel Event)가 실제 보안 대응으로 이어지려면 체계적인 처리 파이프라인이 필요하다.
+        </p>
+        <figure>
+          <img src="../images/security-detection-pipeline.png" alt="보안 텔레메트리 수집부터 Signal, Triage, Investigate, 대응까지의 파이프라인" />
+          <figcaption>보안 데이터 수집부터 Signal 생성, Triage, Investigate로 이어지는 탐지·대응 흐름 (직접 제작한 개념도)</figcaption>
+        </figure>
+        <ul>
+          <li><strong>Signal (시그널 생성)</strong>: 수많은 로그와 이벤트 속에서 탐지 규칙(Detection Rule)이나 이상 탐지 조건에 걸려 <em>"이건 단순 장애가 아니라 보안 의심 징후다"</em>라고 생성되는 알람 단위다. (예: 1분 동안 로그인 50회 실패 후 갑자기 성공, 운영 컨테이너 안에서 <code>/etc/shadow</code> 파일 조회)</li>
+          <li><strong>Triage (트리아지 — 분류 및 우선순위 결정)</strong>: 올라온 Signal이 실제 공격(True Positive)인지, 사내 배치 작업이나 정상 배포로 인한 오탐(False Positive)인지 빠르게 가려내고 심각도(Critical ~ Low)를 판단하는 단계다. Triage 기준이 없으면 알람 피로(Alert Fatigue)로 팀이 금세 지쳐버린다.</li>
+          <li><strong>Investigate (상세 조사)</strong>: 실제 위협으로 분류된 Signal을 출발점으로 <strong>초기 침투 경로, 공격자가 건드린 영향 범위(Blast Radius), 유출 여부</strong>를 로그·트레이스·커널 이벤트 타임라인으로 역추적하는 과정이다.</li>
+          <li><strong>Respond &amp; Remediate (차단 및 재발 방지)</strong>: 공격 IP·계정 차단, 탈취된 자격 증명 폐기, 취약한 패키지 패치 후, 같은 패턴을 다음엔 더 정확히 잡도록 탐지 규칙을 다듬는다.</li>
+        </ul>
+        <pre><code>Raw Telemetry (Log · Event · Trace · Device · Kernel Event)
+    ↓  Detection Rules / Anomaly Detection
+Security Signal   ("의심스러운 보안 징후 포착")
+    ↓  Triage         ("오탐 제거 · 심각도 우선순위 분류")
+Investigate       ("침투 경로 · 영향 범위 타임라인 역추적")
+    ↓  Respond
+차단 · 패치 · 탐지 규칙 고도화</code></pre>
+
+        <h2>4. OWASP Top 10이 강조하는 '빠른 인지' — 작더라도 지금 시작해야 하는 이유</h2>
+        <p>
+          보안을 미루는 팀들이 가장 많이 하는 이야기는 <em>"우리는 아직 전담 보안 조직도 없고 완벽하게 갖추기엔 리소스가 부족하다"</em>는 것이다. 하지만 글로벌 보안 표준인 <strong>OWASP Top 10</strong>의 최근 변화를 보면 오히려 반대의 결론이 나온다.
+        </p>
+        <p>
+          OWASP Top 10의 9번 항목은 기존 2021년판에서 <em>Security Logging and Monitoring Failures</em>였는데, 최신 <strong>OWASP Top 10:2025</strong>에서는 <strong><code>A09:2025 — Security Logging and Alerting Failures</code></strong>로 이름이 바뀌었다. 단순히 로그를 쌓고 지켜보는 것만으로는 부족하며, <strong>침해나 공격 시도가 일어났을 때 얼마나 빠르게 알아차리고 알람(Alerting)을 울려 대응할 수 있느냐</strong>가 핵심 보안 역량이라는 뜻이다.
+        </p>
+        <p>
+          현실적으로 코드와 오픈소스, 클라우드 설정의 모든 구멍을 100% 막아 '절대 뚫리지 않는 시스템'을 만드는 것은 대기업조차 불가능에 가깝다. 그래서 <strong>뚫리지 않도록 방어하는 것만큼이나, 뚫렸거나 공격이 시작되었을 때 몇 달 뒤에 알게 되는 것이 아니라 수 분 안에 빠르게 알아차리는 것(탐지 시간 단축)</strong>이 피해 규모를 가른다.
+        </p>
+        <p>
+          처음부터 거창한 보안 관제 센터를 만들 필요는 없다. 작더라도 아래 세 가지만 먼저 갖춰두면 출발선이 완전히 달라진다.
+        </p>
+        <ol>
+          <li>인증·권한 변경·외부 API 진입점 로그와 클라우드 감사 로그를 한곳에 모으고,</li>
+          <li>치명적인 CVE 스캔과 기본적인 공격 패턴 Signal 알람 몇 개부터 켜두고,</li>
+          <li>알람이 울렸을 때 누가 Triage하고 Investigate할지 간단한 대응 동선만 정해두는 것이다.</li>
+        </ol>
+
+        <h2>정리</h2>
+        <ol>
+          <li>소프트웨어 보안 위협은 크게 <strong>코드·아키텍처 취약점(OWASP Top 10), 알려진 패키지 결함(CVE), 인프라 설정 오류·런타임 침투</strong>로 나눠 바라보면 전체 그림이 잡힌다.</li>
+          <li>위협을 놓치지 않으려면 단일 데이터가 아니라 <strong>Log, Event, Trace/Span, Device, Kernel Event</strong>를 계층별로 조합해 봐야 한다.</li>
+          <li>수집된 데이터는 <strong>Signal 생성 → Triage(오탐 분류·우선순위) → Investigate(침투 경로·영향 범위 추적) → 차단·패치</strong> 프로세스를 거쳐야 실제 방어력으로 이어진다.</li>
+          <li>OWASP Top 10이 강조하듯 완벽히 안 뚫리는 것만큼 <strong>빠르게 알아차리는 것</strong>이 중요하므로, 작더라도 지금 바로 기본 탐지·알람 체계를 갖춰두는 것이 최선의 시작이다.</li>
+        </ol>
+        <p>
+          다음 보안 편에서는 오늘 정리한 개념을 바탕으로, 실제 운영 중인 애플리케이션과 클라우드·컨테이너 환경에서 <strong>작은 보안 탐지 시스템을 어떻게 단계별로 세팅하고 운영하면 좋을지</strong> 실전 구성을 이어서 다뤄보려고 한다. To be continued..!
+        </p>
+
+        <h2>Reference</h2>
+        <ul>
+          <li><a class="squiggly" href="https://owasp.org/Top10/" target="_blank" rel="noopener">OWASP Top 10 — Official Documentation (A09: Security Logging and Alerting Failures)</a></li>
+          <li><a class="squiggly" href="https://www.cve.org/" target="_blank" rel="noopener">CVE Program — Common Vulnerabilities and Exposures</a></li>
+          <li>본문에 포함된 보안 탐지·대응 파이프라인 개념도는 글의 이해를 돕기 위해 직접 제작했다.</li>
+        </ul>
+      </div>
+
+      <!-- ENGLISH -->
+      <div class="article-body lang-content" data-lang="en">
+        <h2>Background: Why Getting Started with Security Feels Overwhelming</h2>
+        <p>
+          In conversations with customers as a Sales Engineer, everyone agrees security matters—yet teams starting from scratch often have no idea where to begin. Between WAFs, vulnerability scanners, SIEMs, and cloud compliance tools, the vocabulary alone feels intimidating. This guide lays out a clear mental map for teams taking their first step: <strong>threat categories, telemetry data types, and the detection-to-response workflow</strong>.
+        </p>
+
+        <h2>1. What Are We Protecting Against? — Threat Categories</h2>
+        <table>
+          <thead>
+            <tr><th>Category</th><th>Key Standard</th><th>What It Covers</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Application Logic &amp; Design</strong></td><td><strong>OWASP Top 10</strong></td><td>The ten most critical web and API security risks—broken access control, injection, authentication flaws, and weak alerting.</td></tr>
+            <tr><td><strong>Known Software Flaws</strong></td><td><strong>CVE</strong></td><td>Publicly disclosed vulnerabilities (e.g., <code>CVE-2021-44228</code>) in open-source packages, frameworks, OS kernels, and container images.</td></tr>
+            <tr><td><strong>Cloud &amp; Runtime Threats</strong></td><td><strong>Misconfiguration &amp; Abuse</strong></td><td>Public storage buckets, overly broad IAM permissions, leaked API keys, and runtime container compromise.</td></tr>
+          </tbody>
+        </table>
+
+        <h2>2. What Data Detects Threats? — Security Telemetry Types</h2>
+        <ul>
+          <li><strong>Logs</strong>: Auth successes/failures, 401/403 denials, WAF blocks, and cloud audit logs (e.g., CloudTrail).</li>
+          <li><strong>Events</strong>: Platform state changes such as IAM policy edits, security group updates, and Kubernetes pod lifecycle events.</li>
+          <li><strong>Traces / Spans</strong>: End-to-end request execution paths showing whether attack payloads actually reached vulnerable code or databases at runtime.</li>
+          <li><strong>Device / Endpoint</strong>: OS versions, installed packages, open ports, and asset inventory for CVE exposure tracking.</li>
+          <li><strong>Kernel Events</strong>: OS-level signals (via eBPF) catching reverse shells, privilege escalation, and sensitive file reads even when application logs are bypassed.</li>
+        </ul>
+
+        <h2>3. From Raw Data to Action — Signal, Triage, and Investigate</h2>
+        <figure>
+          <img src="../images/security-detection-pipeline.png" alt="Software Security Detection and Response Pipeline" />
+          <figcaption>End-to-end flow from Security Telemetry to Signal, Triage, and Investigate (Diagram created by author)</figcaption>
+        </figure>
+        <ul>
+          <li><strong>Signal</strong>: An actionable security alert triggered when detection rules or anomaly detectors flag suspicious behavior across raw telemetry.</li>
+          <li><strong>Triage</strong>: Quickly separating true attacks from false positives and prioritizing by severity to avoid alert fatigue.</li>
+          <li><strong>Investigate</strong>: Tracing the initial entry point, blast radius, and affected data across correlated logs, traces, and kernel timelines before blocking and patching.</li>
+        </ul>
+
+        <h2>4. Why Starting Small Matters — The OWASP Top 10 Lesson</h2>
+        <p>
+          In the latest <strong>OWASP Top 10:2025</strong>, category #9 evolved from <em>Security Logging and Monitoring Failures</em> into <strong><code>A09:2025 — Security Logging and Alerting Failures</code></strong>. The message is clear: preventing every single breach is nearly impossible, so <strong>detecting and alerting on intrusions within minutes rather than months</strong> is just as critical as prevention. Even a small starter setup—centralizing auth/audit logs, scanning critical CVEs, turning on a handful of high-signal alerts, and defining who triages them—dramatically raises your security posture.
+        </p>
+
+        <h2>Reference</h2>
+        <ul>
+          <li><a class="squiggly" href="https://owasp.org/Top10/" target="_blank" rel="noopener">OWASP Top 10 — Official Documentation</a></li>
+          <li><a class="squiggly" href="https://www.cve.org/" target="_blank" rel="noopener">CVE Program — Common Vulnerabilities and Exposures</a></li>
+          <li>The security detection pipeline diagram in this post was created by the author.</li>
+        </ul>
+      </div>
+
+      <!-- CHINESE -->
+      <div class="article-body lang-content" data-lang="zh">
+        <h2>背景：为什么刚开始做软件安全总是无从下手？</h2>
+        <p>
+          作为 Sales Engineer 与各类客户交流时，大家都认同安全很重要，但真正准备从零建立安全体系的团队往往不知道该从哪里迈出第一步。本文面向初次搭建安全能力的开发与运维团队，按<strong>威胁分类 → 检测数据类型 → 检测与响应流程</strong>三条主线梳理最核心的基础概念。
+        </p>
+
+        <h2>1. 我们到底在防什么？—— 安全威胁的分类</h2>
+        <table>
+          <thead>
+            <tr><th>威胁类型</th><th>代表标准</th><th>核心关注点</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>应用逻辑与架构漏洞</strong></td><td><strong>OWASP Top 10</strong></td><td>Web 与 API 中最高频且致命的十大风险（越权访问、注入攻击、认证缺陷、告警缺失等）</td></tr>
+            <tr><td><strong>已知组件与依赖漏洞</strong></td><td><strong>CVE</strong></td><td>开源库、框架、操作系统或容器镜像中已公开并编号（如 <code>CVE-2021-44228</code>）的漏洞</td></tr>
+            <tr><td><strong>云配置失误与运行时入侵</strong></td><td><strong>Misconfiguration / 凭证滥用</strong></td><td>对象存储公开暴露、IAM 权限过大、密钥泄露以及容器运行时提权入侵</td></tr>
+          </tbody>
+        </table>
+
+        <h2>2. 用什么数据发现威胁？—— 安全遥测数据类型</h2>
+        <ul>
+          <li><strong>Log（日志）</strong>：登录认证记录、401/403 拒绝日志、WAF 拦截日志与云审计日志（如 CloudTrail）。</li>
+          <li><strong>Event（事件）</strong>：IAM 权限变更、安全组修改、Kubernetes Pod 调度与配置变更等状态事件。</li>
+          <li><strong>Trace / Span（链路追踪）</strong>：还原攻击请求从入口到数据库或漏洞依赖的真实执行路径。</li>
+          <li><strong>Device / Endpoint（设备与主机）</strong>：操作系统版本、已安装软件包与端口资产清单，用于定位 CVE 暴露面。</li>
+          <li><strong>Kernel Event（内核事件）</strong>：借助 eBPF 在内核层实时捕获反弹 Shell、敏感文件读取与容器逃逸，即使攻击者绕过应用日志也无处遁形。</li>
+        </ul>
+
+        <h2>3. 从数据到处置 —— Signal、Triage 与 Investigate</h2>
+        <figure>
+          <img src="../images/security-detection-pipeline.png" alt="软件安全检测与响应流程示意图" />
+          <figcaption>从安全遥测数据到 Signal、Triage 与 Investigate 的处理闭环（作者自制示意图）</figcaption>
+        </figure>
+        <ul>
+          <li><strong>Signal（安全信号）</strong>：检测规则或异常引擎在海量遥测中识别出的高价值可疑告警。</li>
+          <li><strong>Triage（分诊与优先级判断）</strong>：快速区分真实攻击与误报，按严重程度排序，避免告警疲劳。</li>
+          <li><strong>Investigate（溯源调查）</strong>：关联日志、链路与内核事件时间线，查明初始入侵入口与爆炸半径（Blast Radius），随后完成封禁、修复与规则加固。</li>
+        </ul>
+
+        <h2>4. OWASP Top 10 的启示：尽早建立最小可用的安全体系</h2>
+        <p>
+          在最新的 <strong>OWASP Top 10:2025</strong> 中，第 9 项已从过去的“日志与监控不足”升级为 <strong><code>A09:2025 — Security Logging and Alerting Failures（安全日志与告警失效）</code></strong>。这传递出一个非常务实的信号：试图做到“100% 永不被攻破”几乎不可能，<strong>在被突破或遭遇试探时第一时间察觉并触发有效告警</strong>同样生死攸关。哪怕团队规模不大，先把核心认证与审计日志集中起来、盯住高危 CVE、打开几条关键 Signal 告警并明确 Triage 责任人，就是极佳的起点。
+        </p>
+
+        <h2>Reference</h2>
+        <ul>
+          <li><a class="squiggly" href="https://owasp.org/Top10/" target="_blank" rel="noopener">OWASP Top 10 — Official Documentation</a></li>
+          <li><a class="squiggly" href="https://www.cve.org/" target="_blank" rel="noopener">CVE Program — Common Vulnerabilities and Exposures</a></li>
+          <li>文中的安全检测与响应流程示意图由作者自行制作。</li>
+        </ul>
+      </div>
+    </article>
+
+    <footer class="site-footer">
+      <span>© 2026 Jisu Jang</span>
+      <div>
+        <a href="https://www.linkedin.com/in/jisu0031/" target="_blank" rel="noopener">LinkedIn</a>
+        <span> / </span>
+        <a href="https://github.com/quo77a" target="_blank" rel="noopener">GitHub</a>
+        <span> / </span>
+        <a href="https://velog.io/@rookie0031/posts" target="_blank" rel="noopener">Velog</a>
+      </div>
+    </footer>
+  </div>
+  <script src="../lang.js?v=20261227b"></script>
+</body>
+</html>
