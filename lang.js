@@ -1,6 +1,6 @@
 const I18N = {
   ko: {
-    "intro.title": "Hi, I'm just a curious animal in the IT world",
+    "intro.title": "Curious Quokka",
     "intro.desc": "Datadog에서 Sales Engineer로 고객의 기술 도입을 돕고 있습니다. 평소 무심코 지나쳤던 기술적 원리와 개념들을 깊이 공부해 정리하고 소개합니다!",
     "social.linkedin": "LinkedIn에서 소통하기",
     "social.velog": "Velog 아카이브 (64편)",
@@ -25,7 +25,7 @@ const I18N = {
     "article.title": "AI의 추론이란 무엇일까요?"
   },
   en: {
-    "intro.title": "Hi, I'm just a curious animal in the IT world",
+    "intro.title": "Curious Quokka",
     "intro.desc": "I work as a Sales Engineer at Datadog, helping customers adopt technology effectively. Here, I dig into technical principles and concepts that are easy to overlook and share what I learn!",
     "social.linkedin": "Connect on LinkedIn",
     "social.velog": "Velog Archive (64 posts)",
@@ -50,7 +50,7 @@ const I18N = {
     "article.title": "What Is AI Inference?"
   },
   zh: {
-    "intro.title": "Hi, I'm just a curious animal in the IT world",
+    "intro.title": "Curious Quokka",
     "intro.desc": "目前在 Datadog 担任 Sales Engineer，帮助客户顺利落地技术方案。在这里，我深入研究平时容易被忽略的技术原理与底层概念，并整理分享出来！",
     "social.linkedin": "在 LinkedIn 联系我",
     "social.velog": "Velog 归档（64篇）",
