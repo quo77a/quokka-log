@@ -2,23 +2,22 @@
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap');
 
 :root {
-  /* Toss Tech (TDS) Pure White & Borderless Grayscale Surfaces */
+  /* Pure White & Soft Borderless Surfaces */
   --bg: #ffffff;
   --surface: #f9fafb;
   --surface-2: #f2f4f6;
-  --surface-thumb: #f4f5f7;
+  --surface-warm: #fff9eb;
 
-  /* Toss Tech Exact Typography Grayscale */
+  /* Clean Editorial Grayscale */
   --grey-900: #191f28;
   --grey-800: #333d4b;
   --grey-700: #4e5968;
   --grey-600: #6b7684;
   --grey-500: #8b95a1;
-  --grey-300: #d1d6db;
   --border: #e5e8eb;
   --hairline: #f2f4f6;
 
-  /* Yellow Primary (Toss Blue #3182F6 / #E8F3FF -> Warm Yellow Primary) */
+  /* Signature Warm Yellow Primary */
   --primary: #ffd37a;
   --primary-hover: #f7c157;
   --primary-strong: #f5b433;
@@ -26,10 +25,9 @@
   --primary-pill-text: #8a5800;
   --primary-ink: #191f28;
 
-  --max-width: 1140px;
+  --max-width: 1040px;
   --article-width: 720px;
 
-  /* 100% Clean Toss Tech Typography */
   --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
@@ -67,7 +65,7 @@ a {
 }
 
 /* =========================================================
-   Toss Tech Sticky Navigation Bar
+   Sticky Minimal Header
    ========================================================= */
 .site-navbar-wrap {
   position: sticky;
@@ -99,7 +97,6 @@ a {
   gap: 16px;
 }
 
-/* Article detail pages header */
 body > .container > .site-header {
   position: sticky;
   top: 0;
@@ -186,7 +183,7 @@ body > .container > .site-header {
   font-weight: 600;
 }
 
-/* Toss-style Primary Button & Language Switcher (Footer) */
+/* Shared Buttons & Language Switcher */
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -214,9 +211,9 @@ body > .container > .site-header {
   background: var(--surface-2);
   color: var(--grey-700);
   font-weight: 600;
-  font-size: 0.86rem;
-  padding: 9px 14px;
-  border-radius: 8px;
+  font-size: 0.85rem;
+  padding: 8px 14px;
+  border-radius: 999px;
   border: none;
   text-decoration: none;
   cursor: pointer;
@@ -224,8 +221,8 @@ body > .container > .site-header {
 }
 
 .btn-secondary:hover {
-  background: #e5e8eb;
-  color: var(--grey-900);
+  background: var(--primary-soft);
+  color: var(--primary-pill-text);
 }
 
 .lang-switcher {
@@ -259,34 +256,7 @@ body > .container > .site-header {
   font-weight: 700;
 }
 
-/* =========================================================
-   Toss Tech Featured Hero Carousel
-   ========================================================= */
-.hero-section {
-  padding: 48px 0 64px;
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 500px;
-  gap: 56px;
-  align-items: center;
-}
-
-.hero-content {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.hero-badge-row {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 16px;
-}
-
-/* Exact Toss Category Pill (Soft Yellow Tint + Crisp Warm Text) */
+/* Pills */
 .pill-soft {
   display: inline-flex;
   align-items: center;
@@ -294,7 +264,7 @@ body > .container > .site-header {
   border-radius: 6px;
   background: var(--primary-soft);
   color: var(--primary-pill-text);
-  font-size: 0.8125rem;
+  font-size: 0.79rem;
   font-weight: 600;
   line-height: 1.35;
   letter-spacing: -0.01em;
@@ -303,186 +273,272 @@ body > .container > .site-header {
 .pill-primary {
   display: inline-flex;
   align-items: center;
-  padding: 4px 11px;
-  border-radius: 6px;
-  background: var(--primary);
-  color: var(--primary-ink);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  line-height: 1.35;
-}
-
-.pill-grey {
-  display: inline-flex;
-  align-items: center;
   padding: 4px 10px;
   border-radius: 6px;
-  background: var(--surface-2);
-  color: var(--grey-600);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  line-height: 1.35;
-}
-
-.hero-title-link {
-  text-decoration: none;
-  color: var(--grey-900);
-}
-
-.hero-title {
-  margin: 0 0 16px;
-  font-size: 2.25rem;
-  font-weight: 700;
-  line-height: 1.35;
-  letter-spacing: -0.03em;
-  color: var(--grey-900);
-  transition: color 0.15s ease;
-}
-
-.hero-title-link:hover .hero-title {
-  color: var(--primary-pill-text);
-}
-
-.hero-desc {
-  margin: 0 0 32px;
-  font-size: 1.05rem;
-  line-height: 1.65;
-  color: var(--grey-600);
-  max-width: 490px;
-}
-
-.hero-controls {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.carousel-btn {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: none;
-  background: var(--surface-2);
-  color: var(--grey-700);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
-}
-
-.carousel-btn:hover {
   background: var(--primary);
   color: var(--primary-ink);
+  font-size: 0.79rem;
+  font-weight: 700;
+  line-height: 1.35;
 }
 
-.hero-dots {
-  display: inline-flex;
+/* =========================================================
+   1. Personal Author Masthead (Replaces Multi-Team Corporate Vibe)
+   ========================================================= */
+.author-masthead {
+  display: flex;
   align-items: center;
-  gap: 6px;
-  margin-left: 6px;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 40px 0 28px;
+  flex-wrap: wrap;
 }
 
-.hero-dot {
-  width: 8px;
-  height: 8px;
+.masthead-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.masthead-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: var(--primary-soft);
+  padding: 5px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.masthead-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.masthead-name {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--grey-900);
+}
+
+.masthead-role {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--grey-600);
+  background: var(--surface-2);
+  padding: 3px 10px;
   border-radius: 999px;
-  border: none;
-  padding: 0;
-  background: #d1d6db;
-  cursor: pointer;
-  transition: all 0.2s ease;
 }
 
-.hero-dot.active {
-  width: 22px;
-  background: var(--primary-strong);
+.masthead-bio {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--grey-600);
+  line-height: 1.55;
 }
 
-.hero-visual-card {
+/* =========================================================
+   2. Single Featured Spotlight Card (Left Abstract Thumb · Right Text)
+   ========================================================= */
+.featured-section {
+  margin-bottom: 64px;
+}
+
+.featured-card {
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr);
+  gap: 36px;
+  align-items: center;
+  background: var(--surface);
+  border-radius: 24px;
+  padding: 24px 32px 24px 24px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.22s ease, background 0.22s ease;
+}
+
+.featured-card:hover {
+  transform: translateY(-3px);
+  background: var(--surface-warm);
+}
+
+.featured-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 18px;
+  background: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 24px;
-  overflow: hidden;
-  background: var(--surface);
-  aspect-ratio: 16 / 10;
-  padding: 28px;
-  text-decoration: none;
-  transition: transform 0.25s ease;
+  padding: 16px;
+  box-shadow: 0 2px 12px rgba(25, 31, 40, 0.03);
 }
 
-.hero-visual-card:hover {
-  transform: translateY(-4px);
-}
-
-.hero-visual-card img {
+.featured-thumb img {
   width: 100%;
   height: 100%;
   object-fit: contain;
   display: block;
 }
 
+.featured-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.featured-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.featured-date {
+  font-size: 0.84rem;
+  color: var(--grey-500);
+  margin-left: 2px;
+}
+
+.featured-title {
+  margin: 0 0 12px;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.36;
+  letter-spacing: -0.03em;
+  color: var(--grey-900);
+  transition: color 0.15s ease;
+}
+
+.featured-card:hover .featured-title {
+  color: var(--primary-pill-text);
+}
+
+.featured-desc {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--grey-600);
+}
+
 /* =========================================================
-   Main Toss Tech Section Header & 2-Column Layout
+   3. Horizontal Category Pill Bar + 2-Column Editorial Card Grid
    ========================================================= */
 .articles-section {
   scroll-margin-top: 84px;
 }
 
-.section-intro {
-  margin-bottom: 44px;
+.articles-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.section-heading-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
 }
 
 .section-heading {
-  margin: 0 0 10px;
-  font-size: 2.15rem;
+  margin: 0;
+  font-size: 1.6rem;
   font-weight: 700;
   letter-spacing: -0.03em;
-  line-height: 1.25;
   color: var(--grey-900);
 }
 
-.section-sub {
-  margin: 0;
-  font-size: 1.06rem;
-  color: var(--grey-600);
-  font-weight: 400;
+.post-count {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--grey-500);
 }
 
-.main-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 304px;
-  gap: 68px;
-  align-items: start;
+.category-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
-/* Borderless Spacious Toss Article Feed */
-.article-feed {
+.cat-pill {
+  border: none;
+  background: var(--surface-2);
+  color: var(--grey-700);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.cat-pill:hover {
+  background: var(--primary-soft);
+  color: var(--primary-pill-text);
+}
+
+.cat-pill.active {
+  background: var(--primary);
+  color: var(--primary-ink);
+  font-weight: 700;
+}
+
+/* 2-Column Clean Editorial Grid */
+.article-grid {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 48px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 44px 32px;
 }
 
 .feed-item.hidden {
   display: none;
 }
 
-.feed-link {
+.post-card {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 32px;
+  flex-direction: column;
   text-decoration: none;
   color: inherit;
 }
 
-.feed-text {
-  flex: 1;
-  min-width: 0;
+.post-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 20px;
+  background: var(--surface);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  margin-bottom: 18px;
+  transition: transform 0.22s ease, background 0.22s ease;
+}
+
+.post-card:hover .post-thumb {
+  transform: translateY(-4px);
+  background: var(--surface-warm);
+}
+
+.post-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .feed-pills {
@@ -495,22 +551,22 @@ body > .container > .site-header {
 
 .feed-title {
   margin: 0 0 8px;
-  font-size: 1.3rem;
+  font-size: 1.24rem;
   font-weight: 700;
-  line-height: 1.44;
+  line-height: 1.42;
   letter-spacing: -0.025em;
   color: var(--grey-900);
   transition: color 0.15s ease;
 }
 
-.feed-link:hover .feed-title {
+.post-card:hover .feed-title {
   color: var(--primary-pill-text);
 }
 
 .feed-excerpt {
   margin: 0 0 10px;
-  font-size: 0.95rem;
-  line-height: 1.62;
+  font-size: 0.94rem;
+  line-height: 1.6;
   color: var(--grey-600);
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -519,275 +575,26 @@ body > .container > .site-header {
 }
 
 .feed-date {
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   color: var(--grey-500);
-  font-weight: 400;
-}
-
-.feed-thumb {
-  width: 236px;
-  height: 148px;
-  border-radius: 16px;
-  background: var(--surface);
-  overflow: hidden;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px;
-  transition: transform 0.22s ease, background 0.2s ease;
-}
-
-.feed-link:hover .feed-thumb {
-  transform: translateY(-3px);
-  background: var(--primary-soft);
-}
-
-.feed-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.feed-thumb svg {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-/* =========================================================
-   Right Sticky Toss Sidebar (직무/주제 카테고리 + 인기 있는 글 + 프로필)
-   ========================================================= */
-.sidebar {
-  position: sticky;
-  top: 84px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.sidebar-card {
-  background: var(--surface);
-  border-radius: 24px;
-  padding: 26px 24px;
-}
-
-.sidebar-card-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 18px;
-}
-
-.sidebar-label {
-  margin: 0;
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--grey-800);
-  letter-spacing: -0.02em;
-}
-
-.reset-btn {
-  border: none;
-  background: #ffffff;
-  color: var(--grey-600);
-  font-family: var(--font-sans);
-  font-size: 0.8rem;
-  font-weight: 600;
-  padding: 5px 12px;
-  border-radius: 999px;
-  cursor: pointer;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-  transition: color 0.15s ease, background 0.15s ease;
-}
-
-.reset-btn:hover {
-  color: var(--grey-900);
-  background: var(--primary-soft);
-}
-
-/* Toss Category Checkboxes (Exact match to toss.tech/category/engineering) */
-.filter-check-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.filter-check-label {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  cursor: pointer;
-  user-select: none;
-  font-size: 0.92rem;
-  font-weight: 500;
-  color: var(--grey-700);
-  transition: color 0.14s ease;
-}
-
-.filter-check-label:hover {
-  color: var(--grey-900);
-}
-
-.filter-checkbox {
-  appearance: none;
-  -webkit-appearance: none;
-  width: 20px;
-  height: 20px;
-  border-radius: 6px;
-  border: 1.5px solid var(--grey-300);
-  background: #ffffff;
-  margin: 0;
-  cursor: pointer;
-  position: relative;
-  flex-shrink: 0;
-  transition: background 0.14s ease, border-color 0.14s ease;
-}
-
-.filter-checkbox:hover {
-  border-color: var(--primary-strong);
-}
-
-.filter-checkbox:checked {
-  background: var(--primary);
-  border-color: var(--primary-strong);
-}
-
-.filter-checkbox:checked::after {
-  content: "";
-  position: absolute;
-  left: 6px;
-  top: 2.5px;
-  width: 5px;
-  height: 9px;
-  border: solid var(--grey-900);
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
-}
-
-.filter-check-label:has(.filter-checkbox:checked) {
-  color: var(--grey-900);
-  font-weight: 600;
-}
-
-/* Toss Popular Articles Card */
-.popular-list {
-  list-style: none;
-  margin: 18px 0 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.popular-item a {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  text-decoration: none;
-}
-
-.popular-rank {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--primary-soft);
-  color: var(--primary-pill-text);
-  font-size: 0.78rem;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-
-.popular-title {
-  display: block;
-  font-size: 0.93rem;
-  font-weight: 600;
-  line-height: 1.45;
-  color: var(--grey-800);
-  margin-bottom: 3px;
-  letter-spacing: -0.015em;
-  transition: color 0.15s ease;
-}
-
-.popular-item a:hover .popular-title {
-  color: var(--primary-pill-text);
-}
-
-.popular-meta {
-  display: block;
-  font-size: 0.79rem;
-  color: var(--grey-500);
-}
-
-/* Curious Quokka Minimal Toss Profile Card */
-.profile-top {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.avatar {
-  width: 56px;
-  height: 56px;
-  border-radius: 16px;
-  background: #ffffff;
-  padding: 4px;
-  object-fit: contain;
-  flex-shrink: 0;
-}
-
-.profile-name {
-  margin: 0 0 2px;
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--grey-900);
-  letter-spacing: -0.02em;
-}
-
-.profile-role {
-  margin: 0;
-  font-size: 0.78rem;
-  color: var(--grey-500);
-  font-weight: 500;
-}
-
-.profile-bio {
-  margin: 0 0 14px;
-  font-size: 0.86rem;
-  line-height: 1.58;
-  color: var(--grey-600);
-}
-
-.profile-actions {
-  display: flex;
-  flex-direction: column;
 }
 
 /* =========================================================
    Playbooks Section (#playbooks)
    ========================================================= */
 .playbooks-section {
-  margin-top: 84px;
+  margin-top: 88px;
   scroll-margin-top: 84px;
 }
 
 .playbooks-section .section-heading {
-  font-size: 1.65rem;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
 .playbook-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  gap: 24px;
 }
 
 .playbook-card {
@@ -798,13 +605,13 @@ body > .container > .site-header {
 }
 
 .playbook-card:hover {
-  background: var(--primary-soft);
+  background: var(--surface-warm);
   transform: translateY(-2px);
 }
 
 .playbook-card h3 {
   margin: 0 0 8px;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-family: var(--font-mono);
   font-weight: 600;
   display: inline-block;
@@ -822,7 +629,7 @@ body > .container > .site-header {
 }
 
 /* =========================================================
-   Article Detail Pages (posts/*.html) — Toss Tech Reader
+   Article Detail Pages (posts/*.html)
    ========================================================= */
 article {
   max-width: var(--article-width);
@@ -1083,23 +890,16 @@ article {
 /* =========================================================
    Responsive Breakpoints
    ========================================================= */
-@media (max-width: 980px) {
-  .hero-grid {
+@media (max-width: 880px) {
+  .featured-card {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 20px;
+    padding: 20px;
   }
-  .hero-visual-card {
-    order: -1;
-  }
-  .main-grid {
-    grid-template-columns: 1fr;
-    gap: 48px;
-  }
-  .sidebar {
-    position: static;
-  }
+  .article-grid,
   .playbook-grid {
     grid-template-columns: 1fr;
+    gap: 36px;
   }
 }
 
@@ -1111,20 +911,11 @@ article {
     margin: 0 -20px 36px;
     padding: 0 20px;
   }
-  .hero-title {
-    font-size: 1.75rem;
+  .author-masthead {
+    padding: 28px 0 20px;
   }
-  .section-heading {
-    font-size: 1.7rem;
-  }
-  .feed-link {
-    flex-direction: column-reverse;
-    align-items: stretch;
-    gap: 16px;
-  }
-  .feed-thumb {
-    width: 100%;
-    height: 184px;
+  .featured-title {
+    font-size: 1.45rem;
   }
   .article-header h1 {
     font-size: 1.8rem;

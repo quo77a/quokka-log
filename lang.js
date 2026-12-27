@@ -2,13 +2,11 @@ const I18N = {
   ko: {
     "nav.articles": "전체 아티클",
     "nav.playbooks": "플레이북",
+    "ui.featured": "최신 대표 글",
     "feed.heading": "전체 아티클",
-    "feed.sub": "무심코 지나쳤던 기술적 원리와 문제를 정의하고 파고든 기록을 만나보세요",
-    "sidebar.categories": "주제 카테고리",
-    "sidebar.reset": "초기화",
-    "sidebar.popular": "인기 있는 글",
+    "cat.all": "전체",
     "intro.title": "Curious Quokka",
-    "intro.desc": "Datadog에서 Sales Engineer로 고객의 기술 도입을 돕고 있습니다. 무심코 지나쳤던 기술적 원리와 개념을 깊이 공부해 기록합니다.",
+    "intro.desc": "평소 무심코 지나쳤던 인프라·AI·보안의 기술적 원리를 정의하고 깊이 파고들어 기록합니다.",
     "social.linkedin": "LinkedIn 소통하기",
     "sec.title": "소프트웨어 보안은 어떻게 시작하면 좋을까요?",
     "sec.hook": "OWASP Top 10과 CVE 같은 위협 분류부터 Log·Event·Trace·Kernel Event 데이터, 그리고 Signal·Triage·Investigate 대응 흐름까지 보안을 처음 시작하는 팀을 위한 기본 지도.",
@@ -37,13 +35,11 @@ const I18N = {
   en: {
     "nav.articles": "Articles",
     "nav.playbooks": "Playbooks",
+    "ui.featured": "Featured",
     "feed.heading": "All Articles",
-    "feed.sub": "Deep dives into technical principles, architecture, and real-world engineering problems",
-    "sidebar.categories": "Categories",
-    "sidebar.reset": "Reset",
-    "sidebar.popular": "Popular Reads",
+    "cat.all": "All",
     "intro.title": "Curious Quokka",
-    "intro.desc": "Sales Engineer at Datadog—digging into under-the-hood technical principles and sharing practical notes.",
+    "intro.desc": "Digging into under-the-hood principles across infrastructure, AI, and security—and sharing clear engineering notes.",
     "social.linkedin": "Connect on LinkedIn",
     "sec.title": "How Should You Get Started with Software Security?",
     "sec.hook": "A practical starter map for teams new to security: OWASP Top 10 & CVE threats, Log·Event·Trace·Kernel telemetry, and the Signal → Triage → Investigate response loop.",
@@ -72,13 +68,11 @@ const I18N = {
   zh: {
     "nav.articles": "全部文章",
     "nav.playbooks": "实战手册",
+    "ui.featured": "精选推荐",
     "feed.heading": "全部文章",
-    "feed.sub": "深入拆解平时容易被忽略的技术底层原理与工程实践记录",
-    "sidebar.categories": "主题分类",
-    "sidebar.reset": "重置",
-    "sidebar.popular": "热门文章",
+    "cat.all": "全部",
     "intro.title": "Curious Quokka",
-    "intro.desc": "目前在 Datadog 担任 Sales Engineer，深入研究底层技术原理并整理分享。",
+    "intro.desc": "深入拆解平时容易忽略的基础设施、AI 与安全底层技术原理并记录分享。",
     "social.linkedin": "LinkedIn 交流",
     "sec.title": "软件安全应该从哪里开始入手？",
     "sec.hook": "面向初次建立安全体系的团队：从 OWASP Top 10 与 CVE 威胁分类，到 Log·Event·Trace·Kernel 遥测数据，再到 Signal → Triage → Investigate 响应闭环。",
@@ -106,73 +100,8 @@ const I18N = {
   }
 };
 
-const HERO_SLIDES = [
-  {
-    category: "Security",
-    readMin: "6 min read",
-    titleKey: "sec.title",
-    descKey: "sec.hook",
-    url: "./posts/software-security-basics.html",
-    image: "./images/thumbs/thumb-security.svg?v=20261227k"
-  },
-  {
-    category: "AI / ML",
-    readMin: "7 min read",
-    titleKey: "post1.title",
-    descKey: "post1.hook",
-    url: "./posts/ai-inference.html",
-    image: "./images/thumbs/thumb-ai-inference.svg?v=20261227k"
-  },
-  {
-    category: "Observability",
-    readMin: "7 min read",
-    titleKey: "post2.title",
-    descKey: "post2.hook",
-    url: "./posts/ai-agent-monitoring.html",
-    image: "./images/thumbs/thumb-ai-agent.svg?v=20261227k"
-  },
-  {
-    category: "Infra Engineering",
-    readMin: "8 min read",
-    titleKey: "post4.title",
-    descKey: "post4.hook",
-    url: "./posts/infra-metrics.html",
-    image: "./images/thumbs/thumb-infra-metrics.svg?v=20261227k"
-  }
-];
-
-let currentLang = "ko";
-let currentSlide = 0;
-
-function renderHeroSlide(index) {
-  const heroTitle = document.getElementById("hero-title");
-  if (!heroTitle) return;
-
-  currentSlide = (index + HERO_SLIDES.length) % HERO_SLIDES.length;
-  const slide = HERO_SLIDES[currentSlide];
-  const dict = I18N[currentLang] || I18N.ko;
-
-  document.getElementById("hero-category").textContent = slide.category;
-  document.getElementById("hero-meta").textContent = slide.readMin;
-  heroTitle.setAttribute("data-i18n", slide.titleKey);
-  heroTitle.textContent = dict[slide.titleKey];
-
-  const heroDesc = document.getElementById("hero-desc");
-  heroDesc.setAttribute("data-i18n", slide.descKey);
-  heroDesc.textContent = dict[slide.descKey];
-
-  document.getElementById("hero-link").setAttribute("href", slide.url);
-  document.getElementById("hero-visual-link").setAttribute("href", slide.url);
-  document.getElementById("hero-image").setAttribute("src", slide.image);
-
-  document.querySelectorAll(".hero-dot").forEach((dot, i) => {
-    dot.classList.toggle("active", i === currentSlide);
-  });
-}
-
 function applyLang(lang) {
   const safeLang = I18N[lang] ? lang : "ko";
-  currentLang = safeLang;
   localStorage.setItem("jisu_lang", safeLang);
   document.documentElement.lang = safeLang === "zh" ? "zh-CN" : safeLang;
 
@@ -190,24 +119,28 @@ function applyLang(lang) {
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.classList.toggle("active", btn.getAttribute("data-set-lang") === safeLang);
   });
-
-  renderHeroSlide(currentSlide);
 }
 
-function updateCheckboxFilters() {
-  const checked = Array.from(document.querySelectorAll(".filter-checkbox:checked")).map(
-    (cb) => cb.value
-  );
-  const feedItems = document.querySelectorAll(".feed-item");
-  feedItems.forEach((item) => {
-    if (checked.length === 0) {
-      item.classList.remove("hidden");
-      return;
-    }
-    const cats = (item.getAttribute("data-category") || "").split(/\s+/);
-    const match = checked.some((val) => cats.includes(val));
-    item.classList.toggle("hidden", !match);
+function setCategoryFilter(filter) {
+  const pills = document.querySelectorAll(".cat-pill");
+  const items = document.querySelectorAll(".feed-item");
+  let visibleCount = 0;
+
+  pills.forEach((pill) => {
+    pill.classList.toggle("active", pill.getAttribute("data-filter") === filter);
   });
+
+  items.forEach((item) => {
+    const cats = (item.getAttribute("data-category") || "").split(/\s+/);
+    const show = filter === "all" || cats.includes(filter);
+    item.classList.toggle("hidden", !show);
+    if (show) visibleCount += 1;
+  });
+
+  const countEl = document.getElementById("post-count");
+  if (countEl) {
+    countEl.textContent = String(visibleCount);
+  }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -220,32 +153,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Hero Carousel Controls
-  const prevBtn = document.getElementById("hero-prev");
-  const nextBtn = document.getElementById("hero-next");
-  if (prevBtn && nextBtn) {
-    prevBtn.addEventListener("click", () => renderHeroSlide(currentSlide - 1));
-    nextBtn.addEventListener("click", () => renderHeroSlide(currentSlide + 1));
-    document.querySelectorAll(".hero-dot").forEach((dot) => {
-      dot.addEventListener("click", () => {
-        renderHeroSlide(Number(dot.getAttribute("data-slide") || 0));
-      });
+  document.querySelectorAll(".cat-pill").forEach((pill) => {
+    pill.addEventListener("click", () => {
+      setCategoryFilter(pill.getAttribute("data-filter") || "all");
     });
-  }
-
-  // Toss Tech Checkbox Category Filter + Reset
-  const checkboxes = document.querySelectorAll(".filter-checkbox");
-  checkboxes.forEach((cb) => {
-    cb.addEventListener("change", updateCheckboxFilters);
   });
-
-  const resetBtn = document.getElementById("filter-reset");
-  if (resetBtn) {
-    resetBtn.addEventListener("click", () => {
-      checkboxes.forEach((cb) => {
-        cb.checked = false;
-      });
-      updateCheckboxFilters();
-    });
-  }
 });
