@@ -1,0 +1,15 @@
+<svg viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Shared Pod Sandbox Boundary -->
+  <rect x="44" y="32" width="232" height="136" rx="22" fill="#FFFFFF" stroke="#D1D6DB" stroke-width="2" stroke-dasharray="6 5"/>
+
+  <!-- App Container + Sidecar Container -->
+  <rect x="72" y="56" width="76" height="64" rx="14" fill="#FFD37A"/>
+  <circle cx="92" cy="76" r="5" fill="#191F28"/>
+  <rect x="172" y="56" width="76" height="64" rx="14" fill="#FFF4D9" stroke="#F5B433" stroke-width="1.8"/>
+
+  <!-- Shared Localhost Loopback Bridge -->
+  <line x1="148" y1="88" x2="172" y2="88" stroke="#8B95A1" stroke-width="2.2"/>
+
+  <!-- Shared Volume / Network Namespace Bar -->
+  <rect x="72" y="132" width="176" height="18" rx="6" fill="#F2F4F6"/>
+</svg>

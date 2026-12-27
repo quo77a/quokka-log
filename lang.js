@@ -113,7 +113,7 @@ const HERO_SLIDES = [
     titleKey: "sec.title",
     descKey: "sec.hook",
     url: "./posts/software-security-basics.html",
-    image: "./images/cover-security-bw.png"
+    image: "./images/thumbs/thumb-security.svg?v=20261227k"
   },
   {
     category: "AI / ML",
@@ -121,7 +121,7 @@ const HERO_SLIDES = [
     titleKey: "post1.title",
     descKey: "post1.hook",
     url: "./posts/ai-inference.html",
-    image: "./images/cover-ai-inference-bw.png"
+    image: "./images/thumbs/thumb-ai-inference.svg?v=20261227k"
   },
   {
     category: "Observability",
@@ -129,7 +129,7 @@ const HERO_SLIDES = [
     titleKey: "post2.title",
     descKey: "post2.hook",
     url: "./posts/ai-agent-monitoring.html",
-    image: "./images/cover-silent-failure-bw.png"
+    image: "./images/thumbs/thumb-ai-agent.svg?v=20261227k"
   },
   {
     category: "Infra Engineering",
@@ -137,7 +137,7 @@ const HERO_SLIDES = [
     titleKey: "post4.title",
     descKey: "post4.hook",
     url: "./posts/infra-metrics.html",
-    image: "./images/cover-infra-metrics-bw.png"
+    image: "./images/thumbs/thumb-infra-metrics.svg?v=20261227k"
   }
 ];
 

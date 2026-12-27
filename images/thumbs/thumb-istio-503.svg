@@ -1,0 +1,16 @@
+<svg viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Client / Envoy Sidecar Node -->
+  <rect x="44" y="68" width="64" height="64" rx="16" fill="#FFD37A"/>
+  <circle cx="76" cy="100" r="7" fill="#191F28"/>
+
+  <!-- Interrupted Mesh Connection Path -->
+  <line x1="108" y1="100" x2="212" y2="100" stroke="#8B95A1" stroke-width="2.2" stroke-dasharray="6 5"/>
+
+  <!-- 503 Connection Refused Badge -->
+  <circle cx="160" cy="100" r="20" fill="#FFF4D9" stroke="#F5B433" stroke-width="2"/>
+  <path d="M154 94L166 106M166 94L154 106" stroke="#191F28" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Target Upstream Container Socket -->
+  <rect x="212" y="68" width="64" height="64" rx="16" fill="#FFFFFF" stroke="#D1D6DB" stroke-width="1.8"/>
+  <rect x="232" y="88" width="24" height="24" rx="6" fill="#F2F4F6"/>
+</svg>

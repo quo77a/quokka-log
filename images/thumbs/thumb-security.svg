@@ -1,0 +1,24 @@
+<svg viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Left Telemetry Streams (Log · Trace · Kernel) -->
+  <rect x="34" y="48" width="76" height="20" rx="6" fill="#FFFFFF" stroke="#D1D6DB" stroke-width="1.8"/>
+  <circle cx="47" cy="58" r="3.5" fill="#8B95A1"/>
+  <rect x="34" y="90" width="76" height="20" rx="6" fill="#FFF4D9" stroke="#F5B433" stroke-width="1.8"/>
+  <circle cx="47" cy="100" r="3.5" fill="#F5B433"/>
+  <rect x="34" y="132" width="76" height="20" rx="6" fill="#FFFFFF" stroke="#D1D6DB" stroke-width="1.8"/>
+  <circle cx="47" cy="142" r="3.5" fill="#8B95A1"/>
+
+  <!-- Detection Pipeline Connectors -->
+  <path d="M110 58H132C138 58 142 62 142 68V86" stroke="#8B95A1" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="110" y1="100" x2="146" y2="100" stroke="#8B95A1" stroke-width="1.8"/>
+  <path d="M110 142H132C138 142 142 138 142 132V114" stroke="#8B95A1" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Central Abstract Security Shield / Signal Gate -->
+  <path d="M180 44L222 60V98C222 126 204 146 180 156C156 146 138 126 138 98V60L180 44Z" fill="#FFD37A"/>
+  <path d="M180 62L206 72V97C206 115 195 129 180 136C165 129 154 115 154 97V72L180 62Z" fill="#FFF4D9" stroke="#F5B433" stroke-width="1.6"/>
+  <circle cx="180" cy="98" r="7" fill="#191F28"/>
+
+  <!-- Right Verified Triage Signal -->
+  <line x1="222" y1="100" x2="246" y2="100" stroke="#8B95A1" stroke-width="1.8" stroke-dasharray="4 4"/>
+  <rect x="246" y="86" width="42" height="28" rx="8" fill="#FFFFFF" stroke="#D1D6DB" stroke-width="1.8"/>
+  <path d="M261 100L265.5 104.5L274 95.5" stroke="#191F28" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
