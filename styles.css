@@ -2,17 +2,17 @@
 @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Gaegu:wght@400;700&family=Gowun+Dodum&family=JetBrains+Mono:wght@400;600&family=Patrick+Hand&display=swap');
 
 :root {
-  --bg: #fcfbf7;
-  --surface: #f5f2e8;
-  --card-bg: #fffefb;
+  --bg: #ffffff;
+  --surface: #f4f4f5;
+  --card-bg: #ffffff;
   --text: #18181b;
-  --muted: #57534e;
-  --border: #e2dccb;
+  --muted: #52525b;
+  --border: #e4e4e7;
   --ink-border: #27272a;
-  --accent: #b88200;
-  --accent-soft: #fef3c7;
-  --highlighter: rgba(250, 204, 21, 0.42);
-  --code-bg: #f4f1e8;
+  --accent: #18181b;
+  --accent-soft: #f4f4f5;
+  --highlighter: rgba(24, 24, 27, 0.07);
+  --code-bg: #f4f4f5;
   --max-width: 740px;
 
   --font-body: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -34,7 +34,7 @@ html {
 body {
   margin: 0;
   background-color: var(--bg);
-  background-image: radial-gradient(rgba(24, 24, 27, 0.085) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(24, 24, 27, 0.06) 1px, transparent 1px);
   background-size: 22px 22px;
   color: var(--text);
   font-family: var(--font-body);
@@ -71,7 +71,7 @@ body {
 }
 
 .brand span {
-  color: var(--accent);
+  color: #71717a;
 }
 
 .nav {
@@ -124,7 +124,7 @@ body {
 
 .lang-btn.active {
   background: var(--ink-border);
-  color: #fffefb;
+  color: #ffffff;
 }
 
 .lang-content {
@@ -160,7 +160,7 @@ body {
   padding: 0;
   object-fit: cover;
   flex-shrink: 0;
-  background: #fcfbf7;
+  background: #ffffff;
 }
 
 .intro h1 {
@@ -171,7 +171,6 @@ body {
   letter-spacing: 0.005em;
   margin: 0 0 8px;
   display: inline;
-  background: linear-gradient(transparent 62%, var(--highlighter) 62%);
 }
 
 .intro-sub {
@@ -197,14 +196,14 @@ body {
 .squiggly {
   color: var(--text);
   text-decoration: underline;
-  text-decoration-color: var(--accent);
+  text-decoration-color: var(--ink-border);
   text-underline-offset: 4px;
-  text-decoration-thickness: 2.2px;
+  text-decoration-thickness: 1.8px;
   font-weight: 600;
 }
 
 .squiggly:hover {
-  color: var(--accent);
+  color: #000000;
   text-decoration-style: wavy;
 }
 
@@ -212,12 +211,12 @@ body {
 .section-label {
   display: inline-block;
   font-family: var(--font-hand-en);
-  font-size: 1.35rem;
+  font-size: 1.4rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   color: var(--text);
-  background: linear-gradient(transparent 58%, var(--highlighter) 58%);
-  padding: 0 6px;
+  border-bottom: 2px solid var(--ink-border);
+  padding: 0 2px 2px;
   margin: 0 0 24px;
 }
 
@@ -399,7 +398,6 @@ body {
   font-size: 1.02rem;
   font-family: var(--font-mono);
   display: inline-block;
-  background: linear-gradient(transparent 60%, var(--highlighter) 60%);
 }
 
 .playbook-card p {
@@ -467,8 +465,8 @@ body {
 }
 
 .article-body strong {
-  background: linear-gradient(transparent 68%, rgba(250, 204, 21, 0.28) 68%);
-  padding: 0 2px;
+  font-weight: 700;
+  color: #09090b;
 }
 
 .article-body ul,
@@ -491,7 +489,7 @@ body {
   border-radius: 14px;
   border: 1.5px solid var(--ink-border);
   box-shadow: 4px 4px 0 rgba(24, 24, 27, 0.85);
-  background: #fcfbf7;
+  background: #ffffff;
   display: block;
 }
 
@@ -565,7 +563,7 @@ body {
 
 .callout {
   position: relative;
-  background: #fffdf4;
+  background: #fafafa;
   border: 1.5px solid var(--ink-border);
   box-shadow: 3px 3px 0 var(--ink-border);
   padding: 16px 20px;
@@ -583,7 +581,7 @@ body {
   display: block;
   font-family: var(--font-hand-en);
   font-size: 1.15rem;
-  color: var(--accent);
+  color: var(--muted);
   margin-bottom: 4px;
 }
 
