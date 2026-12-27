@@ -153,14 +153,14 @@ body {
 }
 
 .avatar {
-  width: 108px;
-  height: 108px;
+  width: 112px;
+  height: 112px;
   border-radius: 14px;
   border: 1.5px solid var(--ink-border);
-  padding: 4px;
-  object-fit: contain;
+  padding: 0;
+  object-fit: cover;
   flex-shrink: 0;
-  background: #ffffff;
+  background: #fcfbf7;
 }
 
 .intro h1 {

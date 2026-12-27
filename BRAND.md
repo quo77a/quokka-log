@@ -7,7 +7,9 @@ AI가 매끈하고 획일적인 화면과 도식을 쏟아내는 시대에, **�
 ## 1. 브랜드 슬로건 & 페르소나
 
 - **헤드라인**: `"Curious Quokka"`
-- **캐릭터 시그니처**: 동그란 안경을 쓴 흑백 잉크 펜화 쿼카 (`@quo77a`)
+- **공식 마스코트 (`images/avatar.png`)**: **스누피(Peanuts) 모티프 미니멀 단선 펜화 쿼카** (`@quo77a`)
+  - 털 결 해칭이나 과하게 부푼 볼살을 넣지 않고, 매끈한 단일 검정 잉크 외곽선·작은 점 눈·까만 타원형 코·슬림한 얼굴 라인으로 담백하게 그림
+  - 기본 포즈는 크림지(`#FCFBF7`) 위에서 옆모습(3/4 측면)으로 몸을 살짝 숙여 동그란 돋보기로 바닥의 작은 머스타드 별(`#F6D365`)을 관찰하는 호기심 많은 모습
 - **핵심 인상**: 어렵고 추상적인 인프라·AI·보안 원리를 한 겹 아래까지 파고들어 손그림 노트로 명쾌하게 풀어주는 엔지니어
 
 ---
@@ -50,7 +52,7 @@ AI가 매끈하고 획일적인 화면과 도식을 쏟아내는 시대에, **�
 2. **외곽선**: 손으로 그린 듯 자연스러운 검정 만년필 잉크 박스 + 모서리 미세 사선 해칭(Corner Hatching) + 손그림 화살표
 3. **원포인트 형광펜**: 상단 제목 밑줄과 각 단계 소제목 뒤에만 **머스타드 형광펜(`#F6D365`)** 스와이프 적용 (파랑·초록·빨강 등 다른 색상 배제)
 4. **레터링**: 둥글고 또렷한 손글씨풍 텍스트로 핵심 키워드만 간결하게 표기
-5. **쿼카 한 줄 코멘트**: 우측 하단 구석에 **동그란 안경을 쓴 흑백 잉크 쿼카**가 돋보기·주사위·포인터 등을 들고 말풍선으로 핵심 통찰 한 줄을 던짐
+5. **쿼카 한 줄 코멘트**: 우측 하단 구석에 **스누피 모티프 미니멀 흑백 단선 쿼카**(털 해칭·통통한 볼살 금지, 돋보기·안경·포인터 소품 활용 가능)가 말풍선으로 핵심 통찰 한 줄을 던짐
 
 ### 4-3. 다이어그램 생성 프롬프트 템플릿
 새 글을 쓸 때 아래 템플릿의 `[...]` 부분만 바꿔 생성하면 언제든 동일한 화풍을 유지할 수 있습니다.
@@ -62,6 +64,6 @@ Show [2 or 3] connected hand-drawn ink boxes:
 - Box 1 header (mustard highlighter): "[1. STEP ONE]" — bullets: [SHORT BULLETS]
 - Box 2 header (mustard highlighter): "[2. STEP TWO]" — bullets: [SHORT BULLETS]
 - Box 3 header (mustard highlighter): "[3. STEP THREE]" — bullets: [SHORT BULLETS]
-In the bottom-right corner, draw a cute black-and-white ink Quokka wearing round glasses with a hand-drawn speech bubble saying: "[SHORT 3-5 WORD TAKEAWAY!]".
+In the bottom-right corner, draw a minimalist Peanuts/Snoopy-inspired smooth single-line black-and-white ink Quokka (slim face, tiny dot eyes, black oval nose, NO fur strokes or chubby cheeks, holding a magnifying glass or wearing round glasses) with a hand-drawn speech bubble saying: "[SHORT 3-5 WORD TAKEAWAY!]".
 Keep every word neat, large, legible, and accurately spelled with generous whitespace.
 ```
