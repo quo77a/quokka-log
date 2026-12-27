@@ -4,8 +4,8 @@ const I18N = {
     "intro.desc": "Datadog에서 Sales Engineer로 고객의 기술 도입을 돕고 있습니다. 평소 무심코 지나쳤던 기술적 원리와 개념들을 깊이 공부해 정리하고 소개합니다!",
     "social.linkedin": "LinkedIn에서 소통하기",
     "social.velog": "Velog 아카이브 (64편)",
-    "post1.title": "AI 추론이란 무엇인가?? (feat. Gemini 4와 Thinking Level)",
-    "post1.hook": "AI는 왜 어떤 때는 1초 만에 답하고, 어떤 때는 한참을 고민할까요? 그 뒤에서 벌어지는 확률과 GPU의 이야기.",
+    "post1.title": "AI의 추론이란 무엇일까요?",
+    "post1.hook": "Gemini Neon과 Helium, 그리고 Thinking과 Fast 모드는 어디서 차이가 날까요? 통계적 추측부터 자체 모델 서빙 시 추적해야 할 KV Cache·GPU HBM·RAM까지 정리했습니다.",
     "post2.title": "AI Agent의 운영 관리는 일반 애플리케이션과 어떻게 다를까??",
     "post2.hook": "HTTP 200 OK. 에러 로그는 0건. 그런데 고객에게는 완전히 틀린 답이 나갔습니다.",
     "post3.title": "Application Instrumentation 이란??",
@@ -20,15 +20,15 @@ const I18N = {
     "pb1.desc": "AI Agent의 Silent Failure를 검증하기 위한 OpenTelemetry GenAI 트레이싱 및 Evaluation 체크리스트 모음.",
     "pb2.desc": "Kubernetes, Istio, TCP 소켓, APM 현장에서 자주 만나는 장애 패턴을 재현과 함께 정리한 실전 노트.",
     "article.back": "← 전체 글 목록으로",
-    "article.title": "AI 추론이란 무엇인가?? (feat. Gemini 4와 Thinking Level)"
+    "article.title": "AI의 추론이란 무엇일까요?"
   },
   en: {
     "intro.title": "Hi, I'm just a curious animal in the IT world",
     "intro.desc": "I work as a Sales Engineer at Datadog, helping customers adopt technology effectively. Here, I dig into technical principles and concepts that are easy to overlook and share what I learn!",
     "social.linkedin": "Connect on LinkedIn",
     "social.velog": "Velog Archive (64 posts)",
-    "post1.title": "What is AI Inference?? (feat. Gemini 4 & Thinking Level)",
-    "post1.hook": "Why does AI answer in a second sometimes, and pause to think the next? Inside the probabilities and GPU mechanics behind inference.",
+    "post1.title": "What Is AI Inference?",
+    "post1.hook": "Where do the differences between Gemini Neon, Helium, and Thinking vs. Fast modes come from? From statistical guessing to tracking KV Cache, GPU HBM, and RAM in production.",
     "post2.title": "How is AI Agent Operations Different from Traditional Apps??",
     "post2.hook": "HTTP 200 OK. Zero error logs. Yet the user got a completely wrong answer.",
     "post3.title": "What is Application Instrumentation??",
@@ -43,15 +43,15 @@ const I18N = {
     "pb1.desc": "OpenTelemetry GenAI tracing and Evaluation checklists designed to catch silent failures in production AI agents.",
     "pb2.desc": "Field notes covering recurring Kubernetes, Istio, TCP socket, and APM incident patterns with reproducible steps.",
     "article.back": "← Back to all writing",
-    "article.title": "What is AI Inference?? (feat. Gemini 4 & Thinking Level)"
+    "article.title": "What Is AI Inference?"
   },
   zh: {
     "intro.title": "Hi, I'm just a curious animal in the IT world",
     "intro.desc": "目前在 Datadog 担任 Sales Engineer，帮助客户顺利落地技术方案。在这里，我深入研究平时容易被忽略的技术原理与底层概念，并整理分享出来！",
     "social.linkedin": "在 LinkedIn 联系我",
     "social.velog": "Velog 归档（64篇）",
-    "post1.title": "什么是 AI 推理（Inference）??（以 Gemini 4 与 Thinking Level 为例）",
-    "post1.hook": "为什么 AI 有时一秒作答，有时却要停下来思考半天？揭开推理背后的概率分布与 GPU 机制。",
+    "post1.title": "什么是 AI 的推理？",
+    "post1.hook": "Gemini Neon 与 Helium，以及 Thinking 与 Fast 模式的差异究竟从何而来？从统计猜测讲到私有化部署必须追踪的 KV Cache、GPU HBM 与 RAM。",
     "post2.title": "AI Agent 的运维管理与传统应用有何不同??",
     "post2.hook": "HTTP 200 OK，零错误日志，但用户拿到的却是一个完全错误的答案。",
     "post3.title": "什么是 Application Instrumentation（应用埋点/插桩）??",
@@ -66,7 +66,7 @@ const I18N = {
     "pb1.desc": "用于检测生产环境 AI Agent 静默失败的 OpenTelemetry GenAI 链路追踪与 Evaluation 检查清单。",
     "pb2.desc": "汇总 Kubernetes、Istio、TCP Socket 与 APM 现场高频故障模式及复现步骤的实战笔记。",
     "article.back": "← 返回文章列表",
-    "article.title": "什么是 AI 推理（Inference）??（以 Gemini 4 与 Thinking Level 为例）"
+    "article.title": "什么是 AI 的推理？"
   }
 };
 
