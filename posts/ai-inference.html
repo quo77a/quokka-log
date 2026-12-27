@@ -5,18 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI의 추론이란 무엇일까요? — quokka.log</title>
   <meta name="description" content="Gemini Neon·Helium 모델 차이와 Thinking vs Fast 모드부터, 통계적 추측으로서의 AI 추론, 자체 모델 서빙 시 추적해야 할 KV Cache·GPU HBM·RAM 구조까지 정리한 글" />
-  <link rel="icon" type="image/png" href="../images/avatar.png?v=20261227i" />
-  <link rel="stylesheet" href="../styles.css?v=20261227i" />
+  <link rel="icon" type="image/png" href="../images/avatar.png?v=20261227j" />
+  <link rel="stylesheet" href="../styles.css?v=20261227j" />
 </head>
 <body>
   <div class="container">
     <header class="site-header">
       <div class="brand-group">
         <a class="brand" href="../index.html">
-          <span class="brand-mark"><img src="../images/avatar.png?v=20261227i" alt="Curious Quokka" /></span>
-          <span class="brand-word">quokka.log</span>
+          <span class="brand-mark"><img src="../images/avatar.png?v=20261227j" alt="Curious Quokka" /></span>
+          <span class="brand-word">quokka<span class="brand-light">.log</span></span>
         </a>
-        <span class="tag-note" data-i18n="brand.tagline">호기심 많은 쿼카의 기술 스케치북</span>
       </div>
       <nav class="nav">
         <a href="../index.html#articles" class="active" data-i18n="nav.articles">전체 아티클</a>
@@ -73,7 +72,7 @@
           이 확률 분포 위에서 주사위를 굴려 다음 토큰을 뽑고(Sampling), 뽑힌 토큰을 다시 입력 뒤에 붙여 그다음 토큰을 또 추측한다. 우리가 API에서 만나는 샘플링 파라미터들은 바로 이 통계적 추측의 주사위를 어떻게 굴릴지 정하는 규칙이다.
         </p>
         <figure>
-          <img src="../images/ai-temperature-sampling.png?v=20261227i" alt="Temperature에 따른 다음 토큰 확률 분포 변화" />
+          <img src="../images/ai-temperature-sampling.png?v=20261227j" alt="Temperature에 따른 다음 토큰 확률 분포 변화" />
           <figcaption>Temperature 값에 따른 다음 토큰 확률 분포 변화 (직접 제작한 개념도)</figcaption>
         </figure>
         <ul>
@@ -117,7 +116,7 @@
           모델이 HBM 위에 잘 올라갔다면, 실제 추론은 GPU 안에서 <strong>Prefill</strong>과 <strong>Decode</strong>라는 두 단계로 나뉘어 돌아간다.
         </p>
         <figure>
-          <img src="../images/ai-gpu-prefill-decode.png?v=20261227i" alt="LLM 추론 시 GPU 내부 동작: Prefill과 Decode 단계" />
+          <img src="../images/ai-gpu-prefill-decode.png?v=20261227j" alt="LLM 추론 시 GPU 내부 동작: Prefill과 Decode 단계" />
           <figcaption>GPU 내부의 Prefill(연산 병목)과 Decode(HBM 대역폭 및 KV Cache 병목) 흐름 (직접 제작한 개념도)</figcaption>
         </figure>
         <ul>
@@ -157,7 +156,7 @@
           모델 선택이 <strong>'어떤 체급의 두뇌를 쓸 것인가'</strong>라면, 흔히 말하는 <strong>Fast vs Thinking 모드</strong>(현재 모델 피커와 API의 <code>thinking_level</code>: <code>minimal</code>/<code>low</code> ~ <code>high</code>/<code>xhigh</code>)는 <strong>'최종 답을 말하기 전에 내부 추론(Decode) 루프를 얼마나 더 돌릴 것인가'</strong>의 차이다.
         </p>
         <figure>
-          <img src="../images/ai-inference-vs-reasoning.png?v=20261227i" alt="Fast(일반 추론)와 Thinking(Reasoning) 모드의 실행 흐름 비교" />
+          <img src="../images/ai-inference-vs-reasoning.png?v=20261227j" alt="Fast(일반 추론)와 Thinking(Reasoning) 모드의 실행 흐름 비교" />
           <figcaption>곧바로 답을 내는 Fast 추론과 내부 검증 토큰을 쌓는 Thinking 모드의 차이 (직접 제작한 개념도)</figcaption>
         </figure>
         <ul>
@@ -229,7 +228,7 @@ summary = client.interactions.create(
           While <strong>Training</strong> updates billions of parameters over massive datasets, <strong>Inference</strong> runs a frozen model on new inputs. Why do we call it <em>inference</em> rather than lookup or execution? Because <strong>an LLM is performing statistical estimation</strong>: instead of retrieving stored answers, it calculates a probability distribution across its entire vocabulary to infer the most plausible next token, one token at a time.
         </p>
         <figure>
-          <img src="../images/ai-temperature-sampling.png?v=20261227i" alt="How Temperature Shapes Next-Token Probability" />
+          <img src="../images/ai-temperature-sampling.png?v=20261227j" alt="How Temperature Shapes Next-Token Probability" />
           <figcaption>How temperature reshapes next-token probabilities (Diagram created by author)</figcaption>
         </figure>
         <ul>
@@ -242,7 +241,7 @@ summary = client.interactions.create(
           Many organizations run self-hosted open-source or fine-tuned models in-house due to <strong>data security, air-gapped networks, and compliance requirements</strong>. Having a trained model weight file is one thing—serving it reliably in production is another. Teams quickly hit high latency, slow token generation speed, and surging GPU costs, forcing them to track what happens inside hardware:
         </p>
         <figure>
-          <img src="../images/ai-gpu-prefill-decode.png?v=20261227i" alt="Inside GPU During LLM Inference: Prefill vs. Decode" />
+          <img src="../images/ai-gpu-prefill-decode.png?v=20261227j" alt="Inside GPU During LLM Inference: Prefill vs. Decode" />
           <figcaption>GPU Prefill (compute-bound) vs. Decode (HBM bandwidth &amp; KV Cache bound) phases (Diagram created by author)</figcaption>
         </figure>
         <ul>
@@ -253,7 +252,7 @@ summary = client.interactions.create(
 
         <h2>Answering the Hook: Neon vs. Helium, and Thinking vs. Fast</h2>
         <figure>
-          <img src="../images/ai-inference-vs-reasoning.png?v=20261227i" alt="Fast Inference vs. Thinking Mode (Test-Time Compute)" />
+          <img src="../images/ai-inference-vs-reasoning.png?v=20261227j" alt="Fast Inference vs. Thinking Mode (Test-Time Compute)" />
           <figcaption>Direct Fast inference vs. internal verification loops in Thinking mode (Diagram created by author)</figcaption>
         </figure>
         <table>
@@ -319,7 +318,7 @@ summary = client.interactions.create(
           如果说 <strong>Training（训练）</strong> 是用海量数据打磨权重，那么 <strong>Inference（推理）</strong> 就是固定权重后处理真实请求的过程。之所以称之为“推理”而非检索，是因为 <strong>AI 本质上是在做统计猜测</strong>：它不会从数据库里直接翻出标准答案，而是根据已有上下文，不断计算词表中下一个 Token 出现的概率分布，逐字推算并拼接出最合理的回答。
         </p>
         <figure>
-          <img src="../images/ai-temperature-sampling.png?v=20261227i" alt="Temperature 对 Token 概率分布的影响" />
+          <img src="../images/ai-temperature-sampling.png?v=20261227j" alt="Temperature 对 Token 概率分布的影响" />
           <figcaption>Temperature 对下一个 Token 概率分布的影响（作者自制示意图）</figcaption>
         </figure>
         <ul>
@@ -332,7 +331,7 @@ summary = client.interactions.create(
           在实际业务中，许多企业出于<strong>数据安全、内网隔离与合规要求</strong>，会选择自己部署和运维开源或自研大模型。但“拥有训练好的模型”和“把它稳定搬上生产环境”完全是两码事——一旦承接真实流量，团队往往立刻撞上<strong>首字延迟高、文本生成速度慢、GPU 成本高企</strong>三座大山，从而不得不追踪底层硬件指标：
         </p>
         <figure>
-          <img src="../images/ai-gpu-prefill-decode.png?v=20261227i" alt="GPU 内部的 Prefill 与 Decode 阶段" />
+          <img src="../images/ai-gpu-prefill-decode.png?v=20261227j" alt="GPU 内部的 Prefill 与 Decode 阶段" />
           <figcaption>GPU 内部的 Prefill（算力受限）与 Decode（HBM 带宽与 KV Cache 受限）阶段（作者自制示意图）</figcaption>
         </figure>
         <ul>
@@ -343,7 +342,7 @@ summary = client.interactions.create(
 
         <h2>回到最初的问题：Neon·Helium 差异与 Thinking vs Fast</h2>
         <figure>
-          <img src="../images/ai-inference-vs-reasoning.png?v=20261227i" alt="Fast 快速推理与 Thinking 深度思考模式对比" />
+          <img src="../images/ai-inference-vs-reasoning.png?v=20261227j" alt="Fast 快速推理与 Thinking 深度思考模式对比" />
           <figcaption>直接输出的 Fast 模式与构建内部验证循环的 Thinking 模式对比（作者自制示意图）</figcaption>
         </figure>
         <table>
@@ -406,6 +405,6 @@ summary = client.interactions.create(
       </div>
     </footer>
   </div>
-  <script src="../lang.js?v=20261227i"></script>
+  <script src="../lang.js?v=20261227j"></script>
 </body>
 </html>
