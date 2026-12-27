@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>quokka.log — Curious Quokka Tech Blog</title>
   <meta name="description" content="Curious Quokka — 기술적 원리와 개념을 깊이 파고들어 정리하는 블로그" />
-  <link rel="icon" type="image/png" href="./images/avatar.png?v=20261227n" />
-  <link rel="stylesheet" href="./styles.css?v=20261227n" />
+  <link rel="icon" type="image/png" href="./images/avatar.png?v=20261227p" />
+  <link rel="stylesheet" href="./styles.css?v=20261227p" />
 </head>
 <body>
   <div class="site-navbar-wrap">
@@ -260,16 +260,41 @@
 
     <!-- Playbooks Section -->
     <section id="playbooks" class="playbooks-section">
-      <h2 class="section-heading" data-i18n="playbooks.label">Playbooks &amp; Kits (Upcoming)</h2>
+      <h2 class="section-heading" data-i18n="playbooks.label">Playbooks &amp; Kits</h2>
       <div class="playbook-grid">
-        <div class="playbook-card">
-          <h3>agent-eval-kit</h3>
-          <p data-i18n="pb1.desc">AI Agent의 Silent Failure를 검증하기 위한 OpenTelemetry GenAI 트레이싱 및 Evaluation 체크리스트 모음.</p>
-        </div>
-        <div class="playbook-card">
-          <h3>infra-debug-notes</h3>
-          <p data-i18n="pb2.desc">Kubernetes, Istio, TCP 소켓, APM 현장에서 자주 만나는 장애 패턴을 재현과 함께 정리한 실전 노트.</p>
-        </div>
+        <a class="playbook-card" href="./playbooks/agent-eval-kit.html">
+          <div>
+            <div class="playbook-card-top">
+              <h3>agent-eval-kit</h3>
+              <span class="pill-soft">v1.0 · Interactive Kit</span>
+            </div>
+            <p data-i18n="pb1.desc">AI Agent의 Silent Failure를 검증하기 위한 OpenTelemetry GenAI 트레이싱 및 Evaluation 체크리스트 모음.</p>
+          </div>
+          <div class="playbook-card-footer">
+            <div class="playbook-tags">
+              <span class="pill-soft">OTel GenAI</span>
+              <span class="pill-soft">Python Starter</span>
+            </div>
+            <span data-i18n="pb.open">키트 열기 ›</span>
+          </div>
+        </a>
+
+        <a class="playbook-card" href="./playbooks/infra-debug-notes.html">
+          <div>
+            <div class="playbook-card-top">
+              <h3>infra-debug-notes</h3>
+              <span class="pill-soft">v1.0 · 5 Runbooks</span>
+            </div>
+            <p data-i18n="pb2.desc">Kubernetes, Istio, TCP 소켓, APM 현장에서 자주 만나는 장애 패턴을 재현과 함께 정리한 실전 노트.</p>
+          </div>
+          <div class="playbook-card-footer">
+            <div class="playbook-tags">
+              <span class="pill-soft">K8s · Istio</span>
+              <span class="pill-soft">TCP · cgroup</span>
+            </div>
+            <span data-i18n="pb.open">키트 열기 ›</span>
+          </div>
+        </a>
       </div>
     </section>
 
@@ -291,6 +316,6 @@
     </footer>
   </div>
 
-  <script src="./lang.js?v=20261227n"></script>
+  <script src="./lang.js?v=20261227p"></script>
 </body>
 </html>

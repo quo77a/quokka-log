@@ -619,34 +619,422 @@ body > .container > .site-header {
 }
 
 .playbook-card {
-  padding: 26px;
-  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px;
+  border-radius: 22px;
   background: var(--surface);
+  text-decoration: none;
+  color: inherit;
   transition: background 0.18s ease, transform 0.18s ease;
 }
 
 .playbook-card:hover {
   background: var(--surface-warm);
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+}
+
+.playbook-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
 }
 
 .playbook-card h3 {
-  margin: 0 0 8px;
-  font-size: 0.9rem;
+  margin: 0;
+  font-size: 0.92rem;
   font-family: var(--font-mono);
   font-weight: 600;
   display: inline-block;
-  padding: 4px 10px;
-  border-radius: 6px;
+  padding: 5px 11px;
+  border-radius: 7px;
   background: var(--primary);
   color: var(--primary-ink);
 }
 
 .playbook-card p {
-  margin: 6px 0 0;
-  font-size: 0.93rem;
+  margin: 0 0 18px;
+  font-size: 0.94rem;
   color: var(--grey-600);
-  line-height: 1.6;
+  line-height: 1.62;
+}
+
+.playbook-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(25, 31, 40, 0.06);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--primary-pill-text);
+}
+
+.playbook-tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* =========================================================
+   Interactive Playbook & Kit Pages (playbooks/*.html)
+   ========================================================= */
+.kit-wrap {
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.kit-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 32px;
+  align-items: center;
+  background: var(--surface);
+  border-radius: 28px;
+  padding: 36px;
+  margin-bottom: 48px;
+}
+
+.kit-hero-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 18px;
+  background: #ffffff;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 12px rgba(25, 31, 40, 0.04);
+}
+
+.kit-hero-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.kit-mono-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 7px;
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+
+.kit-title {
+  margin: 12px 0 10px;
+  font-size: 1.88rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.34;
+  color: var(--grey-900);
+}
+
+.kit-subtitle {
+  margin: 0 0 22px;
+  font-size: 0.96rem;
+  line-height: 1.68;
+  color: var(--grey-600);
+}
+
+.kit-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.kit-section {
+  margin-bottom: 56px;
+}
+
+.kit-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.kit-section-title {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--grey-900);
+}
+
+.checklist-panel {
+  background: var(--surface);
+  border-radius: 24px;
+  padding: 28px;
+}
+
+.checklist-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.progress-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--grey-900);
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--primary-strong);
+  border-radius: 999px;
+  transition: width 0.22s ease;
+}
+
+.checklist-group-title {
+  margin: 22px 0 10px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--primary-pill-text);
+}
+
+.checklist-group-title:first-of-type {
+  margin-top: 0;
+}
+
+.check-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #ffffff;
+  padding: 13px 16px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.check-item:hover {
+  background: var(--surface-warm);
+}
+
+.check-item input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 2px solid var(--border);
+  background: #ffffff;
+  margin: 2px 0 0;
+  flex-shrink: 0;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.15s ease;
+}
+
+.check-item input[type="checkbox"]:checked {
+  background: var(--primary);
+  border-color: var(--primary-strong);
+}
+
+.check-item input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 5px;
+  height: 9px;
+  border: solid var(--primary-ink);
+  border-width: 0 2.2px 2.2px 0;
+  transform: rotate(45deg);
+}
+
+.check-item.done .check-text {
+  color: var(--grey-500);
+  text-decoration: line-through;
+}
+
+.check-text {
+  font-size: 0.93rem;
+  line-height: 1.55;
+  color: var(--grey-800);
+}
+
+.code-card {
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 20px 22px;
+  margin-bottom: 18px;
+}
+
+.code-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.code-filename {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--grey-900);
+  background: #ffffff;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.copy-btn {
+  border: none;
+  background: #ffffff;
+  color: var(--grey-700);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.copy-btn:hover {
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+
+.code-card pre {
+  margin: 0;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: var(--grey-900);
+}
+
+.runbook-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.runbook-card {
+  background: var(--surface);
+  border-radius: 22px;
+  padding: 26px 28px;
+}
+
+.runbook-card.hidden {
+  display: none;
+}
+
+.runbook-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.runbook-title {
+  margin: 0 0 12px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--grey-900);
+  letter-spacing: -0.02em;
+}
+
+.runbook-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.runbook-box {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.runbook-box-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary-pill-text);
+  margin-bottom: 4px;
+}
+
+.runbook-box p {
+  margin: 0;
+  font-size: 0.89rem;
+  line-height: 1.58;
+  color: var(--grey-700);
+}
+
+.related-links-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.related-link-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 22px;
+  border-radius: 18px;
+  background: var(--surface);
+  text-decoration: none;
+  color: inherit;
+  transition: background 0.16s ease, transform 0.16s ease;
+}
+
+.related-link-card:hover {
+  background: var(--surface-warm);
+  transform: translateY(-2px);
+}
+
+.related-link-card strong {
+  font-size: 1rem;
+  color: var(--grey-900);
+  line-height: 1.42;
 }
 
 /* =========================================================
@@ -1217,9 +1605,15 @@ article {
   }
   .article-grid,
   .playbook-grid,
-  .cert-grid {
+  .cert-grid,
+  .runbook-grid,
+  .related-links-grid {
     grid-template-columns: 1fr;
     gap: 24px;
+  }
+  .kit-hero {
+    grid-template-columns: 1fr;
+    padding: 24px;
   }
   .timeline-item {
     grid-template-columns: 1fr;

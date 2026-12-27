@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>agent-eval-kit — Playbooks &amp; Kits | quokka.log</title>
+  <meta name="description" content="AI Agent의 Silent Failure(HTTP 200 실패)를 검증하기 위한 OpenTelemetry GenAI 계측 래퍼, 평가 스크립트, 인터랙티브 점검 키트" />
+  <link rel="icon" type="image/png" href="../images/avatar.png?v=20261227p" />
+  <link rel="stylesheet" href="../styles.css?v=20261227p" />
+</head>
+<body>
+  <div class="site-navbar-wrap">
+    <div class="container nav-container">
+      <header class="site-header">
+        <div class="brand-group">
+          <a class="brand" href="../index.html">
+            <span class="brand-mark">
+              <img src="../images/avatar.png?v=20261227p" alt="Curious Quokka" />
+            </span>
+            <span class="brand-word">quokka<span class="brand-light">.log</span></span>
+          </a>
+        </div>
+        <nav class="nav">
+          <a href="../index.html#articles" data-i18n="nav.articles">전체 아티클</a>
+          <a href="../index.html#playbooks" class="active" data-i18n="nav.playbooks">플레이북</a>
+        </nav>
+      </header>
+    </div>
+  </div>
+
+  <div class="container">
+    <main class="kit-wrap">
+      <div style="margin-top: 32px;">
+        <a class="back-link" href="../index.html#playbooks">← 플레이북 목록으로</a>
+      </div>
+
+      <section class="kit-hero" aria-label="agent-eval-kit 요약">
+        <div>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span class="kit-mono-badge">agent-eval-kit</span>
+            <span class="pill-soft">v1.0 · OpenTelemetry GenAI &amp; Eval</span>
+          </div>
+          <h1 class="kit-title">AI Agent Silent Failure 검증 및 OTel 계측 키트</h1>
+          <p class="kit-subtitle">
+            HTTP 200 OK를 반환했지만 사용자에게는 엉뚱한 답을 내놓는 조용한 실패(Silent Failure)를 포착하기 위한 실전 키트입니다. 프로덕션 배포 전 12개 항목을 직접 체크해 보고, 표준 Python 환경에서 바로 동작하는 계측·평가 스타터 코드를 내려받아 적용해 보세요.
+          </p>
+          <div class="kit-actions">
+            <a class="btn-primary" href="../kits/agent-eval-kit.zip" download>스타터 키트 다운로드 (.zip)</a>
+            <a class="btn-secondary" href="https://github.com/quo77a/quokka-log/tree/main/kits/agent-eval-kit" target="_blank" rel="noopener">GitHub 소스 보기 ↗</a>
+          </div>
+        </div>
+        <div class="kit-hero-thumb">
+          <img src="../images/thumbs/thumb-ai-agent.svg?v=20261227p" alt="agent-eval-kit diagram" />
+        </div>
+      </section>
+
+      <!-- Interactive Checklist -->
+      <section class="kit-section" aria-label="프로덕션 점검 체크리스트">
+        <div class="kit-section-head">
+          <h2 class="kit-section-title">1. 운영 배포 전 점검 체크리스트</h2>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" class="btn-secondary" id="copy-md-btn">Markdown 복사</button>
+            <button type="button" class="btn-secondary" id="reset-btn">초기화</button>
+          </div>
+        </div>
+
+        <div class="checklist-panel">
+          <div class="checklist-toolbar">
+            <div class="progress-meta">
+              <span id="progress-label">0 / 12 완료</span>
+              <span class="pill-primary" id="progress-pct">0%</span>
+            </div>
+            <span style="font-size: 0.82rem; color: var(--grey-500);">체크 상태는 브라우저에 자동 저장됩니다</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+
+          <h3 class="checklist-group-title">영역 A · OpenTelemetry GenAI 계측 (gen_ai.*)</h3>
+          <ul class="check-list">
+            <li><label class="check-item"><input type="checkbox" data-check="a1" /><span class="check-text"><code>invoke_agent</code>, <code>chat</code>, <code>execute_tool</code> 스팬을 분리해 단일 요청 안의 추론·도구 루프를 트리 구조로 기록한다.</span></label></li>
+            <li><label class="check-item"><input type="checkbox" data-check="a2" /><span class="check-text">모델명(<code>gen_ai.request.model</code>)과 입출력 토큰(<code>input_tokens</code>, <code>output_tokens</code>), 캐시 히트 토큰을 함께 수집한다.</span></label></li>
+            <li><label class="check-item"><input type="checkbox" data-check="a3" /><span class="check-text">Tool 선택 인자(<code>gen_ai.tool.arguments</code>)와 반환 결과 건수·상태를 스팬 속성에 남긴다.</span></label></li>
+            <li><label class="check-item"><input type="checkbox" data-check="a4" /><span class="check-text">프롬프트 및 도구 입출력에 포함된 개인정보·인증 토큰을 마스킹(Redaction)한 뒤 수집기로 전송한다.</span></label></li>
+          </ul>
+
+          <h3 class="checklist-group-title">영역 B · Silent Failure (HTTP 200 실패) 탐지 신호</h3>
+          <ul class="check-list">
+            <li><label class="check-item"><input type="checkbox" data-check="b1" /><span class="check-text">동일한 Tool과 동일한 인자를 연속 재호출하거나 <code>max_steps</code> 예산에 도달하는 루프 패턴을 감지한다.</span></label></li>
+            <li><label class="check-item"><input type="checkbox" data-check="b2" /><span class="check-text">검색·조회 Tool 결과가 0건(<code>result_count == 0</code>)인데 단정적 수치나 사실을 생성하는 환각 위험 응답을 플래깅한다.</span></label></li>
+            <li><label class="check-item"><input type="checkbox" data-check="b3" /><span class="check-text">사용자 부정 피드백·즉시 재질문·조기 이탈 이벤트를 해당 에이전트 <code>trace_id</code>와 연결한다.</span></label></li>
+            <li><label class="check-item"><input type="checkbox" data-check="b4" /><span class="check-text">시스템 프롬프트 및 라우팅 버전(<code>gen_ai.prompt.version</code>)을 태깅해 배포 전후 품질 회귀를 비교한다.</span></label></li>
+          </ul>
+
+          <h3 class="checklist-group-title">영역 C · Online / Offline Evaluation 게이트</h3>
+          <ul class="check-list">
+            <li><label class="check-item"><input type="checkbox" data-check="c1" /><span class="check-text">실제 운영 중 포착한 실패 트레이스를 익명화해 Golden Dataset(30건 이상)으로 지속 편입한다.</span></label></li>
+            <li><label class="check-item"><input type="checkbox" data-check="c2" /><span class="check-text">CI 파이프라인에서 Tool 선택 정확도와 구조화 출력 스키마 준수율을 자동 검증한다.</span></label></li>
+            <li><label class="check-item"><input type="checkbox" data-check="c3" /><span class="check-text">운영 트래픽 일부를 비동기 샘플링해 근거 충실도(Faithfulness)와 목표 달성 여부를 평가한다.</span></label></li>
+            <li><label class="check-item"><input type="checkbox" data-check="c4" /><span class="check-text">외부 문서·웹 입력을 통한 간접 프롬프트 인젝션 및 비인가 Tool 호출 차단 픽스처를 점검한다.</span></label></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Starter Code Snippets -->
+      <section class="kit-section" aria-label="스타터 코드 템플릿">
+        <div class="kit-section-head">
+          <h2 class="kit-section-title">2. 바로 복사해 쓰는 계측 &amp; 평가 템플릿</h2>
+        </div>
+
+        <div class="code-card">
+          <div class="code-card-head">
+            <span class="code-filename">otel_genai_tracer.py</span>
+            <button type="button" class="copy-btn" data-copy-target="code-otel">코드 복사</button>
+          </div>
+          <pre id="code-otel"><code>with tracer.agent_run("다음 주 서울 날씨 요약해줘") as root:
+    with tracer.llm_call(root, model="gemini-2.5-flash", input_tokens=142, output_tokens=38):
+        plan = call_planner_llm()
+
+    with tracer.tool_call(root, tool_name="get_weekly_forecast", arguments={"city": "Seoul"}) as tool_span:
+        rows = get_weekly_forecast(city="Seoul")
+        tool_span.set_attribute("gen_ai.tool.result_count", len(rows))
+
+    root.set_attribute("http.status_code", 200)</code></pre>
+        </div>
+
+        <div class="code-card">
+          <div class="code-card-head">
+            <span class="code-filename">silent_failure_eval.py</span>
+            <button type="button" class="copy-btn" data-copy-target="code-eval">코드 복사</button>
+          </div>
+          <pre id="code-eval"><code>def evaluate_trace(case: dict) -&gt; list[str]:
+    flags = []
+    steps = case.get("tool_calls", [])
+    answer = case.get("final_answer", "")
+
+    # 1) 동일 Tool + 동일 인자 연속 재호출 루프 감지
+    sigs = [f"{s['tool']}:{json.dumps(s.get('args', {}), sort_keys=True)}" for s in steps]
+    if any(sigs[i] == sigs[i - 1] for i in range(1, len(sigs))):
+        flags.append("REPEATED_IDENTICAL_TOOL_CALL")
+
+    # 2) 조회 결과 0건 이후 단정적 답변(환각 위험) 감지
+    empty_tools = [s for s in steps if s.get("result_count") == 0]
+    hedging = ("확인되지", "찾지 못", "조회되지", "정보가 없")
+    if empty_tools and answer and not any(term in answer for term in hedging):
+        flags.append("UNGROUNDED_ANSWER_AFTER_EMPTY_TOOL")
+
+    return flags</code></pre>
+        </div>
+
+        <div class="code-card">
+          <div class="code-card-head">
+            <span class="code-filename">터미널에서 바로 실행하기</span>
+            <button type="button" class="copy-btn" data-copy-target="code-cli">명령어 복사</button>
+          </div>
+          <pre id="code-cli"><code>unzip agent-eval-kit.zip
+cd agent-eval-kit
+python3 otel_genai_tracer.py
+python3 silent_failure_eval.py golden_cases.jsonl</code></pre>
+        </div>
+      </section>
+
+      <!-- Related Articles -->
+      <section class="kit-section" aria-label="함께 읽으면 좋은 아티클">
+        <div class="kit-section-head">
+          <h2 class="kit-section-title">3. 연결된 배경 원리 아티클</h2>
+        </div>
+        <div class="related-links-grid">
+          <a class="related-link-card" href="../posts/ai-agent-monitoring.html">
+            <span class="pill-soft" style="align-self: flex-start;">AI / ML · Observability</span>
+            <strong>AI Agent의 운영 관리는 일반 애플리케이션과 어떻게 다를까??</strong>
+            <span style="font-size: 0.85rem; color: var(--grey-600);">HTTP 200 이면의 Silent Failure와 GenAI Semantic Conventions 원리 보기 →</span>
+          </a>
+          <a class="related-link-card" href="../posts/ai-inference.html">
+            <span class="pill-soft" style="align-self: flex-start;">AI / ML · GPU &amp; Inference</span>
+            <strong>AI의 추론이란 무엇일까요?</strong>
+            <span style="font-size: 0.85rem; color: var(--grey-600);">Thinking vs Fast 모드 차이와 KV Cache · GPU HBM 서빙 지표 보기 →</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-left">
+        <span>© 2026 Curious Quokka (@quo77a)</span>
+        <span>·</span>
+        <a href="https://github.com/quo77a" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="footer-actions">
+        <a class="btn-primary" href="https://www.linkedin.com/in/jisu0031/" target="_blank" rel="noopener" data-i18n="social.linkedin">LinkedIn 소통하기</a>
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-set-lang="ko">KO</button>
+          <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="zh">中文</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../lang.js?v=20261227p"></script>
+  <script>
+    (function () {
+      const STORAGE_KEY = "quokka_agent_eval_kit_v1";
+      const boxes = Array.from(document.querySelectorAll("input[data-check]"));
+      const labelEl = document.getElementById("progress-label");
+      const pctEl = document.getElementById("progress-pct");
+      const fillEl = document.getElementById("progress-fill");
+
+      function loadState() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function render() {
+        const state = {};
+        let done = 0;
+        boxes.forEach((cb) => {
+          const key = cb.getAttribute("data-check");
+          state[key] = cb.checked;
+          if (cb.checked) done += 1;
+          cb.closest(".check-item").classList.toggle("done", cb.checked);
+        });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const pct = Math.round((done / boxes.length) * 100);
+        labelEl.textContent = done + " / " + boxes.length + " 완료";
+        pctEl.textContent = pct + "%";
+        fillEl.style.width = pct + "%";
+      }
+
+      const saved = loadState();
+      boxes.forEach((cb) => {
+        const key = cb.getAttribute("data-check");
+        if (saved[key]) cb.checked = true;
+        cb.addEventListener("change", render);
+      });
+      render();
+
+      document.getElementById("reset-btn").addEventListener("click", () => {
+        boxes.forEach((cb) => { cb.checked = false; });
+        render();
+      });
+
+      document.getElementById("copy-md-btn").addEventListener("click", async (e) => {
+        const lines = ["# AI Agent Production Readiness Report", ""];
+        boxes.forEach((cb) => {
+          const mark = cb.checked ? "[x]" : "[ ]";
+          const txt = cb.parentElement.querySelector(".check-text").innerText.trim();
+          lines.push("- " + mark + " " + txt);
+        });
+        await navigator.clipboard.writeText(lines.join("\n"));
+        const btn = e.currentTarget;
+        const prev = btn.textContent;
+        btn.textContent = "복사 완료!";
+        setTimeout(() => { btn.textContent = prev; }, 1400);
+      });
+
+      document.querySelectorAll("[data-copy-target]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.getAttribute("data-copy-target");
+          const code = document.getElementById(id).innerText;
+          await navigator.clipboard.writeText(code);
+          const prev = btn.textContent;
+          btn.textContent = "복사됨!";
+          setTimeout(() => { btn.textContent = prev; }, 1300);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>infra-debug-notes — Playbooks &amp; Kits | quokka.log</title>
+  <meta name="description" content="Kubernetes, Istio 503, TCP TIME_WAIT, cgroup OOM, 분산 트레이싱 단절을 빠르게 진단하고 재현하는 실전 인프라 디버깅 런북 키트" />
+  <link rel="icon" type="image/png" href="../images/avatar.png?v=20261227p" />
+  <link rel="stylesheet" href="../styles.css?v=20261227p" />
+</head>
+<body>
+  <div class="site-navbar-wrap">
+    <div class="container nav-container">
+      <header class="site-header">
+        <div class="brand-group">
+          <a class="brand" href="../index.html">
+            <span class="brand-mark">
+              <img src="../images/avatar.png?v=20261227p" alt="Curious Quokka" />
+            </span>
+            <span class="brand-word">quokka<span class="brand-light">.log</span></span>
+          </a>
+        </div>
+        <nav class="nav">
+          <a href="../index.html#articles" data-i18n="nav.articles">전체 아티클</a>
+          <a href="../index.html#playbooks" class="active" data-i18n="nav.playbooks">플레이북</a>
+        </nav>
+      </header>
+    </div>
+  </div>
+
+  <div class="container">
+    <main class="kit-wrap">
+      <div style="margin-top: 32px;">
+        <a class="back-link" href="../index.html#playbooks">← 플레이북 목록으로</a>
+      </div>
+
+      <section class="kit-hero" aria-label="infra-debug-notes 요약">
+        <div>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span class="kit-mono-badge">infra-debug-notes</span>
+            <span class="pill-soft">v1.0 · 5 Field Runbooks</span>
+          </div>
+          <h1 class="kit-title">Kubernetes · Istio · TCP · 커널 실전 디버깅 노트</h1>
+          <p class="kit-subtitle">
+            현장에서 반복적으로 마주치는 네트워크·컨테이너·APM 장애 패턴 5가지를 증상 신호, 커널·프로토콜 원리, 1분 진단 명령어, 재현 및 완화 매니페스트로 압축한 실전 런북입니다.
+          </p>
+          <div class="kit-actions">
+            <a class="btn-primary" href="../kits/infra-debug-notes.zip" download>런북 &amp; 재현 키트 다운로드 (.zip)</a>
+            <a class="btn-secondary" href="https://github.com/quo77a/quokka-log/tree/main/kits/infra-debug-notes" target="_blank" rel="noopener">GitHub 소스 보기 ↗</a>
+          </div>
+        </div>
+        <div class="kit-hero-thumb">
+          <img src="../images/thumbs/thumb-istio-503.svg?v=20261227p" alt="infra-debug-notes diagram" />
+        </div>
+      </section>
+
+      <!-- Symptom Filter + 5 Field Runbooks -->
+      <section class="kit-section" aria-label="증상별 실전 런북">
+        <div class="kit-section-head">
+          <h2 class="kit-section-title">1. 증상별 1분 진단 &amp; 해결 런북</h2>
+          <div class="category-pills" role="tablist" aria-label="장애 증상 필터">
+            <button type="button" class="cat-pill active" data-rb-filter="all">전체 (5)</button>
+            <button type="button" class="cat-pill" data-rb-filter="mesh">Istio 503</button>
+            <button type="button" class="cat-pill" data-rb-filter="tcp">TCP TIME_WAIT</button>
+            <button type="button" class="cat-pill" data-rb-filter="oom">OOMKilled</button>
+            <button type="button" class="cat-pill" data-rb-filter="k8s">Pod 격리·디버그</button>
+            <button type="button" class="cat-pill" data-rb-filter="apm">트레이스 단절</button>
+          </div>
+        </div>
+
+        <div class="runbook-list">
+          <!-- Runbook 1 -->
+          <div class="runbook-card" data-rb="mesh">
+            <div class="runbook-head">
+              <span class="pill-primary">Case 01</span>
+              <span class="pill-soft">Istio · Envoy</span>
+              <span class="pill-soft">HTTP 503 UC / UF</span>
+            </div>
+            <h3 class="runbook-title">고부하 구간 간헐적 503 (upstream_reset_before_response_started)</h3>
+            <div class="runbook-grid">
+              <div class="runbook-box">
+                <span class="runbook-box-label">관측 증상</span>
+                <p>서버 CPU·메모리는 정상인데 1,000 RPS 전후 트래픽에서 간헐적 503 에러와 Envoy <code>UC</code> 플래그가 발생합니다.</p>
+              </div>
+              <div class="runbook-box">
+                <span class="runbook-box-label">커널 · 프로토콜 원리</span>
+                <p>앱(Node.js·FastAPI 기본 Keep-Alive 5초)이 먼저 소켓을 닫는 순간 Envoy(기본 <code>idleTimeout</code> 1시간)가 해당 소켓을 재사용해 <code>RST</code>를 맞습니다.</p>
+              </div>
+            </div>
+            <div class="code-card" style="background: #ffffff; margin-bottom: 0; padding: 16px 18px;">
+              <div class="code-card-head">
+                <span class="code-filename" style="background: var(--surface);">진단 &amp; DestinationRule 완화 설정</span>
+                <button type="button" class="copy-btn" style="background: var(--surface-2);" data-copy-target="rb-1">복사</button>
+              </div>
+              <pre id="rb-1" style="background: var(--surface);"><code># 1) Envoy 사이드카 503 응답 플래그(UC/UF) 집계
+kubectl logs &lt;pod&gt; -c istio-proxy --tail=500 | grep " 503 "
+
+# 2) DestinationRule에서 Envoy idleTimeout(4s) &lt; 앱 keepAliveTimeout(5s) 설정
+trafficPolicy:
+  connectionPool:
+    http:
+      idleTimeout: 4s</code></pre>
+            </div>
+          </div>
+
+          <!-- Runbook 2 -->
+          <div class="runbook-card" data-rb="tcp">
+            <div class="runbook-head">
+              <span class="pill-primary">Case 02</span>
+              <span class="pill-soft">Linux TCP</span>
+              <span class="pill-soft">EADDRNOTAVAIL</span>
+            </div>
+            <h3 class="runbook-title">외부·내부 API 호출 급증 시 TIME_WAIT 소켓 누적 및 로컬 포트 고갈</h3>
+            <div class="runbook-grid">
+              <div class="runbook-box">
+                <span class="runbook-box-label">관측 증상</span>
+                <p>아웃바운드 연결 시 <code>Cannot assign requested address</code> 오류가 발생하며 <code>TIME_WAIT</code> 소켓이 수만 개 누적됩니다.</p>
+              </div>
+              <div class="runbook-box">
+                <span class="runbook-box-label">커널 · 프로토콜 원리</span>
+                <p>HTTP 클라이언트가 매 요청마다 새 TCP 연결을 맺고 먼저 끊으면(Active Close), <code>2MSL</code> 동안 로컬 포트 튜플이 점유됩니다.</p>
+              </div>
+            </div>
+            <div class="code-card" style="background: #ffffff; margin-bottom: 0; padding: 16px 18px;">
+              <div class="code-card-head">
+                <span class="code-filename" style="background: var(--surface);">소켓 상태 집계 &amp; 조치 명령어</span>
+                <button type="button" class="copy-btn" style="background: var(--surface-2);" data-copy-target="rb-2">복사</button>
+              </div>
+              <pre id="rb-2" style="background: var(--surface);"><code># 상태별 TCP 소켓 개수 및 최다 목적지 확인
+ss -tan | awk 'NR&gt;1 {c[$1]++} END {for (s in c) print s, c[s]}'
+ss -tan state time-wait | awk 'NR&gt;1 {print $4}' | cut -d: -f1 | sort | uniq -c | sort -nr | head -5
+# 근본 해결: HTTP Client Connection Pool(Keep-Alive) 재사용 활성화</code></pre>
+            </div>
+          </div>
+
+          <!-- Runbook 3 -->
+          <div class="runbook-card" data-rb="oom">
+            <div class="runbook-head">
+              <span class="pill-primary">Case 03</span>
+              <span class="pill-soft">Kubernetes · cgroup v2</span>
+              <span class="pill-soft">Exit Code 137</span>
+            </div>
+            <h3 class="runbook-title">대시보드 평균 메모리는 낮았는데 갑자기 재시작되는 OOMKilled</h3>
+            <div class="runbook-grid">
+              <div class="runbook-box">
+                <span class="runbook-box-label">관측 증상</span>
+                <p>메트릭 차트상 사용률은 60%대였으나 Pod가 <code>OOMKilled (137)</code> 사유로 종료되고 재시작됩니다.</p>
+              </div>
+              <div class="runbook-box">
+                <span class="runbook-box-label">커널 · 프로토콜 원리</span>
+                <p>수집 주기(15~60초) 사이의 순간 할당 스파이크가 cgroup <code>memory.max</code>를 넘는 즉시 커널 OOM Killer가 프로세스를 종료합니다.</p>
+              </div>
+            </div>
+            <div class="code-card" style="background: #ffffff; margin-bottom: 0; padding: 16px 18px;">
+              <div class="code-card-head">
+                <span class="code-filename" style="background: var(--surface);">종료 사유 &amp; cgroup OOM 카운터 확인</span>
+                <button type="button" class="copy-btn" style="background: var(--surface-2);" data-copy-target="rb-3">복사</button>
+              </div>
+              <pre id="rb-3" style="background: var(--surface);"><code>kubectl get pod &lt;pod&gt; -o jsonpath='{.status.containerStatuses[*].lastState.terminated}'
+# 컨테이너 또는 노드에서 cgroup v2 OOM 이벤트 누적 확인
+cat /sys/fs/cgroup/memory.events</code></pre>
+            </div>
+          </div>
+
+          <!-- Runbook 4 -->
+          <div class="runbook-card" data-rb="k8s">
+            <div class="runbook-head">
+              <span class="pill-primary">Case 04</span>
+              <span class="pill-soft">Pod · Linux Namespace</span>
+              <span class="pill-soft">Distroless Debug</span>
+            </div>
+            <h3 class="runbook-title">셸·네트워크 도구가 없는 최소 이미지(Distroless) Pod 실시간 패킷 캡처</h3>
+            <div class="runbook-grid">
+              <div class="runbook-box">
+                <span class="runbook-box-label">관측 증상</span>
+                <p>보안상 <code>sh</code>, <code>ss</code>, <code>tcpdump</code>가 제거된 컨테이너에서 소켓 상태나 DNS 응답을 즉시 확인해야 합니다.</p>
+              </div>
+              <div class="runbook-box">
+                <span class="runbook-box-label">커널 · 프로토콜 원리</span>
+                <p>같은 Pod 내 컨테이너들은 <code>pause</code> 컨테이너의 Network Namespace를 공유하므로 임시 디버그 컨테이너를 붙여 동일 네트워크 스택을 볼 수 있습니다.</p>
+              </div>
+            </div>
+            <div class="code-card" style="background: #ffffff; margin-bottom: 0; padding: 16px 18px;">
+              <div class="code-card-head">
+                <span class="code-filename" style="background: var(--surface);">Ephemeral Debug 컨테이너 주입</span>
+                <button type="button" class="copy-btn" style="background: var(--surface-2);" data-copy-target="rb-4">복사</button>
+              </div>
+              <pre id="rb-4" style="background: var(--surface);"><code># 재배포 없이 대상 Pod 네트워크 네임스페이스에 netshoot 연결
+kubectl debug -it &lt;pod-name&gt; --image=nicolaka/netshoot --target=&lt;app-container&gt; -- ss -tulpn</code></pre>
+            </div>
+          </div>
+
+          <!-- Runbook 5 -->
+          <div class="runbook-card" data-rb="apm">
+            <div class="runbook-head">
+              <span class="pill-primary">Case 05</span>
+              <span class="pill-soft">OpenTelemetry · APM</span>
+              <span class="pill-soft">Context Propagation</span>
+            </div>
+            <h3 class="runbook-title">마이크로서비스·비동기 워커 구간에서 분산 트레이스가 2개로 쪼개지는 현상</h3>
+            <div class="runbook-grid">
+              <div class="runbook-box">
+                <span class="runbook-box-label">관측 증상</span>
+                <p>각 서비스의 스팬은 수집되지만 단일 Trace 폭포수(Waterfall)로 이어지지 않고 별개 Root Trace로 나뉩니다.</p>
+              </div>
+              <div class="runbook-box">
+                <span class="runbook-box-label">커널 · 프로토콜 원리</span>
+                <p>게이트웨이 헤더 필터링, 전파 포맷 불일치(W3C <code>traceparent</code> vs B3), 혹은 메시지 큐 페이로드 직렬화 시 Context 주입이 누락된 상태입니다.</p>
+              </div>
+            </div>
+            <div class="code-card" style="background: #ffffff; margin-bottom: 0; padding: 16px 18px;">
+              <div class="code-card-head">
+                <span class="code-filename" style="background: var(--surface);">전파 헤더 검증 설정</span>
+                <button type="button" class="copy-btn" style="background: var(--surface-2);" data-copy-target="rb-5">복사</button>
+              </div>
+              <pre id="rb-5" style="background: var(--surface);"><code># 전 서비스 공통 W3C tracecontext + baggage 전파 포맷 통일 확인
+export OTEL_PROPAGATORS="tracecontext,baggage"
+# 프록시 구간에서 traceparent 헤더 전달 여부 테스트
+curl -i -H "traceparent: 00-&lt;trace-id-32hex&gt;-&lt;span-id-16hex&gt;-01" http://localhost:8080/healthz</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Pre-Incident Checklist -->
+      <section class="kit-section" aria-label="인프라 예방 점검표">
+        <div class="kit-section-head">
+          <h2 class="kit-section-title">2. 대규모 트래픽 대비 예방 점검표</h2>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" class="btn-secondary" id="copy-infra-md">Markdown 복사</button>
+            <button type="button" class="btn-secondary" id="reset-infra">초기화</button>
+          </div>
+        </div>
+
+        <div class="checklist-panel">
+          <div class="checklist-toolbar">
+            <div class="progress-meta">
+              <span id="infra-progress-label">0 / 8 완료</span>
+              <span class="pill-primary" id="infra-progress-pct">0%</span>
+            </div>
+            <span style="font-size: 0.82rem; color: var(--grey-500);">체크 상태는 브라우저에 자동 저장됩니다</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="infra-progress-fill"></div>
+          </div>
+
+          <ul class="check-list">
+            <li><label class="check-item"><input type="checkbox" data-infra-check="i1" /><span class="check-text">프록시·인그레스·Envoy 사이드카의 <code>idleTimeout</code>이 업스트림 애플리케이션 Keep-Alive 타임아웃보다 짧게 설정되어 있다.</span></label></li>
+            <li><label class="check-item"><input type="checkbox" data-infra-check="i2" /><span class="check-text">고빈도 외부·내부 HTTP 클라이언트에 매 요청 소켓 생성 대신 Connection Pool(Keep-Alive)이 활성화되어 있다.</span></label></li>
+            <li><label class="check-item"><input type="checkbox" data-infra-check="i3" /><span class="check-text">컨테이너 메모리 Limit이 평균값이 아닌 피크 <code>working_set_bytes</code> 기준으로 산정되어 있다.</span></label></li>
+            <li><label class="check-item"><input type="checkbox" data-infra-check="i4" /><span class="check-text">런타임 힙 한도(<code>MaxRAMPercentage</code> 등)가 컨테이너 cgroup 메모리 Limit의 70~80% 이내로 설정되어 있다.</span></label></li>
+            <li><label class="check-item"><input type="checkbox" data-infra-check="i5" /><span class="check-text">최소 이미지(Distroless) 환경에서 긴급 진단용 <code>kubectl debug</code> 실행 권한과 절차가 검증되어 있다.</span></label></li>
+            <li><label class="check-item"><input type="checkbox" data-infra-check="i6" /><span class="check-text">프록시 Access Log에 <code>%RESPONSE_FLAGS%</code>(<code>UF</code>, <code>UC</code>, <code>UO</code>)가 남도록 구성되어 있다.</span></label></li>
+            <li><label class="check-item"><input type="checkbox" data-infra-check="i7" /><span class="check-text">전 구간 서비스 및 비동기 워커에 W3C <code>traceparent</code> 전파 표준이 통일되어 있다.</span></label></li>
+            <li><label class="check-item"><input type="checkbox" data-infra-check="i8" /><span class="check-text">노드 로컬 포트 범위와 <code>TIME_WAIT</code> 소켓 급증 알람이 대시보드에 연결되어 있다.</span></label></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Related Articles -->
+      <section class="kit-section" aria-label="연결된 원리 아티클">
+        <div class="kit-section-head">
+          <h2 class="kit-section-title">3. 연결된 배경 원리 아티클</h2>
+        </div>
+        <div class="related-links-grid">
+          <a class="related-link-card" href="../posts/istio-503-troubleshooting.html">
+            <span class="pill-soft" style="align-self: flex-start;">Network &amp; Mesh</span>
+            <strong>Istio 도입 후 503 connection refused 에러 트러블슈팅</strong>
+            <span style="font-size: 0.85rem; color: var(--grey-600);">k6 인클러스터 부하 재현부터 DestinationRule 해결 과정 보기 →</span>
+          </a>
+          <a class="related-link-card" href="../posts/time-wait-socket.html">
+            <span class="pill-soft" style="align-self: flex-start;">Network &amp; Mesh · TCP</span>
+            <strong>Time_WAIT Socket 이란 ?</strong>
+            <span style="font-size: 0.85rem; color: var(--grey-600);">4-Way Handshake 종료 이후 2MSL 대기 이유와 커널 튜닝 보기 →</span>
+          </a>
+          <a class="related-link-card" href="../posts/pod-vs-container.html">
+            <span class="pill-soft" style="align-self: flex-start;">Kubernetes</span>
+            <strong>Pod와 Container의 차이</strong>
+            <span style="font-size: 0.85rem; color: var(--grey-600);">pause 컨테이너 기반 네트워크·볼륨 네임스페이스 공유 구조 보기 →</span>
+          </a>
+          <a class="related-link-card" href="../posts/container-isolation.html">
+            <span class="pill-soft" style="align-self: flex-start;">Linux Kernel</span>
+            <strong>Container의 격리된 환경의 의미</strong>
+            <span style="font-size: 0.85rem; color: var(--grey-600);">Namespace 시야 격리와 cgroups 자원 제한 메커니즘 보기 →</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-left">
+        <span>© 2026 Curious Quokka (@quo77a)</span>
+        <span>·</span>
+        <a href="https://github.com/quo77a" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="footer-actions">
+        <a class="btn-primary" href="https://www.linkedin.com/in/jisu0031/" target="_blank" rel="noopener" data-i18n="social.linkedin">LinkedIn 소통하기</a>
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-set-lang="ko">KO</button>
+          <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="zh">中文</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="../lang.js?v=20261227p"></script>
+  <script>
+    (function () {
+      // Symptom filter tabs
+      const filterBtns = document.querySelectorAll("[data-rb-filter]");
+      const cards = document.querySelectorAll(".runbook-card");
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-rb-filter");
+          filterBtns.forEach((b) => b.classList.toggle("active", b === btn));
+          cards.forEach((c) => {
+            const show = target === "all" || c.getAttribute("data-rb") === target;
+            c.classList.toggle("hidden", !show);
+          });
+        });
+      });
+
+      // Copy buttons
+      document.querySelectorAll("[data-copy-target]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.getAttribute("data-copy-target");
+          const code = document.getElementById(id).innerText;
+          await navigator.clipboard.writeText(code);
+          const prev = btn.textContent;
+          btn.textContent = "복사됨!";
+          setTimeout(() => { btn.textContent = prev; }, 1300);
+        });
+      });
+
+      // Checklist persistence
+      const STORAGE_KEY = "quokka_infra_debug_notes_v1";
+      const boxes = Array.from(document.querySelectorAll("input[data-infra-check]"));
+      const labelEl = document.getElementById("infra-progress-label");
+      const pctEl = document.getElementById("infra-progress-pct");
+      const fillEl = document.getElementById("infra-progress-fill");
+
+      function loadState() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function render() {
+        const state = {};
+        let done = 0;
+        boxes.forEach((cb) => {
+          const k = cb.getAttribute("data-infra-check");
+          state[k] = cb.checked;
+          if (cb.checked) done += 1;
+          cb.closest(".check-item").classList.toggle("done", cb.checked);
+        });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const pct = Math.round((done / boxes.length) * 100);
+        labelEl.textContent = done + " / " + boxes.length + " 완료";
+        pctEl.textContent = pct + "%";
+        fillEl.style.width = pct + "%";
+      }
+
+      const saved = loadState();
+      boxes.forEach((cb) => {
+        const k = cb.getAttribute("data-infra-check");
+        if (saved[k]) cb.checked = true;
+        cb.addEventListener("change", render);
+      });
+      render();
+
+      document.getElementById("reset-infra").addEventListener("click", () => {
+        boxes.forEach((cb) => { cb.checked = false; });
+        render();
+      });
+
+      document.getElementById("copy-infra-md").addEventListener("click", async (e) => {
+        const lines = ["# Infra & Kubernetes Pre-Incident Readiness", ""];
+        boxes.forEach((cb) => {
+          const mark = cb.checked ? "[x]" : "[ ]";
+          const txt = cb.parentElement.querySelector(".check-text").innerText.trim();
+          lines.push("- " + mark + " " + txt);
+        });
+        await navigator.clipboard.writeText(lines.join("\n"));
+        const btn = e.currentTarget;
+        const prev = btn.textContent;
+        btn.textContent = "복사 완료!";
+        setTimeout(() => { btn.textContent = prev; }, 1400);
+      });
+    })();
+  </script>
+</body>
+</html>

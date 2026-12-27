@@ -1,0 +1,17 @@
+apiVersion: networking.istio.io/v1beta1
+kind: DestinationRule
+metadata:
+  name: upstream-keepalive-tuning
+  namespace: default
+spec:
+  host: order-api.default.svc.cluster.local
+  trafficPolicy:
+    connectionPool:
+      tcp:
+        maxConnections: 1024
+        connectTimeout: 3s
+      http:
+        # Set Envoy idleTimeout shorter than upstream app keepAliveTimeout (e.g. Node.js/FastAPI 5s -> Envoy 4s)
+        idleTimeout: 4s
+        http1MaxPendingRequests: 1024
+        maxRequestsPerConnection: 0

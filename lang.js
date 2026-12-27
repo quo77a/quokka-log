@@ -26,7 +26,8 @@ const I18N = {
     "post7.hook": "컨테이너는 가상머신이 아닙니다. Linux Namespace와 cgroups로 프로세스의 시야와 자원을 격리하는 커널 메커니즘을 정리합니다.",
     "post8.title": "Time_WAIT Socket 이란 ?",
     "post8.hook": "TCP 4-Way Handshake 종료 뒤에도 소켓이 바로 사라지지 않고 TIME_WAIT 상태로 대기하는 이유와 커널 파라미터 튜닝 포인트를 짚어봅니다.",
-    "playbooks.label": "Playbooks & Kits (Upcoming)",
+    "playbooks.label": "Playbooks & Kits",
+    "pb.open": "키트 열기 ›",
     "pb1.desc": "AI Agent의 Silent Failure를 검증하기 위한 OpenTelemetry GenAI 트레이싱 및 Evaluation 체크리스트 모음.",
     "pb2.desc": "Kubernetes, Istio, TCP 소켓, APM 현장에서 자주 만나는 장애 패턴을 재현과 함께 정리한 실전 노트.",
     "article.back": "← 전체 아티클로",
@@ -59,7 +60,8 @@ const I18N = {
     "post7.hook": "Containers aren't lightweight VMs. A look under the hood at Linux Namespaces and cgroups process isolation.",
     "post8.title": "What is a TIME_WAIT Socket?",
     "post8.hook": "Why TCP sockets linger in TIME_WAIT after a 4-way handshake closes, and what it means under high connection churn.",
-    "playbooks.label": "Playbooks & Kits (Upcoming)",
+    "playbooks.label": "Playbooks & Kits",
+    "pb.open": "Open Kit ›",
     "pb1.desc": "OpenTelemetry GenAI tracing and Evaluation checklists designed to catch silent failures in production AI agents.",
     "pb2.desc": "Field notes covering recurring Kubernetes, Istio, TCP socket, and APM incident patterns with reproducible steps.",
     "article.back": "← All Articles",
@@ -92,7 +94,8 @@ const I18N = {
     "post7.hook": "容器并不是轻量级虚拟机。从内核视角拆解 Linux Namespace 与 cgroups 的进程隔离原理。",
     "post8.title": "什么是 TIME_WAIT Socket？",
     "post8.hook": "解析 TCP 四次挥手后套接字保持 TIME_WAIT 状态的原因，以及高并发场景下的内核调优要点。",
-    "playbooks.label": "Playbooks & Kits（筹备中）",
+    "playbooks.label": "Playbooks & Kits",
+    "pb.open": "打开工具包 ›",
     "pb1.desc": "用于检测生产环境 AI Agent 静默失败的 OpenTelemetry GenAI 链路追踪与 Evaluation 检查清单。",
     "pb2.desc": "汇总 Kubernetes、Istio、TCP Socket 与 APM 现场高频故障模式及复现步骤的实战笔记。",
     "article.back": "← 返回全部文章",
@@ -153,7 +156,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  document.querySelectorAll(".cat-pill").forEach((pill) => {
+  document.querySelectorAll(".cat-pill[data-filter]").forEach((pill) => {
     pill.addEventListener("click", () => {
       setCategoryFilter(pill.getAttribute("data-filter") || "all");
     });
