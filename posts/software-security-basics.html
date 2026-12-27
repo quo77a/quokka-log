@@ -5,26 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>소프트웨어 보안은 어떻게 시작하면 좋을까요? — quokka.log</title>
   <meta name="description" content="처음 보안을 시작하는 팀을 위해 OWASP Top 10·CVE 같은 위협 종류부터 Log·Event·Trace·Device·Kernel Event 데이터 타입, Signal·Triage·Investigate 대응 프로세스까지 정리한 입문 가이드" />
-  <link rel="icon" type="image/png" href="../images/avatar.png?v=20261227g" />
-  <link rel="stylesheet" href="../styles.css?v=20261227g" />
+  <link rel="icon" type="image/png" href="../images/avatar.png?v=20261227h" />
+  <link rel="stylesheet" href="../styles.css?v=20261227h" />
 </head>
 <body>
   <div class="container">
     <header class="site-header">
       <a class="brand" href="../index.html">
-        <span class="brand-mark"><img src="../images/avatar.png?v=20261227g" alt="Curious Quokka" /></span>
+        <span class="brand-mark"><img src="../images/avatar.png?v=20261227h" alt="Curious Quokka" /></span>
         <span>quokka.log</span>
       </a>
       <nav class="nav">
         <a href="../index.html#articles" class="active" data-i18n="nav.articles">전체 아티클</a>
         <a href="../index.html#playbooks" data-i18n="nav.playbooks">플레이북</a>
-        <a class="btn-primary" href="https://www.linkedin.com/in/jisu0031/" target="_blank" rel="noopener" data-i18n="social.linkedin">LinkedIn 소통하기</a>
-        <a class="btn-secondary" href="https://velog.io/@rookie0031/posts" target="_blank" rel="noopener" data-i18n="nav.velog">Velog 64편</a>
-        <div class="lang-switcher" role="group" aria-label="Language switcher">
-          <button type="button" class="lang-btn active" data-set-lang="ko">KO</button>
-          <button type="button" class="lang-btn" data-set-lang="en">EN</button>
-          <button type="button" class="lang-btn" data-set-lang="zh">中文</button>
-        </div>
       </nav>
     </header>
 
@@ -99,7 +92,7 @@
           데이터를 아무리 열심히 모아도 쌓아두기만 하면 비싼 저장소에 불과하다. 수집된 원시 데이터(Log, Event, Trace, Device, Kernel Event)가 실제 보안 대응으로 이어지려면 체계적인 처리 파이프라인이 필요하다.
         </p>
         <figure>
-          <img src="../images/security-detection-pipeline.png?v=20261227g" alt="보안 텔레메트리 수집부터 Signal, Triage, Investigate, 대응까지의 파이프라인" />
+          <img src="../images/security-detection-pipeline.png?v=20261227h" alt="보안 텔레메트리 수집부터 Signal, Triage, Investigate, 대응까지의 파이프라인" />
           <figcaption>보안 데이터 수집부터 Signal 생성, Triage, Investigate로 이어지는 탐지·대응 흐름 (직접 제작한 개념도)</figcaption>
         </figure>
         <ul>
@@ -184,7 +177,7 @@ Investigate       ("침투 경로 · 영향 범위 타임라인 역추적")
 
         <h2>3. From Raw Data to Action — Signal, Triage, and Investigate</h2>
         <figure>
-          <img src="../images/security-detection-pipeline.png?v=20261227g" alt="Software Security Detection and Response Pipeline" />
+          <img src="../images/security-detection-pipeline.png?v=20261227h" alt="Software Security Detection and Response Pipeline" />
           <figcaption>End-to-end flow from Security Telemetry to Signal, Triage, and Investigate (Diagram created by author)</figcaption>
         </figure>
         <ul>
@@ -236,7 +229,7 @@ Investigate       ("침투 경로 · 영향 범위 타임라인 역추적")
 
         <h2>3. 从数据到处置 —— Signal、Triage 与 Investigate</h2>
         <figure>
-          <img src="../images/security-detection-pipeline.png?v=20261227g" alt="软件安全检测与响应流程示意图" />
+          <img src="../images/security-detection-pipeline.png?v=20261227h" alt="软件安全检测与响应流程示意图" />
           <figcaption>从安全遥测数据到 Signal、Triage 与 Investigate 的处理闭环（作者自制示意图）</figcaption>
         </figure>
         <ul>
@@ -260,16 +253,21 @@ Investigate       ("침투 경로 · 영향 범위 타임라인 역추적")
     </article>
 
     <footer class="site-footer">
-      <span>© 2026 Jisu Jang</span>
-      <div>
-        <a href="https://www.linkedin.com/in/jisu0031/" target="_blank" rel="noopener">LinkedIn</a>
-        <span> / </span>
+      <div class="footer-left">
+        <span>© 2026 Curious Quokka (@quo77a)</span>
+        <span>·</span>
         <a href="https://github.com/quo77a" target="_blank" rel="noopener">GitHub</a>
-        <span> / </span>
-        <a href="https://velog.io/@rookie0031/posts" target="_blank" rel="noopener">Velog</a>
+      </div>
+      <div class="footer-actions">
+        <a class="btn-primary" href="https://www.linkedin.com/in/jisu0031/" target="_blank" rel="noopener" data-i18n="social.linkedin">LinkedIn 소통하기</a>
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-set-lang="ko">KO</button>
+          <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="zh">中文</button>
+        </div>
       </div>
     </footer>
   </div>
-  <script src="../lang.js?v=20261227g"></script>
+  <script src="../lang.js?v=20261227h"></script>
 </body>
 </html>

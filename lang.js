@@ -162,7 +162,7 @@ function renderHeroSlide(index) {
   const dict = I18N[currentLang] || I18N.ko;
 
   document.getElementById("hero-category").textContent = slide.category;
-  document.getElementById("hero-meta").textContent = `${dict["author.name"]} · ${slide.readMin}`;
+  document.getElementById("hero-meta").textContent = slide.readMin;
   heroTitle.setAttribute("data-i18n", slide.titleKey);
   heroTitle.textContent = dict[slide.titleKey];
 

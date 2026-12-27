@@ -1045,14 +1045,28 @@ article {
   color: var(--grey-500);
 }
 
-.site-footer a {
+.site-footer a:not(.btn-primary):not(.btn-secondary) {
   color: var(--grey-600);
   text-decoration: none;
   font-weight: 500;
 }
 
-.site-footer a:hover {
+.site-footer a:not(.btn-primary):not(.btn-secondary):hover {
   color: var(--grey-900);
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 /* =========================================================
