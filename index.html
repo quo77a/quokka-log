@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>quokka.log — Curious Quokka Tech Blog</title>
   <meta name="description" content="Curious Quokka — 기술적 원리와 개념을 깊이 파고들어 정리하는 블로그" />
-  <link rel="icon" type="image/png" href="./images/avatar.png?v=20261227m" />
-  <link rel="stylesheet" href="./styles.css?v=20261227m" />
+  <link rel="icon" type="image/png" href="./images/avatar.png?v=20261227n" />
+  <link rel="stylesheet" href="./styles.css?v=20261227n" />
 </head>
 <body>
   <div class="site-navbar-wrap">
@@ -32,11 +32,18 @@
     <!-- 1. Personal Author Masthead -->
     <section class="author-masthead" aria-label="About Curious Quokka">
       <div class="masthead-left">
-        <img class="masthead-avatar" src="./images/avatar.png?v=20261227m" alt="Curious Quokka mascot" />
+        <a href="./about.html" aria-label="소개 및 이력 페이지 보기">
+          <img class="masthead-avatar" src="./images/avatar.png?v=20261227n" alt="Curious Quokka mascot" />
+        </a>
         <div>
           <div class="masthead-title-row">
-            <h1 class="masthead-name" data-i18n="intro.title">Curious Quokka</h1>
-            <span class="masthead-role">Sales Engineer @Datadog</span>
+            <a class="masthead-name-link" href="./about.html">
+              <h1 class="masthead-name" data-i18n="intro.title">Curious Quokka</h1>
+            </a>
+            <a class="masthead-role" href="./about.html" title="이력 및 소개 페이지 보기">
+              <span>Sales Engineer @Datadog</span>
+              <span aria-hidden="true">›</span>
+            </a>
           </div>
           <p class="masthead-bio" data-i18n="intro.desc">
             평소 무심코 지나쳤던 인프라·AI·보안의 기술적 원리를 정의하고 깊이 파고들어 기록합니다.
@@ -284,6 +291,6 @@
     </footer>
   </div>
 
-  <script src="./lang.js?v=20261227m"></script>
+  <script src="./lang.js?v=20261227n"></script>
 </body>
 </html>

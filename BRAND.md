@@ -5,7 +5,7 @@
 - **배포 URL**: `https://quo77a.github.io/quokka-log/` (`quo77a/quokka-log`)
 - **워드마크 & 페르소나**: `quokka.log` · `"Curious Quokka"`
 - **오리지널 레이아웃 구조**:
-  1. **상단 개인 마스트헤드 (`author-masthead`)**: 기업형 `<` `>` 히어로 슬라이더 대신 스누피 긱 쿼카 아바타(`avatar.png`)와 `"Curious Quokka"` 한 줄 소개를 깔끔하게 배치한다.
+  1. **상단 개인 마스트헤드 (`author-masthead`) 및 소개 페이지 (`about.html`)**: 기업형 `<` `>` 히어로 슬라이더 대신 스누피 긱 쿼카 아바타(`avatar.png`), `"Curious Quokka"`, 클릭 가능한 `Sales Engineer @Datadog ›` 소프트 옐로우 배지를 배치한다. 배지를 클릭하면 LinkedIn 이력 기반으로 작성된 개인 소개·커리어 페이지(`about.html`)로 이동하며, 페이지 상·하단에 `LinkedIn 1촌 맺기` CTA 버튼을 제공한다.
   2. **단일 대표 글 스포트라이트 (`featured-card`)**: 좌측 와이드 추상 도형 썸네일 + 우측 소프트 옐로우 배지·제목·요약의 무테두리 `#F9FAFB` 카드로 대표 글 1편을 강조한다.
   3. **가로형 알약 카테고리 필터 바 + 2열 추상 썸네일 그리드 (`articles-bar` + `article-grid`)**: 우측 체크박스 사이드바·인기 글 랭킹 박스 대신 가로형 카테고리 알약 탭(`전체`, `AI / ML`, `Security`, `Observability`, `Infra Engineering`, `Kubernetes`, `Network & Mesh`) + 실시간 글 수 카운터와 상단 `16:10` 추상 SVG 썸네일 2열 카드 그리드로 구성한다.
 - **내비게이션 & 개인 블로그 원칙**:
