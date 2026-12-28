@@ -1554,6 +1554,235 @@ article {
 }
 
 /* =========================================================
+   GitHub Edit System (Floating Button, Popover & Inline Bar)
+   ========================================================= */
+.page-top-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.page-top-actions .back-link {
+  margin-bottom: 0;
+}
+
+.quokka-edit-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.quokka-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--grey-700);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.quokka-edit-btn:hover,
+.quokka-edit-btn.open {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary-pill-text);
+}
+
+.quokka-edit-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 264px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(25, 31, 40, 0.12);
+  padding: 8px;
+  z-index: 300;
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.quokka-edit-popover.open {
+  display: flex;
+}
+
+.quokka-edit-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--grey-900);
+  font-family: var(--font-sans);
+  transition: background 0.14s ease;
+}
+
+.quokka-edit-option:hover {
+  background: var(--surface);
+}
+
+.quokka-edit-option strong {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--grey-900);
+}
+
+.quokka-edit-option span {
+  font-size: 0.77rem;
+  color: var(--grey-500);
+  line-height: 1.4;
+}
+
+.quokka-edit-bar {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 400;
+  background: var(--grey-900);
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 999px;
+  box-shadow: 0 14px 36px rgba(25, 31, 40, 0.25);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  max-width: calc(100vw - 32px);
+}
+
+.quokka-edit-bar-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--primary);
+  padding: 0 4px;
+}
+
+.quokka-edit-bar button {
+  border: none;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 7px 14px;
+  cursor: pointer;
+}
+
+.quokka-bar-save {
+  background: var(--primary);
+  color: var(--primary-ink);
+}
+
+.quokka-bar-save:hover {
+  background: var(--primary-hover);
+}
+
+.quokka-bar-cancel {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.quokka-bar-cancel:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.quokka-editable-active {
+  outline: 2px dashed var(--primary-strong);
+  outline-offset: 10px;
+  border-radius: 12px;
+}
+
+.quokka-token-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(25, 31, 40, 0.48);
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.quokka-token-modal {
+  width: 100%;
+  max-width: 440px;
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 28px;
+  box-shadow: 0 20px 50px rgba(25, 31, 40, 0.22);
+}
+
+.quokka-token-modal h3 {
+  margin: 0 0 8px;
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--grey-900);
+}
+
+.quokka-token-modal p {
+  margin: 0 0 16px;
+  font-size: 0.88rem;
+  color: var(--grey-600);
+  line-height: 1.6;
+}
+
+.quokka-token-modal input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  margin-bottom: 14px;
+  outline: none;
+}
+
+.quokka-token-modal input:focus {
+  border-color: var(--primary-strong);
+}
+
+.quokka-token-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.quokka-toast {
+  position: fixed;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 600;
+  background: var(--grey-900);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 999px;
+  box-shadow: 0 10px 28px rgba(25, 31, 40, 0.22);
+}
+
+/* =========================================================
    Footer (Bottom LinkedIn 소통하기 + Language Switcher)
    ========================================================= */
 .site-footer {
