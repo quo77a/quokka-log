@@ -1,7 +1,7 @@
 const I18N = {
   ko: {
     "bench.title": "새 모델이 나올 때마다, 쓰던 모델을 바꿔야 할까?",
-    "bench.hook": "한국어 질문 260개로 9가지 모델 구성을 비교했다. 답변을 900자에서 잘라 보니 평균 점수만으로는 보이지 않던 차이가 드러났다.",
+    "bench.hook": "Neon 대신 Opus나 Astra를 쓰면 덜 고쳐도 될까? 한국어 답변 2,340개를 비교하다가, 900자 제한을 넘긴 답변을 다시 채점해 봤다.",
     "nav.articles": "전체 아티클",
     "nav.playbooks": "플레이북",
     "ui.featured": "최신 대표 글",
@@ -37,7 +37,7 @@ const I18N = {
   },
   en: {
     "bench.title": "Is a new model worth switching to?",
-    "bench.hook": "I tested nine configurations on 260 Korean prompts. Reading only the requested length changed what the scores told me.",
+    "bench.hook": "Would switching from Neon to Opus or Astra save editing time? I compared 2,340 Korean answers and rescored those that ran long.",
     "nav.articles": "Articles",
     "nav.playbooks": "Playbooks",
     "ui.featured": "Featured",
@@ -73,7 +73,7 @@ const I18N = {
   },
   zh: {
     "bench.title": "新模型发布后，值得换掉常用模型吗？",
-    "bench.hook": "用 260 道韩语题比较了 9 种模型配置。只读到规定字数时，平均分背后的差异显现了出来。",
+    "bench.hook": "把 Neon 换成 Opus 或 Astra，能少改几处吗？我比较了 2,340 条韩语回答，又把超长回答截断后重新评分。",
     "nav.articles": "全部文章",
     "nav.playbooks": "实战手册",
     "ui.featured": "精选推荐",
