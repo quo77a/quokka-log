@@ -55,20 +55,18 @@
 
     <!-- 2. Single Featured Post Spotlight (Left Abstract SVG · Right Text) -->
     <section class="featured-section" aria-label="Featured Article">
-      <a class="featured-card" href="./posts/software-security-basics.html">
+      <a class="featured-card" href="./posts/model-check.html">
         <div class="featured-thumb">
-          <img src="./images/thumbs/thumb-security.svg?v=20261227m" alt="Software Security" />
+          <img src="./images/thumbs/model-check.png" alt="Speed vs. answer quality" />
         </div>
         <div class="featured-body">
           <div class="featured-meta">
             <span class="pill-primary" data-i18n="ui.featured">최신 대표 글</span>
-            <span class="pill-soft">Security</span>
-            <span class="featured-date">2026. 12. 27 · 6 min read</span>
+            <span class="pill-soft">AI / ML</span>
+            <span class="featured-date">2026. 12. 30 · 5 min read</span>
           </div>
-          <h2 class="featured-title" data-i18n="sec.title">소프트웨어 보안은 어떻게 시작하면 좋을까요?</h2>
-          <p class="featured-desc" data-i18n="sec.hook">
-            OWASP Top 10과 CVE 같은 위협 분류부터 Log·Event·Trace·Kernel Event 데이터, 그리고 Signal·Triage·Investigate 대응 흐름까지 보안을 처음 시작하는 팀을 위한 기본 지도.
-          </p>
+          <h2 class="featured-title" data-i18n="bench.title">새 모델이 나올 때마다, 쓰던 모델을 바꿔야 할까?</h2>
+          <p class="featured-desc" data-i18n="bench.hook">한국어 질문 260개로 9가지 모델 구성을 비교했다. 답변을 900자에서 잘라 보니 평균 점수만으로는 보이지 않던 차이가 드러났다.</p>
         </div>
       </a>
     </section>
@@ -78,7 +76,7 @@
       <div class="articles-bar">
         <div class="section-heading-wrap">
           <h2 class="section-heading" data-i18n="feed.heading">전체 아티클</h2>
-          <span class="post-count" id="post-count">9</span>
+          <span class="post-count" id="post-count">10</span>
         </div>
         <div class="category-pills" role="tablist" aria-label="Article categories">
           <button type="button" class="cat-pill active" data-filter="all" data-i18n="cat.all">전체</button>
@@ -93,6 +91,21 @@
 
       <main>
         <ul class="article-grid">
+          <li class="feed-item" data-category="ai">
+            <a class="post-card" href="./posts/model-check.html">
+              <div class="post-thumb">
+                <img src="./images/thumbs/model-check.png" alt="Speed vs. answer quality" loading="lazy" />
+              </div>
+              <div class="feed-pills">
+                <span class="pill-soft">AI / ML</span>
+                <span class="pill-soft">Evaluation</span>
+              </div>
+              <h3 class="feed-title" data-i18n="bench.title">새 모델이 나올 때마다, 쓰던 모델을 바꿔야 할까?</h3>
+              <p class="feed-excerpt" data-i18n="bench.hook">한국어 질문 260개로 9가지 모델 구성을 비교했다. 답변을 900자에서 잘라 보니 평균 점수만으로는 보이지 않던 차이가 드러났다.</p>
+              <span class="feed-date">2026. 12. 30 · 5 min read</span>
+            </a>
+          </li>
+
           <!-- 1. Software Security -->
           <li class="feed-item" data-category="security">
             <a class="post-card" href="./posts/software-security-basics.html">
@@ -316,6 +329,6 @@
     </footer>
   </div>
 
-  <script src="./lang.js?v=20261228a"></script>
+  <script src="./lang.js?v=20261230b"></script>
 </body>
 </html>

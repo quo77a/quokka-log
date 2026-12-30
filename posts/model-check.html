@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>새 모델이 나올 때마다, 쓰던 모델을 바꿔야 할까? — quokka.log</title>
+  <meta name="description" content="한국어 질문 260개로 9가지 모델 구성을 비교했다. 답변을 900자에서 잘라 보니 평균 점수만으로는 보이지 않던 차이가 드러났다." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="새 모델이 나올 때마다, 쓰던 모델을 바꿔야 할까?" />
+  <meta property="og:description" content="한국어 질문 260개로 9가지 모델 구성을 비교했다. 답변을 900자에서 잘라 보니 평균 점수만으로는 보이지 않던 차이가 드러났다." />
+  <meta property="og:image" content="https://quo77a.github.io/quokka-log/images/model-check-share.png" />
+  <meta property="og:image:alt" content="모델 9개의 응답 완료 시간 순위와 품질 순위" />
+  <link rel="icon" type="image/png" href="../images/avatar.png?v=20261228a" />
+  <link rel="stylesheet" href="../styles.css?v=20261228a" />
+</head>
+<body>
+  <div class="container">
+    <header class="site-header">
+      <div class="brand-group">
+        <a class="brand" href="../index.html">
+          <span class="brand-mark"><img src="../images/avatar.png?v=20261228a" alt="Curious Quokka" /></span>
+          <span class="brand-word">quokka<span class="brand-light">.log</span></span>
+        </a>
+      </div>
+      <nav class="nav">
+        <a href="../index.html#articles" class="active" data-i18n="nav.articles">전체 아티클</a>
+        <a href="../index.html#playbooks" data-i18n="nav.playbooks">플레이북</a>
+      </nav>
+    </header>
+
+    <article>
+      <div class="article-header">
+        <a class="back-link" href="../index.html" data-i18n="article.back">← 전체 글 목록으로</a>
+        <div class="post-meta"><time datetime="2026-12-30">2026. 12. 30</time><span class="tag">AI / ML</span><span class="tag">Evaluation</span></div>
+        <h1 data-i18n="bench.title">새 모델이 나올 때마다, 쓰던 모델을 바꿔야 할까?</h1>
+      </div>
+      <div class="article-body lang-content active" data-lang="ko">
+        <p>요즘은 새 모델이 나올 때마다 비슷한 고민을 한다. 발표 자료를 보면 이번에도 점수가 올랐다. 그런데 내가 어제 쓴 기술 답변을 오늘 다시 쓰면, 정말 덜 고쳐도 될까?</p>
+        <p>평소 가장 자주 쓰는 모델을 기준으로 두고 한국어 질문 260개를 9가지 설정에 똑같이 던져 봤다. 답변 2,340개를 모으고 나서 처음으로 다시 들여다본 건 1등 모델이 아니라, 프롬프트 맨 끝에 붙여 둔 한 줄이었다.</p>
+        <p><strong>“고객에게 바로 보낼 회신 본문을 한국어로 900자 이내로 작성하세요.”</strong></p>
+        <h2>가장 중요한 한 줄이 901번째 글자에 있다면</h2>
+        <p>예를 들어 “이 기능은 기본으로 켜져 있나요?”라고 물었다고 하자. 답변 첫머리에는 “네”라고 쓰고, 마지막 문단에 “단, 특정 버전부터 해당합니다”라고 적었다. 전체를 읽으면 조건이 있다. 하지만 앞부분만 전달하면 같은 답변이 전혀 다른 안내가 된다.</p>
+        <p>처음에는 정답표에 있는 사실이 답변 어딘가에 들어 있으면 점수를 줬다. 길이 제한을 프롬프트에는 넣어 놓고 정작 채점할 때는 그 뒤까지 읽어 준 셈이다. 그래서 답변을 두 번 읽기로 했다. 한 번은 끝까지, 한 번은 요청한 글자 수까지만.</p>
+        <h2>먼저, 내가 하는 일을 네 가지로 나눴다</h2>
+        <ul><li>자료 없이 답하는 기술 질문 100개. 버전, 예외, 적용 조건을 얼마나 정확히 짚는지 봤다.</li><li>문서 발췌문이 있는 기술 질문 40개. 주어진 근거에서 필요한 정보를 찾는 과제다.</li><li>고객 회신 작성 60개. 전달해야 할 사실과 확정해서는 안 되는 내용을 구분했다.</li><li>계산·추출·형식 준수 60개. 숫자, 필드, 문장 형식처럼 코드로 확인할 수 있는 조건을 채점했다.</li></ul>
+        <p>네 영역은 각각 25%씩 반영했다. 문항을 그대로 평균 내면 자료 없이 답하는 문제가 38%를 넘는다. 내가 문제를 더 많이 만든 분야가 실제 업무에서 더 중요하다는 뜻은 아니기 때문이다. 반대로 글쓰기가 하루 업무의 절반이라면 이 가중치부터 바꿔야 한다.</p>
+        <p>Datadog의 Offline Experiments에서 평소 쓰는 설정을 기준으로 두고, Compare에서 같은 질문에 대한 답변을 나란히 봤다. 세 심사 모델에는 답변을 하나씩 익명으로 보여 주고 필수 사실을 표시하게 했다. 같은 금지 사항을 두 심사 모델 이상이 지적하면 해당 문항은 0점으로 처리했다. 문장 표현에 대한 평점은 종합 점수에서 뺐다.</p>
+        <h2>같은 질문끼리 빼 보니 달라진 결론</h2>
+        <p>전체 답변으로 채점했을 때는 두 후보가 평소 쓰던 모델보다 종합 점수가 유의하게 높았다. 기술 답변은 900자, 회신은 1,500자를 넘긴 275개만 잘라서 다시 채점했다. 그러자 종합 점수에서 두 후보 모두 우위를 확인하기 어려워졌다.</p>
+        <p>흥미로운 건 어느 업무에서 차이가 줄었느냐다. <strong>두 후보 모두 문서가 주어진 질문에서 종합 격차가 가장 많이 줄었다.</strong> 반대로 자료 없이 답한 기술 질문에서는 앞부분만 읽어도 두 후보가 기준 모델을 앞섰다. 다른 문항으로 만든 두 영역이므로 문서를 주면 성능이 얼마나 좋아지는지를 검증한 실험은 아니다.</p>
+        <p>통계 검정은 화면 밖에서 했다. 같은 문항에서 후보 점수와 기준 점수를 빼고, 이 차이의 부호를 무작위로 바꿔 10만 번 비교했다. 후보 여덟 개를 한꺼번에 비교할 때 우연히 차이가 나올 가능성은 Holm 방식으로 보정했다. 영역별 비교 32개는 따로 보정했다. 차이를 확인하지 못했다는 말은 두 모델이 똑같다는 뜻이 아니다.</p>
+        <h2>속도 1위와 품질 1위는 달랐다</h2>
+        <figure><img src="../images/thumbs/model-check.png" width="1600" height="1000" alt="9개 구성의 실제 순위. 기준 모델은 속도 9위, 품질 4위다. 가로축은 완료 시간 중앙값, 세로축은 전체 답변의 영역 균등 평균을 순위로 표시했다." /><figcaption>9개 구성의 실제 순위. 기준 모델은 속도 9위, 품질 4위다. 가로축은 완료 시간 중앙값, 세로축은 전체 답변의 영역 균등 평균을 순위로 표시했다.</figcaption></figure>
+        <p>그래프 왼쪽으로 갈수록 빨리 끝났고 위로 갈수록 평균 점수가 높았다. 노란 점이 평소 쓰던 모델이다. 파란 선은 더 빠르면서 점수도 높은 다른 후보가 없는 점을 잇는다. 이 선에 닿지 않았다고 탈락시켜도 될까?</p>
+        <p>품질 상위 두 후보는 완료 시간 순위가 한 칸 달랐다. 하지만 같은 질문끼리 시간을 비교했을 때 둘 사이의 차이를 확인할 근거는 부족했다. <strong>순위 그래프에서는 아주 작은 차이도 한 칸을 차지한다.</strong> 그래서 그래프는 후보를 찾는 데만 쓰고 최종 선택은 해당 업무의 답변을 읽고 하기로 했다.</p>
+        <p>속도는 본 실험과 별도로 예비 문항 16개에서 순서를 섞고 동시에 세 건까지만 요청했다. 모델별로 문항당 한 번만 실행했고 도구를 사용하지 않았다. 특정 시점의 결과라서 실제 서비스 지연이나 여러 단계의 에이전트 작업으로 일반화할 수 없다.</p>
+        <h2>다음 모델이 나오면 바꿀 것</h2>
+        <p>이제는 “900자 이내”만 적지 않고 “첫 두 문장에 결론과 적용 조건을 함께 적어 주세요”를 넣어 볼 생각이다. 다음 실험에서는 같은 질문에 대해 원문, 잘라낸 답변, 제한 안에서 다시 쓴 답변을 섞어 놓고 사람이 모델명을 모른 채 수정 시간을 재면 좋겠다. 처음에 궁금했던 ‘내가 덜 고쳐도 되는가’는 아직 직접 재지 못했으니까.</p>
+        <p>이 글은 개인적인 평가 방법을 정리한 글이다. 모델별 이름과 절대 성능, 원문 데이터는 공개하지 않는다. 초과분 삭제는 결과를 본 뒤 추가한 분석이며, 문장이 중간에 끊기거나 심사 결과가 달라질 수 있다.</p>
+      </div>
+      <div class="article-body lang-content" data-lang="en">
+        <p>Every time a new model comes out I wonder whether I would spend less time editing yesterday’s technical reply. I tried nine configurations on the same 260 Korean prompts. After collecting 2,340 answers I went back to one instruction: keep the technical reply within 900 characters.</p>
+        <h2>What if the version requirement is character 901?</h2>
+        <p>An answer that starts with “yes” and ends with “only on newer versions” changes meaning when the ending disappears. I had asked for a short answer but credited facts anywhere in the text.</p>
+        <p>I used my usual configuration as the baseline in Datadog Offline Experiments and compared outputs by prompt. I gave equal weight to closed-book questions (100), questions with excerpts (40), client writing (60) and rule-scored tasks (60). Three judges checked anonymous responses for required facts. A majority flag on the same prohibited claim meant zero. I analyzed paired differences separately with 100,000 sign flips and Holm corrections across eight overall and 32 domain contrasts in separate families.</p>
+        <p>Two alternatives scored significantly higher overall. I then cut 275 overlong responses at 900 characters for technical tasks or 1,500 for writing and rescored them. Neither overall advantage remained significant. The largest contribution to the narrowing came from questions with excerpts. Both advantages persisted on closed-book items. The two domains used different questions, so this is not an estimate of the effect of providing documents.</p>
+        <h2>A rank is not an effect size</h2>
+        <figure><img src="../images/thumbs/model-check.png" width="1600" height="1000" alt="Ranks only. Yellow: my usual configuration, ninth in median speed and fourth in full-response quality. Blue: observed frontier. Upper left is better." /><figcaption>Ranks only. Yellow: my usual configuration, ninth in median speed and fourth in full-response quality. Blue: observed frontier. Upper left is better.</figcaption></figure>
+        <p>I separately timed 16 pilot prompts in randomized model order with at most three concurrent requests. The top two quality configurations were one place apart in speed, yet the paired timings did not establish a difference. I would not eliminate a candidate just because it missed the blue line.</p>
+        <p>This personal exercise used one tool-free response per item. Names and absolute measurements are withheld. Cutting text was a post hoc check, not a fair rewrite under a limit. Next I want to compare original, truncated and rewritten answers in a blinded human test and measure actual editing time.</p>
+      </div>
+      <div class="article-body lang-content" data-lang="zh">
+        <p>每次有新模型发布，我都会想：如果把昨天的技术回复再写一次，我会少改几处吗？我用同一组 260 道韩语题测试了 9 种配置。收集完 2,340 条回答后，我重新看了一遍提示词的最后一句：技术回复请控制在 900 字以内。</p>
+        <h2>如果版本限制写在第 901 个字呢？</h2>
+        <p>开头说“是”，最后才补一句“仅限新版本”，截断后意思就变了。我要求简短，却在评分时把全文都读完了。</p>
+        <p>我在 Datadog Offline Experiments 中以常用配置为基准，逐题比较回答。闭卷技术题 100 道、附资料技术题 40 道、客户回复 60 道、规则评分题 60 道，各占四分之一。三个评审模型逐条核对匿名回答中的事实。如果至少两个评审指出同一项禁止内容，该题记零分。另行对配对差值做十万次符号置换，对 8 个总体比较和 32 个分领域比较分别进行 Holm 校正。</p>
+        <p>按全文评分，两种配置的总分显著领先。事后我将 275 条超长回答截到规定长度，技术题 900 字，客户回复 1,500 字。重新评分后，两者的总分优势均不再显著。差距缩小主要来自附资料技术题，而闭卷技术题的优势仍在。两组题目不同，不能据此推断提供资料的因果效果。</p>
+        <h2>名次不是差距大小</h2>
+        <figure><img src="../images/thumbs/model-check.png" width="1600" height="1000" alt="仅显示排名。黄色为常用配置，按完成时间中位数排第九，全文质量排第四。蓝线为观测到的前沿，越靠左上越好。" /><figcaption>仅显示排名。黄色为常用配置，按完成时间中位数排第九，全文质量排第四。蓝线为观测到的前沿，越靠左上越好。</figcaption></figure>
+        <p>我另选 16 道预试题，打乱模型顺序，最多同时发出三个请求。质量前两名的速度相差一个名次，但配对测量不足以证明速度有差异。不能只凭蓝线淘汰候选项。</p>
+        <p>这是一次个人实验，每题每种配置只回答一次，不使用工具，也不公开模型名和绝对数值。截断不等于按要求重写。下一次我想让评审在不知道模型名称的情况下比较原文、截断版和重写版，直接测量修改时间。</p>
+      </div>
+    </article>
+
+    <footer class="site-footer">
+      <div class="footer-left">
+        <span>© 2026 Curious Quokka (@quo77a)</span>
+
+
+      </div>
+      <div class="footer-actions">
+
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-set-lang="ko">KO</button>
+          <button type="button" class="lang-btn" data-set-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="zh">中文</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="../lang.js?v=20261230b"></script>
+</body>
+</html>
