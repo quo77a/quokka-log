@@ -8,15 +8,15 @@
   <link rel="icon" type="image/png" href="../images/avatar.png?v=20261228a" />
   <link rel="stylesheet" href="../styles.css?v=20261228a" />
   <style>
-    .article-body .iam-view {width:min(1100px,92vw);margin:30px 0 36px 50%;transform:translateX(-50%)}
-    .iam-view a {display:block;cursor:zoom-in;text-decoration:none;color:#434b56;font-size:15px;text-align:right}
-    .iam-view a img {border:1px solid #dfe3e8;border-radius:10px;margin-bottom:6px}
-    .iam-view figcaption {display:grid;grid-template-columns:1fr 1fr;gap:24px;text-align:left;color:inherit;font-size:17px;line-height:1.6}
-    .iam-view section {min-width:0;background:#f7f8fa;padding:20px;border-radius:16px}
-    .iam-view section img {max-width:420px;margin:16px auto 0;border-radius:6px}
-    .iam-view section strong {display:block;margin-bottom:6px;font-size:19px}
-    .iam-view b {display:inline-block;text-align:center;width:28px;border-radius:8px;background:#cf2435;color:white;margin-right:9px}
-    @media(max-width:800px){.iam-view figcaption{grid-template-columns:1fr;gap:12px}.iam-view section{padding:14px}}
+    .article-body .iam-view {width:100%;margin:28px 0 36px}
+    .iam-view a {display:block;cursor:zoom-in;text-decoration:none;color:#434b56;font-size:14px;text-align:right}
+    .iam-view a img {width:100%;height:auto;border:1px solid #dfe3e8;border-radius:12px;margin-bottom:6px}
+    .iam-view figcaption {display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px;text-align:left;color:inherit;font-size:0.92rem;line-height:1.58}
+    .iam-view section {min-width:0;background:#f7f8fa;padding:16px;border-radius:12px}
+    .iam-view section img {max-width:100%;height:auto;margin:12px auto 0;border-radius:6px}
+    .iam-view section strong {display:block;margin-bottom:6px;font-size:0.98rem;line-height:1.4}
+    .iam-view b {display:inline-block;text-align:center;width:22px;line-height:22px;border-radius:6px;background:#cf2435;color:white;font-size:0.82rem;margin-right:7px;vertical-align:1px}
+    @media(max-width:680px){.iam-view figcaption{grid-template-columns:1fr;gap:10px}.iam-view section{padding:14px}}
   </style>
 </head>
 <body>
@@ -110,10 +110,10 @@
         <h3>Signal · 무엇이 감지됐을까?</h3>
         <p>Datadog 데모 환경의 Security Signals 목록에서 한 건을 열어봤다. IAM 정책은 쉽게 말해 ‘누가 어떤 자원에 어떤 권한을 갖는지’를 정하는 규칙이다. 아래 제목에는 정책이 바뀌었다고만 나오지, 누구에게 어떤 권한이 생겼는지는 나오지 않는다.</p>
         <figure class="iam-view">
-          <a href="../images/iam-view-signal.png" target="_blank" rel="noopener"><img src="../images/iam-view-signal.png" width="1280" height="609" loading="lazy" alt="INFO로 표시된 Google Cloud IAM policy modified 시그널" />원본 크기로 보기 ↗ · 식별 정보 가림</a>
+          <a href="../images/iam-view-signal.png?v=20261231a" target="_blank" rel="noopener"><img src="../images/iam-view-signal.png?v=20261231a" width="1280" height="609" loading="lazy" alt="INFO로 표시된 Google Cloud IAM policy modified 시그널" />원본 크기로 보기 ↗ · 식별 정보 가림</a>
           <figcaption>
-            <section><strong><b>1</b>INFO는 안전하다는 뜻일까?</strong>이 규칙이 정한 심각도다. 옆의 23:51:15는 시그널 생성 시각이다. 실제 정책 설정 요청이 들어온 시각은 뒤에서 로그로 확인한다.<img src="../images/iam-view-signal1.png" width="747" height="189" loading="lazy" alt="INFO는 안전하다는 뜻일까?" /></section>
-            <section><strong><b>2</b>왜 계정 조작 태그가 붙었을까?</strong>제목 아래 T1098은 계정 조작, TA0003은 접근 권한 유지를 뜻한다. 이 규칙이 어떤 위험을 살피는지 보여주는 분류이지, 공격 판정은 아니다.<img src="../images/iam-view-signal2.png" width="1200" height="237" loading="lazy" alt="왜 계정 조작 태그가 붙었을까?" /></section>
+            <section><strong><b>1</b>INFO는 안전하다는 뜻일까?</strong>이 규칙이 정한 심각도다. 옆의 23:51:15는 시그널 생성 시각이다. 실제 정책 설정 요청이 들어온 시각은 뒤에서 로그로 확인한다.<img src="../images/iam-view-signal1.png?v=20261231a" width="747" height="189" loading="lazy" alt="INFO는 안전하다는 뜻일까?" /></section>
+            <section><strong><b>2</b>왜 계정 조작 태그가 붙었을까?</strong>제목 아래 T1098은 계정 조작, TA0003은 접근 권한 유지를 뜻한다. 이 규칙이 어떤 위험을 살피는지 보여주는 분류이지, 공격 판정은 아니다.<img src="../images/iam-view-signal2.png?v=20261231a" width="1200" height="237" loading="lazy" alt="왜 계정 조작 태그가 붙었을까?" /></section>
           </figcaption>
         </figure>
         <h3>어떤 공격을 의심하는 걸까?</h3>
@@ -124,20 +124,20 @@
         <h3>Triage · 지금 누가 확인해야 할까?</h3>
         <p>목록에서 시그널 제목을 누르면 오른쪽에 상세 화면이 열린다. 아래쪽 <strong>Rule Details</strong>에서 탐지 이유를 확인하고, 오른쪽 <strong>Triage</strong>에서 검토 상태를 살펴보자.</p>
         <figure class="iam-view">
-          <a href="../images/iam-view-triage.png" target="_blank" rel="noopener"><img src="../images/iam-view-triage.png" width="826" height="664" loading="lazy" alt="규칙에 일치한 로그 4건과 Triage 영역의 OPEN, Assign Signal" />원본 크기로 보기 ↗ · 식별 정보 가림</a>
+          <a href="../images/iam-view-triage.png?v=20261231a" target="_blank" rel="noopener"><img src="../images/iam-view-triage.png?v=20261231a" width="826" height="664" loading="lazy" alt="규칙에 일치한 로그 4건과 Triage 영역의 OPEN, Assign Signal" />원본 크기로 보기 ↗ · 식별 정보 가림</a>
           <figcaption>
-            <section><strong><b>1</b>무엇 때문에 탐지됐나?</strong>조건은 일치하는 로그가 0건보다 많을 때다. 실제로 4건이 일치했다. 이 숫자는 변경된 계정 수나 피해 규모를 뜻하지 않는다.<img src="../images/iam-view-triage1.png" width="1086" height="333" loading="lazy" alt="무엇 때문에 탐지됐나?" /></section>
-            <section><strong><b>2</b>누가 검토할 차례인가?</strong>OPEN은 아직 검토가 끝나지 않은 상태다. Assign Signal에서 담당자를 지정할 수 있다. 운영 권한 변경이라면 먼저 해당 프로젝트 담당자에게 승인 기록을 요청한다.<img src="../images/iam-view-triage2.png" width="798" height="321" loading="lazy" alt="누가 검토할 차례인가?" /></section>
+            <section><strong><b>1</b>무엇 때문에 탐지됐나?</strong>조건은 일치하는 로그가 0건보다 많을 때다. 실제로 4건이 일치했다. 이 숫자는 변경된 계정 수나 피해 규모를 뜻하지 않는다.<img src="../images/iam-view-triage1.png?v=20261231a" width="1086" height="333" loading="lazy" alt="무엇 때문에 탐지됐나?" /></section>
+            <section><strong><b>2</b>누가 검토할 차례인가?</strong>OPEN은 아직 검토가 끝나지 않은 상태다. Assign Signal에서 담당자를 지정할 수 있다. 운영 권한 변경이라면 먼저 해당 프로젝트 담당자에게 승인 기록을 요청한다.<img src="../images/iam-view-triage2.png?v=20261231a" width="798" height="321" loading="lazy" alt="누가 검토할 차례인가?" /></section>
           </figcaption>
         </figure>
         <p>앞의 예시라면 “배포가 있었나요?”보다 <strong>“이번 배포에서 어느 계정에 어떤 역할을 주기로 했나요?”</strong>라고 묻는 편이 낫다. 배포 시각이 맞더라도 권한을 받은 대상과 역할이 다르면 조사를 계속해야 한다.</p>
         <h3>Investigate · 로그가 4건인데 왜 6줄이 보일까?</h3>
         <p>같은 시그널의 <strong>Related Logs</strong>를 열어보자. 위쪽 시간 범위와 아래쪽 표에서 가장 오래된 기록을 비교하면 왜 숫자가 다른지 알 수 있다.</p>
         <figure class="iam-view">
-          <a href="../images/iam-view-logs.png" target="_blank" rel="noopener"><img src="../images/iam-view-logs.png" width="826" height="532" loading="lazy" alt="Related Logs의 탐지 로그 4건, 관련 로그 6건 및 SetIamPolicy 호출 시각" />원본 크기로 보기 ↗ · 식별 정보 가림</a>
+          <a href="../images/iam-view-logs.png?v=20261231a" target="_blank" rel="noopener"><img src="../images/iam-view-logs.png?v=20261231a" width="826" height="532" loading="lazy" alt="Related Logs의 탐지 로그 4건, 관련 로그 6건 및 SetIamPolicy 호출 시각" />원본 크기로 보기 ↗ · 식별 정보 가림</a>
           <figcaption>
-            <section><strong><b>1</b>어느 숫자를 기준으로 볼까?</strong>위의 4건은 규칙에 일치한 로그 수다. 아래 6건은 조사할 때 비교할 수 있는 관련 로그 수다. 두 숫자는 서로 다른 범위를 센다.<img src="../images/iam-view-logs1.png" width="645" height="240" loading="lazy" alt="어느 숫자를 기준으로 볼까?" /></section>
-            <section><strong><b>2</b>시각과 작업명을 나란히 읽기</strong>표는 최신순이다. 맨 아래 23:34부터 위로 읽으면 같은 작업이 약 2분마다 반복된다. 비교하기 쉽도록 시간과 작업명 열만 붙였다.<img src="../images/iam-view-logs2.png" width="708" height="531" loading="lazy" alt="시각과 작업명을 나란히 읽기" /></section>
+            <section><strong><b>1</b>어느 숫자를 기준으로 볼까?</strong>위의 4건은 규칙에 일치한 로그 수다. 아래 6건은 조사할 때 비교할 수 있는 관련 로그 수다. 두 숫자는 서로 다른 범위를 센다.<img src="../images/iam-view-logs1.png?v=20261231a" width="645" height="240" loading="lazy" alt="어느 숫자를 기준으로 볼까?" /></section>
+            <section><strong><b>2</b>시각과 작업명을 나란히 읽기</strong>표는 최신순이다. 맨 아래 23:34부터 위로 읽으면 같은 작업이 약 2분마다 반복된다. 비교하기 쉽도록 시간과 작업명 열만 붙였다.<img src="../images/iam-view-logs2.png?v=20261231a" width="708" height="531" loading="lazy" alt="시각과 작업명을 나란히 읽기" /></section>
           </figcaption>
         </figure>
         <p>시그널의 최초·마지막 관측 시각은 23:37:59와 23:44:23이다. 이 사이에 들어오는 건 23:38, 23:40, 23:42, 23:44의 네 줄이다. 미리보기에는 <strong>시작 시각보다 앞선 23:34와 23:36</strong>도 보인다. 여섯 줄 모두 <code>SetIamPolicy</code>다. 자동화 작업을 떠올릴 수 있는 간격이지만, 주기적이라는 이유만으로 승인된 작업이라고 판단할 수는 없다.</p>
@@ -228,10 +228,10 @@
         <h3>Signal · What was detected?</h3>
         <p>This Datadog demo rule looks for Google Cloud policy-setting calls in audit logs.</p>
         <figure class="iam-view">
-          <a href="../images/iam-view-signal.png" target="_blank" rel="noopener"><img src="../images/iam-view-signal.png" width="1280" height="609" loading="lazy" alt="Google Cloud IAM policy modified at INFO severity" />Open full size ↗ · Identifiers hidden</a>
+          <a href="../images/iam-view-signal.png?v=20261231a" target="_blank" rel="noopener"><img src="../images/iam-view-signal.png?v=20261231a" width="1280" height="609" loading="lazy" alt="Google Cloud IAM policy modified at INFO severity" />Open full size ↗ · Identifiers hidden</a>
           <figcaption>
-            <section><strong><b>1</b>Severity, not a verdict</strong>INFO is a rule rating. The creation time is not the time of each request.<img src="../images/iam-view-signal1.png" width="747" height="189" loading="lazy" alt="Severity, not a verdict" /></section>
-            <section><strong><b>2</b>Why T1098?</strong>Account manipulation can help maintain access. These tags describe risk, not proof.<img src="../images/iam-view-signal2.png" width="1200" height="237" loading="lazy" alt="Why T1098?" /></section>
+            <section><strong><b>1</b>Severity, not a verdict</strong>INFO is a rule rating. The creation time is not the time of each request.<img src="../images/iam-view-signal1.png?v=20261231a" width="747" height="189" loading="lazy" alt="Severity, not a verdict" /></section>
+            <section><strong><b>2</b>Why T1098?</strong>Account manipulation can help maintain access. These tags describe risk, not proof.<img src="../images/iam-view-signal2.png?v=20261231a" width="1200" height="237" loading="lazy" alt="Why T1098?" /></section>
           </figcaption>
         </figure>
         <p>An approved change can match the rule too. A match alone does not establish compromise.</p>
@@ -241,20 +241,20 @@
         <h3>Triage · Who should review it?</h3>
         <p>The rule requires more than zero matches. Four matching logs do not mean four successful attacks.</p>
         <figure class="iam-view">
-          <a href="../images/iam-view-triage.png" target="_blank" rel="noopener"><img src="../images/iam-view-triage.png" width="826" height="664" loading="lazy" alt="Four matches and an open signal" />Open full size ↗ · Identifiers hidden</a>
+          <a href="../images/iam-view-triage.png?v=20261231a" target="_blank" rel="noopener"><img src="../images/iam-view-triage.png?v=20261231a" width="826" height="664" loading="lazy" alt="Four matches and an open signal" />Open full size ↗ · Identifiers hidden</a>
           <figcaption>
-            <section><strong><b>1</b>What triggered it?</strong>Four records matched a threshold above zero, not four compromised accounts.<img src="../images/iam-view-triage1.png" width="1086" height="333" loading="lazy" alt="What triggered it?" /></section>
-            <section><strong><b>2</b>Who reviews it?</strong>OPEN is a review state. Assign Signal lets a reviewer take ownership.<img src="../images/iam-view-triage2.png" width="798" height="321" loading="lazy" alt="Who reviews it?" /></section>
+            <section><strong><b>1</b>What triggered it?</strong>Four records matched a threshold above zero, not four compromised accounts.<img src="../images/iam-view-triage1.png?v=20261231a" width="1086" height="333" loading="lazy" alt="What triggered it?" /></section>
+            <section><strong><b>2</b>Who reviews it?</strong>OPEN is a review state. Assign Signal lets a reviewer take ownership.<img src="../images/iam-view-triage2.png?v=20261231a" width="798" height="321" loading="lazy" alt="Who reviews it?" /></section>
           </figcaption>
         </figure>
         <p>INFO is severity; OPEN is review status. Prioritize an unexplained production change and assign a reviewer.</p>
         <h3>Investigate · Why six rows?</h3>
         <p>Related Logs distinguishes four triggering logs from six preview rows.</p>
         <figure class="iam-view">
-          <a href="../images/iam-view-logs.png" target="_blank" rel="noopener"><img src="../images/iam-view-logs.png" width="826" height="532" loading="lazy" alt="Six SetIamPolicy calls in Related Logs" />Open full size ↗ · Identifiers hidden</a>
+          <a href="../images/iam-view-logs.png?v=20261231a" target="_blank" rel="noopener"><img src="../images/iam-view-logs.png?v=20261231a" width="826" height="532" loading="lazy" alt="Six SetIamPolicy calls in Related Logs" />Open full size ↗ · Identifiers hidden</a>
           <figcaption>
-            <section><strong><b>1</b>Two counts</strong>Four matches triggered the signal. Six related records are available for comparison.<img src="../images/iam-view-logs1.png" width="645" height="240" loading="lazy" alt="Two counts" /></section>
-            <section><strong><b>2</b>Read from the bottom</strong>Oldest first, the same call repeats about every two minutes. Only time and operation columns are joined here.<img src="../images/iam-view-logs2.png" width="708" height="531" loading="lazy" alt="Read from the bottom" /></section>
+            <section><strong><b>1</b>Two counts</strong>Four matches triggered the signal. Six related records are available for comparison.<img src="../images/iam-view-logs1.png?v=20261231a" width="645" height="240" loading="lazy" alt="Two counts" /></section>
+            <section><strong><b>2</b>Read from the bottom</strong>Oldest first, the same call repeats about every two minutes. Only time and operation columns are joined here.<img src="../images/iam-view-logs2.png?v=20261231a" width="708" height="531" loading="lazy" alt="Read from the bottom" /></section>
           </figcaption>
         </figure>
         <p>The first and last observations span 23:37:59–23:44:23. The preview also includes 23:34 and 23:36. Two-minute spacing suggests checking for automation, not assuming it was authorized.</p>
@@ -310,10 +310,10 @@
         <h3>Signal · 检测到了什么？</h3>
         <p>这条 Datadog 演示规则在 Google Cloud 审计日志里查找设置权限政策的调用。</p>
         <figure class="iam-view">
-          <a href="../images/iam-view-signal.png" target="_blank" rel="noopener"><img src="../images/iam-view-signal.png" width="1280" height="609" loading="lazy" alt="INFO 级别的 IAM 政策变更信号" />查看大图 ↗ · 已隐藏身份信息</a>
+          <a href="../images/iam-view-signal.png?v=20261231a" target="_blank" rel="noopener"><img src="../images/iam-view-signal.png?v=20261231a" width="1280" height="609" loading="lazy" alt="INFO 级别的 IAM 政策变更信号" />查看大图 ↗ · 已隐藏身份信息</a>
           <figcaption>
-            <section><strong><b>1</b>INFO 不代表安全</strong>这是规则的严重级别。信号创建时间不是每次调用的时间。<img src="../images/iam-view-signal1.png" width="747" height="189" loading="lazy" alt="INFO 不代表安全" /></section>
-            <section><strong><b>2</b>为什么标记 T1098？</strong>账号操纵可能用于维持访问权限。标签描述风险，不代表攻击已发生。<img src="../images/iam-view-signal2.png" width="1200" height="237" loading="lazy" alt="为什么标记 T1098？" /></section>
+            <section><strong><b>1</b>INFO 不代表安全</strong>这是规则的严重级别。信号创建时间不是每次调用的时间。<img src="../images/iam-view-signal1.png?v=20261231a" width="747" height="189" loading="lazy" alt="INFO 不代表安全" /></section>
+            <section><strong><b>2</b>为什么标记 T1098？</strong>账号操纵可能用于维持访问权限。标签描述风险，不代表攻击已发生。<img src="../images/iam-view-signal2.png?v=20261231a" width="1200" height="237" loading="lazy" alt="为什么标记 T1098？" /></section>
           </figcaption>
         </figure>
         <p>经过审批的操作也会触发规则。命中并不等于入侵。</p>
@@ -323,20 +323,20 @@
         <h3>Triage · 谁需要先处理？</h3>
         <p>规则只要求匹配数量大于零。四条匹配日志并不意味着四次攻击成功。</p>
         <figure class="iam-view">
-          <a href="../images/iam-view-triage.png" target="_blank" rel="noopener"><img src="../images/iam-view-triage.png" width="826" height="664" loading="lazy" alt="四条匹配日志及待处理状态" />查看大图 ↗ · 已隐藏身份信息</a>
+          <a href="../images/iam-view-triage.png?v=20261231a" target="_blank" rel="noopener"><img src="../images/iam-view-triage.png?v=20261231a" width="826" height="664" loading="lazy" alt="四条匹配日志及待处理状态" />查看大图 ↗ · 已隐藏身份信息</a>
           <figcaption>
-            <section><strong><b>1</b>什么触发了规则？</strong>匹配数量大于零即可触发。四条日志不等于四个账号失陷。<img src="../images/iam-view-triage1.png" width="1086" height="333" loading="lazy" alt="什么触发了规则？" /></section>
-            <section><strong><b>2</b>谁来处理？</strong>OPEN 表示尚未结束审核。通过 Assign Signal 可指定负责人。<img src="../images/iam-view-triage2.png" width="798" height="321" loading="lazy" alt="谁来处理？" /></section>
+            <section><strong><b>1</b>什么触发了规则？</strong>匹配数量大于零即可触发。四条日志不等于四个账号失陷。<img src="../images/iam-view-triage1.png?v=20261231a" width="1086" height="333" loading="lazy" alt="什么触发了规则？" /></section>
+            <section><strong><b>2</b>谁来处理？</strong>OPEN 表示尚未结束审核。通过 Assign Signal 可指定负责人。<img src="../images/iam-view-triage2.png?v=20261231a" width="798" height="321" loading="lazy" alt="谁来处理？" /></section>
           </figcaption>
         </figure>
         <p>INFO 是严重级别，OPEN 是处理状态。若生产环境的变更没有对应的审批记录，应优先安排负责人核查。</p>
         <h3>Investigate · 为什么有六行？</h3>
         <p>Related Logs 显示四条触发日志，预览中却有六条相关日志。</p>
         <figure class="iam-view">
-          <a href="../images/iam-view-logs.png" target="_blank" rel="noopener"><img src="../images/iam-view-logs.png" width="826" height="532" loading="lazy" alt="六次 SetIamPolicy 调用" />查看大图 ↗ · 已隐藏身份信息</a>
+          <a href="../images/iam-view-logs.png?v=20261231a" target="_blank" rel="noopener"><img src="../images/iam-view-logs.png?v=20261231a" width="826" height="532" loading="lazy" alt="六次 SetIamPolicy 调用" />查看大图 ↗ · 已隐藏身份信息</a>
           <figcaption>
-            <section><strong><b>1</b>两个数字有何区别？</strong>四条日志触发检测，六条相关日志用于对照。<img src="../images/iam-view-logs1.png" width="645" height="240" loading="lazy" alt="两个数字有何区别？" /></section>
-            <section><strong><b>2</b>从下往上看</strong>相同调用约每两分钟出现一次。这里只拼接了时间和操作名称两列。<img src="../images/iam-view-logs2.png" width="708" height="531" loading="lazy" alt="从下往上看" /></section>
+            <section><strong><b>1</b>两个数字有何区别？</strong>四条日志触发检测，六条相关日志用于对照。<img src="../images/iam-view-logs1.png?v=20261231a" width="645" height="240" loading="lazy" alt="两个数字有何区别？" /></section>
+            <section><strong><b>2</b>从下往上看</strong>相同调用约每两分钟出现一次。这里只拼接了时间和操作名称两列。<img src="../images/iam-view-logs2.png?v=20261231a" width="708" height="531" loading="lazy" alt="从下往上看" /></section>
           </figcaption>
         </figure>
         <p>首次和末次观测时间为 23:37:59 和 23:44:23。预览还包括 23:34 和 23:36 的调用。约两分钟的间隔提示我们核查自动任务，但不能证明操作已获批准。</p>
