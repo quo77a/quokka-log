@@ -56,6 +56,12 @@
         <p>
           OWASP는 이 항목에서 <em>"로깅과 모니터링이 없으면 공격과 침해를 탐지할 수 없고, 알람(Alerting)이 없으면 보안 사고가 났을 때 빠르고 효과적으로 대응하기가 매우 어렵다"</em>고 명시한다. 코드와 오픈소스, 클라우드 설정의 모든 빈틈을 100% 원천 차단해 '절대 뚫리지 않는 성벽'을 쌓는 것은 현실적으로 불가능에 가깝다. 그래서 현대 소프트웨어 보안은 사전에 막는 것만큼이나 <strong>공격이나 침해가 시작됐을 때 몇 달 뒤가 아니라 실시간·준실시간으로 얼마나 빨리 알아차리고 대응을 시작하느냐</strong>가 핵심이다.
         </p>
+        <figure>
+          <a href="../images/owasp-a09-2025.png?v=20261231b" target="_blank" rel="noopener" style="display:block;cursor:zoom-in">
+            <img src="../images/owasp-a09-2025.png?v=20261231b" width="865" height="724" alt="OWASP Top 10:2025 A09 Security Logging and Alerting Failures 원문 캡처" style="border:1px solid #dfe3e8;border-radius:12px" />
+          </a>
+          <figcaption>OWASP Top 10:2025 공식 리포트의 A09 항목 원문 — 'Monitoring'에서 'Alerting'으로 개명된 배경과 빠른 탐지·알람의 필요성 (<a class="squiggly" href="https://top10.owasp.org/2025/A09_2025-Security_Logging_and_Alerting_Failures/" target="_blank" rel="noopener">원문 보기 ↗</a>)</figcaption>
+        </figure>
         <p>
           결국 보안을 처음 시작하는 팀에게 가장 중요한 첫걸음은 완벽한 방어벽을 한 번에 세우는 것이 아니라, <strong>이상 징후를 기록하고 탐지해 알람으로 이어주는 최소한의 '탐지·대응 시스템'을 만드는 것</strong>이다. Sales Engineer로 현장에서 여러 팀을 만나다 보면 방화벽·WAF·스캐너·SIEM 같은 낯선 용어 앞에서 어디서부터 시작할지 막막해하는 경우가 많다. 이 글은 그런 팀을 위해 <strong>위협의 종류 → 탐지용 데이터 타입 → 실제 솔루션 화면에서의 탐지·트리아지·조사 흐름</strong> 순으로 보안의 기본 지도를 정리했다.
         </p>
@@ -179,7 +185,7 @@
 
         <h2>Reference</h2>
         <ul>
-          <li><a class="squiggly" href="https://owasp.org/Top10/" target="_blank" rel="noopener">OWASP Top 10 — Official Documentation (A09: Security Logging and Alerting Failures)</a></li>
+          <li><a class="squiggly" href="https://top10.owasp.org/2025/A09_2025-Security_Logging_and_Alerting_Failures/" target="_blank" rel="noopener">OWASP Top 10:2025 — A09:2025 Security Logging &amp; Alerting Failures (Official Report)</a></li>
           <li><a class="squiggly" href="https://www.cve.org/" target="_blank" rel="noopener">CVE Program — Common Vulnerabilities and Exposures</a></li>
           <li>MITRE ATT&amp;CK — T1098 Account Manipulation / T1098.003 Additional Cloud Roles</li>
           <li>NIST CSF 2.0 — RS.MA-02·03(검증과 우선순위), RS.AN-03(경위와 원인 분석)</li>
@@ -194,6 +200,12 @@
         <p>
           In the latest <strong>OWASP Top 10:2025</strong> report, category #9 was renamed from <em>Security Logging and Monitoring Failures</em> (2021) to <strong><code>A09:2025 — Security Logging and Alerting Failures</code></strong> to emphasize triggering active responses. As OWASP puts it, <em>"Without logging and monitoring, attacks and breaches cannot be detected, and without alerting it is very difficult to respond quickly and effectively during a security incident."</em>
         </p>
+        <figure>
+          <a href="../images/owasp-a09-2025.png?v=20261231b" target="_blank" rel="noopener" style="display:block;cursor:zoom-in">
+            <img src="../images/owasp-a09-2025.png?v=20261231b" width="865" height="724" alt="OWASP Top 10:2025 A09 Security Logging and Alerting Failures official report excerpt" style="border:1px solid #dfe3e8;border-radius:12px" />
+          </a>
+          <figcaption>Official OWASP Top 10:2025 A09 report highlighting the shift to Alerting and rapid incident response (<a class="squiggly" href="https://top10.owasp.org/2025/A09_2025-Security_Logging_and_Alerting_Failures/" target="_blank" rel="noopener">Source ↗</a>)</figcaption>
+        </figure>
         <p>
           Preventing 100% of breaches across code, open-source dependencies, and cloud infrastructure is nearly impossible. What separates resilient teams is how quickly they detect and alert on active attacks—in minutes rather than months—which is why <strong>building a basic detection and alerting system</strong> matters from day one. This guide maps out the fundamentals for teams starting from scratch: <strong>threat categories, telemetry data types, and a real Signal → Triage → Investigate walkthrough</strong>.
         </p>
@@ -279,6 +291,12 @@
         <p>
           在最新的 <strong>OWASP Top 10:2025</strong> 报告中，第 9 项已从 2021 年版的<em>安全日志与监控不足</em>更名为 <strong><code>A09:2025 — Security Logging and Alerting Failures（安全日志与告警失效）</code></strong>，专门强调通过告警触发及时响应。OWASP 明确指出：没有日志和监控就无法发现攻击与入侵，没有告警则很难在安全事件发生时快速有效地处置。
         </p>
+        <figure>
+          <a href="../images/owasp-a09-2025.png?v=20261231b" target="_blank" rel="noopener" style="display:block;cursor:zoom-in">
+            <img src="../images/owasp-a09-2025.png?v=20261231b" width="865" height="724" alt="OWASP Top 10:2025 A09 官方报告原文截图" style="border:1px solid #dfe3e8;border-radius:12px" />
+          </a>
+          <figcaption>OWASP Top 10:2025 官方报告 A09 原文截图：强调从监控升级为及时告警与快速响应（<a class="squiggly" href="https://top10.owasp.org/2025/A09_2025-Security_Logging_and_Alerting_Failures/" target="_blank" rel="noopener">查看原文 ↗</a>）</figcaption>
+        </figure>
         <p>
           试图在代码、开源依赖和云配置上做到 100% 永不被攻破几乎不现实，因此<strong>建立一套能够尽早发现异常并触发告警的检测系统</strong>至关重要。本文面向初次搭建安全能力的开发与运维团队，按<strong>威胁分类 → 检测数据类型 → 真实界面中的检测、研判与调查流程</strong>梳理核心基础概念。
         </p>
