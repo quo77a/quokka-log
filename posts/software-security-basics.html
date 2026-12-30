@@ -89,27 +89,35 @@
           예를 들어 웹 공격자가 취약한 API를 통해 컨테이너 내부 쉘을 따냈다고 해보자. <strong>Log</strong>와 <strong>Trace/Span</strong>으로는 어떤 HTTP 요청이 들어와 취약한 코드를 탔는지 확인하고, <strong>Kernel Event</strong>로는 그 직후 컨테이너 안에서 비정상적으로 <code>/bin/sh</code>나 외부 소켓 연결이 실행된 순간을 잡아낼 수 있다.
         </p>
 
-        <h2>3. 탐지하고 처리하는 흐름 — Signal · Triage · Investigate</h2>
-        <p>
-          데이터를 아무리 열심히 모아도 쌓아두기만 하면 비싼 저장소에 불과하다. 수집된 원시 데이터(Log, Event, Trace, Device, Kernel Event)가 실제 보안 대응으로 이어지려면 체계적인 처리 파이프라인이 필요하다.
-        </p>
+        <h2>3. 권한 정책이 바뀌었다. 이게 보안 사고일까?</h2>
+        <p>새로 합류한 동료에게 프로젝트 접근 권한을 줬다고 해보자. 반대로, 모르는 계정에 관리자 권한이 생겼다면 어떨까? 두 경우 모두 보안 화면에는 똑같이 <strong>“IAM 정책이 변경됐다”</strong>는 한 줄이 뜰 수 있다. 이 한 줄에서 어떻게 두 상황을 구분할 수 있을까?</p>
+        <p>여기서 용어를 잠깐 짚고 넘어가자. Datadog은 탐지 규칙에 걸린 결과를 <strong>Signal</strong>이라고 부른다. 반면 <strong>Triage</strong>는 무엇을 먼저 확인할지 판단하는 일이고, <strong>Investigate</strong>는 근거를 찾아 실제로 무슨 일이 있었는지 조사하는 일이다. 둘 다 보안 현장에서 널리 쓰이지만, 이 세 단어가 한 세트로 정해진 업계 표준은 아니다.</p>
         <figure>
           <img src="../images/security-detection-pipeline.png?v=20261228a" alt="보안 텔레메트리 수집부터 Signal, Triage, Investigate, 대응까지의 파이프라인" />
           <figcaption>보안 데이터 수집부터 Signal 생성, Triage, Investigate로 이어지는 탐지·대응 흐름 (직접 제작한 개념도)</figcaption>
         </figure>
-        <ul>
-          <li><strong>Signal (시그널 생성)</strong>: 수많은 로그와 이벤트 속에서 탐지 규칙(Detection Rule)이나 이상 탐지 조건에 걸려 <em>"이건 단순 장애가 아니라 보안 의심 징후다"</em>라고 생성되는 알람 단위다. (예: 1분 동안 로그인 50회 실패 후 갑자기 성공, 운영 컨테이너 안에서 <code>/etc/shadow</code> 파일 조회)</li>
-          <li><strong>Triage (트리아지 — 분류 및 우선순위 결정)</strong>: 올라온 Signal이 실제 공격(True Positive)인지, 사내 배치 작업이나 정상 배포로 인한 오탐(False Positive)인지 빠르게 가려내고 심각도(Critical ~ Low)를 판단하는 단계다. Triage 기준이 없으면 알람 피로(Alert Fatigue)로 팀이 금세 지쳐버린다.</li>
-          <li><strong>Investigate (상세 조사)</strong>: 실제 위협으로 분류된 Signal을 출발점으로 <strong>초기 침투 경로, 공격자가 건드린 영향 범위(Blast Radius), 유출 여부</strong>를 로그·트레이스·커널 이벤트 타임라인으로 역추적하는 과정이다.</li>
-          <li><strong>Respond &amp; Remediate (차단 및 재발 방지)</strong>: 공격 IP·계정 차단, 탈취된 자격 증명 폐기, 취약한 패키지 패치 후, 같은 패턴을 다음엔 더 정확히 잡도록 탐지 규칙을 다듬는다.</li>
-        </ul>
-        <pre><code>Raw Telemetry (Log · Event · Trace · Device · Kernel Event)
-    ↓  Detection Rules / Anomaly Detection
-Security Signal   ("의심스러운 보안 징후 포착")
-    ↓  Triage         ("오탐 제거 · 심각도 우선순위 분류")
-Investigate       ("침투 경로 · 영향 범위 타임라인 역추적")
-    ↓  Respond
-차단 · 패치 · 탐지 규칙 고도화</code></pre>
+        <h3>Signal · 무엇이 감지됐을까?</h3>
+        <p>Datadog 데모 환경의 Security Signals 목록에서 한 건을 열어봤다. IAM 정책은 쉽게 말해 ‘누가 어떤 자원에 어떤 권한을 갖는지’를 정하는 규칙이다. 아래 제목에는 정책이 바뀌었다고만 나오지, 누구에게 어떤 권한이 생겼는지는 나오지 않는다.</p>
+        <figure>
+          <img src="../images/iam-signal.png" width="615" height="66" loading="lazy" alt="INFO로 표시된 Google Cloud IAM policy modified 시그널" />
+          <figcaption>① 목록에서 심각도와 제목을 읽는다. INFO는 이 탐지 규칙이 부여한 등급이다.</figcaption>
+        </figure>
+        <p>이 규칙은 Google Cloud 감사 로그에서 정책을 설정하는 <code>SetIamPolicy</code> 호출을 찾는다. 승인된 작업도 이 조건에 해당한다. <strong>정상 작업을 정확히 감지한 것과 탐지가 틀린 것은 다르다.</strong></p>
+        <h3>Triage · 지금 누가 확인해야 할까?</h3>
+        <p>상세 화면을 열어보니 조건에 맞는 로그가 4건이다. 아래의 <code>query a &gt; 0</code>은 조건에 맞는 로그가 한 건만 있어도 탐지한다는 뜻이다. 공격이 네 번 성공했다는 이야기가 아니다.</p>
+        <figure>
+          <img src="../images/iam-triage.png" width="676" height="131" loading="lazy" alt="규칙에 일치한 로그 4건과 Triage 영역의 OPEN, Assign Signal" />
+          <figcaption>② 왼쪽은 탐지 이유, 오른쪽은 검토 상태와 담당자 지정 메뉴다.</figcaption>
+        </figure>
+        <p>목록의 <code>INFO</code>와 여기의 <code>OPEN</code>은 서로 다른 질문에 답한다. 앞은 “규칙이 매긴 심각도는?”, 뒤는 “검토 상태는?”이다. 나라면 먼저 운영 프로젝트인지, 같은 시간에 승인된 변경이 있었는지 확인한다. 운영 권한이 바뀌었는데 작업 기록이 없다면 INFO라도 담당자를 정해 우선 조사한다.</p>
+        <h3>Investigate · 로그가 4건인데 왜 6줄이 보일까?</h3>
+        <p>같은 시그널에서 <strong>Related Logs</strong>를 열어보자. 상단에는 <code>Triggered on: 4 logs</code>, 표 위에는 <code>Previewing 6 related logs</code>라고 적혀 있다. 탐지에 쓰인 로그 수와 조사할 때 함께 보여주는 로그 수가 다르다.</p>
+        <figure>
+          <img src="../images/iam-logs.png" width="851" height="439" loading="lazy" alt="Related Logs의 탐지 로그 4건, 관련 로그 6건 및 SetIamPolicy 호출 시각" />
+          <figcaption>③ 위쪽의 시간 범위와 아래 표의 시각, EVT.NAME 열을 비교해 보자. 식별 정보가 있는 열은 제외했다.</figcaption>
+        </figure>
+        <p>시그널에 표시된 최초·마지막 시각은 23:37:59와 23:44:23이다. 표에는 그보다 이른 23:34와 23:36의 호출도 보인다. 여섯 줄 모두 <code>SetIamPolicy</code>이고 약 2분 간격이다. 자동화 작업일 가능성을 떠올릴 수 있지만, 간격만으로 정상이라고 결론 내릴 수는 없다.</p>
+        <p><strong>그래서 이 건은 사고였을까?</strong> 여기까지 확인한 건 정책 설정 호출이 반복됐다는 사실뿐이다. 다음엔 감사 로그의 변경 내역에서 누가 누구에게 어떤 역할을 추가하거나 회수했는지 확인하고, 승인 기록과 대조한다. 일치하면 그 근거를 남기고 검토를 마친다. 승인되지 않은 권한이 확인되면 담당자와 함께 권한을 바로잡고, 그사이 해당 권한이 사용됐는지도 조사한다.</p>
 
         <h2>4. OWASP Top 10이 강조하는 '빠른 인지' — 작더라도 지금 시작해야 하는 이유</h2>
         <p>
@@ -134,7 +142,7 @@ Investigate       ("침투 경로 · 영향 범위 타임라인 역추적")
         <ol>
           <li>소프트웨어 보안 위협은 크게 <strong>코드·아키텍처 취약점(OWASP Top 10), 알려진 패키지 결함(CVE), 인프라 설정 오류·런타임 침투</strong>로 나눠 바라보면 전체 그림이 잡힌다.</li>
           <li>위협을 놓치지 않으려면 단일 데이터가 아니라 <strong>Log, Event, Trace/Span, Device, Kernel Event</strong>를 계층별로 조합해 봐야 한다.</li>
-          <li>수집된 데이터는 <strong>Signal 생성 → Triage(오탐 분류·우선순위) → Investigate(침투 경로·영향 범위 추적) → 차단·패치</strong> 프로세스를 거쳐야 실제 방어력으로 이어진다.</li>
+          <li>수집된 데이터는 <strong>Signal 생성 → Triage(우선순위 판단) → Investigate(사실관계와 영향 범위 조사) → 필요에 따른 대응</strong> 프로세스를 거쳐야 실제 방어력으로 이어진다.</li>
           <li>OWASP Top 10이 강조하듯 완벽히 안 뚫리는 것만큼 <strong>빠르게 알아차리는 것</strong>이 중요하므로, 작더라도 지금 바로 기본 탐지·알람 체계를 갖춰두는 것이 최선의 시작이다.</li>
         </ol>
         <p>
@@ -145,6 +153,8 @@ Investigate       ("침투 경로 · 영향 범위 타임라인 역추적")
         <ul>
           <li><a class="squiggly" href="https://owasp.org/Top10/" target="_blank" rel="noopener">OWASP Top 10 — Official Documentation (A09: Security Logging and Alerting Failures)</a></li>
           <li><a class="squiggly" href="https://www.cve.org/" target="_blank" rel="noopener">CVE Program — Common Vulnerabilities and Exposures</a></li>
+          <li>NIST CSF 2.0 — RS.MA-02·03(검증과 우선순위), RS.AN-03(경위와 원인 분석)</li>
+          <li>Datadog Cloud SIEM — Signals Explorer, Google Cloud IAM policy modified 규칙의 Playbook. 데모 화면에서 설명에 필요한 영역만 발췌해 재배치했다.</li>
           <li>본문에 포함된 보안 탐지·대응 파이프라인 개념도는 글의 이해를 돕기 위해 직접 제작했다.</li>
         </ul>
       </div>
@@ -177,16 +187,34 @@ Investigate       ("침투 경로 · 영향 범위 타임라인 역추적")
           <li><strong>Kernel Events</strong>: OS-level signals (via eBPF) catching reverse shells, privilege escalation, and sensitive file reads even when application logs are bypassed.</li>
         </ul>
 
-        <h2>3. From Raw Data to Action — Signal, Triage, and Investigate</h2>
+        <h2>3. An IAM policy changed. Is that an incident?</h2>
+        <p>Onboarding a teammate and granting an unknown account admin rights can produce the same title. Datadog calls a detection result a Signal. Triage and investigation are common security practices, not a mandatory three-step standard.</p>
         <figure>
           <img src="../images/security-detection-pipeline.png?v=20261228a" alt="Software Security Detection and Response Pipeline" />
           <figcaption>End-to-end flow from Security Telemetry to Signal, Triage, and Investigate (Diagram created by author)</figcaption>
         </figure>
-        <ul>
-          <li><strong>Signal</strong>: An actionable security alert triggered when detection rules or anomaly detectors flag suspicious behavior across raw telemetry.</li>
-          <li><strong>Triage</strong>: Quickly separating true attacks from false positives and prioritizing by severity to avoid alert fatigue.</li>
-          <li><strong>Investigate</strong>: Tracing the initial entry point, blast radius, and affected data across correlated logs, traces, and kernel timelines before blocking and patching.</li>
-        </ul>
+        <h3>Signal · What was detected?</h3>
+        <p>This Datadog demo rule looks for Google Cloud policy-setting calls in audit logs.</p>
+        <figure>
+          <img src="../images/iam-signal.png" width="615" height="66" loading="lazy" alt="Google Cloud IAM policy modified at INFO severity" />
+          <figcaption>① Read the severity and title.</figcaption>
+        </figure>
+        <p>An approved change can match the rule too. A match alone does not establish compromise.</p>
+        <h3>Triage · Who should review it?</h3>
+        <p>The rule requires more than zero matches. Four matching logs do not mean four successful attacks.</p>
+        <figure>
+          <img src="../images/iam-triage.png" width="676" height="131" loading="lazy" alt="Four matches and an open signal" />
+          <figcaption>② Rule details and assignment controls.</figcaption>
+        </figure>
+        <p>INFO is severity; OPEN is review status. Prioritize an unexplained production change and assign a reviewer.</p>
+        <h3>Investigate · Why six rows?</h3>
+        <p>Related Logs distinguishes four triggering logs from six preview rows.</p>
+        <figure>
+          <img src="../images/iam-logs.png" width="851" height="439" loading="lazy" alt="Six SetIamPolicy calls in Related Logs" />
+          <figcaption>③ Compare the timestamps and EVT.NAME. Identifying columns are omitted.</figcaption>
+        </figure>
+        <p>The first and last observations span 23:37:59–23:44:23. The preview also includes 23:34 and 23:36. Two-minute spacing suggests checking for automation, not assuming it was authorized.</p>
+        <p>Compare the actor, affected principals and role changes with the approved request. Document a match; if unauthorized access was granted, correct it and check for subsequent use.</p>
 
         <h2>4. Why Starting Small Matters — The OWASP Top 10 Lesson</h2>
         <p>
@@ -229,16 +257,34 @@ Investigate       ("침투 경로 · 영향 범위 타임라인 역추적")
           <li><strong>Kernel Event（内核事件）</strong>：借助 eBPF 在内核层实时捕获反弹 Shell、敏感文件读取与容器逃逸，即使攻击者绕过应用日志也无处遁形。</li>
         </ul>
 
-        <h2>3. 从数据到处置 —— Signal、Triage 与 Investigate</h2>
+        <h2>3. IAM 政策变了，就一定是安全事件吗？</h2>
+        <p>给新同事开通权限和给陌生账号授予管理员权限，可能显示相同的标题。Datadog 把检测结果称为 Signal。初步研判和调查是业内常见的工作，但这三个词并不构成固定的行业标准流程。</p>
         <figure>
           <img src="../images/security-detection-pipeline.png?v=20261228a" alt="软件安全检测与响应流程示意图" />
           <figcaption>从安全遥测数据到 Signal、Triage 与 Investigate 的处理闭环（作者自制示意图）</figcaption>
         </figure>
-        <ul>
-          <li><strong>Signal（安全信号）</strong>：检测规则或异常引擎在海量遥测中识别出的高价值可疑告警。</li>
-          <li><strong>Triage（分诊与优先级判断）</strong>：快速区分真实攻击与误报，按严重程度排序，避免告警疲劳。</li>
-          <li><strong>Investigate（溯源调查）</strong>：关联日志、链路与内核事件时间线，查明初始入侵入口与爆炸半径（Blast Radius），随后完成封禁、修复与规则加固。</li>
-        </ul>
+        <h3>Signal · 检测到了什么？</h3>
+        <p>这条 Datadog 演示规则在 Google Cloud 审计日志里查找设置权限政策的调用。</p>
+        <figure>
+          <img src="../images/iam-signal.png" width="615" height="66" loading="lazy" alt="INFO 级别的 IAM 政策变更信号" />
+          <figcaption>① 先看级别和标题。</figcaption>
+        </figure>
+        <p>经过审批的操作也会触发规则。命中并不等于入侵。</p>
+        <h3>Triage · 谁需要先处理？</h3>
+        <p>规则只要求匹配数量大于零。四条匹配日志并不意味着四次攻击成功。</p>
+        <figure>
+          <img src="../images/iam-triage.png" width="676" height="131" loading="lazy" alt="四条匹配日志及待处理状态" />
+          <figcaption>② 左侧是触发条件，右侧是处理状态和分配入口。</figcaption>
+        </figure>
+        <p>INFO 是严重级别，OPEN 是处理状态。若生产环境的变更没有对应的审批记录，应优先安排负责人核查。</p>
+        <h3>Investigate · 为什么有六行？</h3>
+        <p>Related Logs 显示四条触发日志，预览中却有六条相关日志。</p>
+        <figure>
+          <img src="../images/iam-logs.png" width="851" height="439" loading="lazy" alt="六次 SetIamPolicy 调用" />
+          <figcaption>③ 对照时间和 EVT.NAME 列。已移除含身份信息的列。</figcaption>
+        </figure>
+        <p>首次和末次观测时间为 23:37:59 和 23:44:23。预览还包括 23:34 和 23:36 的调用。约两分钟的间隔提示我们核查自动任务，但不能证明操作已获批准。</p>
+        <p>将操作人、授权对象和角色变更与审批记录对照。一致则记录依据；若确认存在未经批准的授权，应纠正权限并核查后续使用情况。</p>
 
         <h2>4. OWASP Top 10 的启示：尽早建立最小可用的安全体系</h2>
         <p>
