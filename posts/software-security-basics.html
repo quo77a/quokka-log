@@ -99,21 +99,21 @@
         <h3>Signal · 무엇이 감지됐을까?</h3>
         <p>Datadog 데모 환경의 Security Signals 목록에서 한 건을 열어봤다. IAM 정책은 쉽게 말해 ‘누가 어떤 자원에 어떤 권한을 갖는지’를 정하는 규칙이다. 아래 제목에는 정책이 바뀌었다고만 나오지, 누구에게 어떤 권한이 생겼는지는 나오지 않는다.</p>
         <figure>
-          <img src="../images/iam-signal.png" width="615" height="66" loading="lazy" alt="INFO로 표시된 Google Cloud IAM policy modified 시그널" />
+          <img src="../images/iam-signal.png" width="615" height="122" loading="lazy" alt="INFO로 표시된 Google Cloud IAM policy modified 시그널" />
           <figcaption>① 목록에서 심각도와 제목을 읽는다. INFO는 이 탐지 규칙이 부여한 등급이다.</figcaption>
         </figure>
         <p>이 규칙은 Google Cloud 감사 로그에서 정책을 설정하는 <code>SetIamPolicy</code> 호출을 찾는다. 승인된 작업도 이 조건에 해당한다. <strong>정상 작업을 정확히 감지한 것과 탐지가 틀린 것은 다르다.</strong></p>
         <h3>Triage · 지금 누가 확인해야 할까?</h3>
         <p>상세 화면을 열어보니 조건에 맞는 로그가 4건이다. 아래의 <code>query a &gt; 0</code>은 조건에 맞는 로그가 한 건만 있어도 탐지한다는 뜻이다. 공격이 네 번 성공했다는 이야기가 아니다.</p>
         <figure>
-          <img src="../images/iam-triage.png" width="676" height="131" loading="lazy" alt="규칙에 일치한 로그 4건과 Triage 영역의 OPEN, Assign Signal" />
+          <img src="../images/iam-triage.png" width="676" height="187" loading="lazy" alt="규칙에 일치한 로그 4건과 Triage 영역의 OPEN, Assign Signal" />
           <figcaption>② 왼쪽은 탐지 이유, 오른쪽은 검토 상태와 담당자 지정 메뉴다.</figcaption>
         </figure>
         <p>목록의 <code>INFO</code>와 여기의 <code>OPEN</code>은 서로 다른 질문에 답한다. 앞은 “규칙이 매긴 심각도는?”, 뒤는 “검토 상태는?”이다. 나라면 먼저 운영 프로젝트인지, 같은 시간에 승인된 변경이 있었는지 확인한다. 운영 권한이 바뀌었는데 작업 기록이 없다면 INFO라도 담당자를 정해 우선 조사한다.</p>
         <h3>Investigate · 로그가 4건인데 왜 6줄이 보일까?</h3>
         <p>같은 시그널에서 <strong>Related Logs</strong>를 열어보자. 상단에는 <code>Triggered on: 4 logs</code>, 표 위에는 <code>Previewing 6 related logs</code>라고 적혀 있다. 탐지에 쓰인 로그 수와 조사할 때 함께 보여주는 로그 수가 다르다.</p>
         <figure>
-          <img src="../images/iam-logs.png" width="851" height="439" loading="lazy" alt="Related Logs의 탐지 로그 4건, 관련 로그 6건 및 SetIamPolicy 호출 시각" />
+          <img src="../images/iam-logs.png" width="851" height="495" loading="lazy" alt="Related Logs의 탐지 로그 4건, 관련 로그 6건 및 SetIamPolicy 호출 시각" />
           <figcaption>③ 위쪽의 시간 범위와 아래 표의 시각, EVT.NAME 열을 비교해 보자. 식별 정보가 있는 열은 제외했다.</figcaption>
         </figure>
         <p>시그널에 표시된 최초·마지막 시각은 23:37:59와 23:44:23이다. 표에는 그보다 이른 23:34와 23:36의 호출도 보인다. 여섯 줄 모두 <code>SetIamPolicy</code>이고 약 2분 간격이다. 자동화 작업일 가능성을 떠올릴 수 있지만, 간격만으로 정상이라고 결론 내릴 수는 없다.</p>
@@ -196,21 +196,21 @@
         <h3>Signal · What was detected?</h3>
         <p>This Datadog demo rule looks for Google Cloud policy-setting calls in audit logs.</p>
         <figure>
-          <img src="../images/iam-signal.png" width="615" height="66" loading="lazy" alt="Google Cloud IAM policy modified at INFO severity" />
+          <img src="../images/iam-signal-en.png" width="615" height="122" loading="lazy" alt="Google Cloud IAM policy modified at INFO severity" />
           <figcaption>① Read the severity and title.</figcaption>
         </figure>
         <p>An approved change can match the rule too. A match alone does not establish compromise.</p>
         <h3>Triage · Who should review it?</h3>
         <p>The rule requires more than zero matches. Four matching logs do not mean four successful attacks.</p>
         <figure>
-          <img src="../images/iam-triage.png" width="676" height="131" loading="lazy" alt="Four matches and an open signal" />
+          <img src="../images/iam-triage-en.png" width="676" height="187" loading="lazy" alt="Four matches and an open signal" />
           <figcaption>② Rule details and assignment controls.</figcaption>
         </figure>
         <p>INFO is severity; OPEN is review status. Prioritize an unexplained production change and assign a reviewer.</p>
         <h3>Investigate · Why six rows?</h3>
         <p>Related Logs distinguishes four triggering logs from six preview rows.</p>
         <figure>
-          <img src="../images/iam-logs.png" width="851" height="439" loading="lazy" alt="Six SetIamPolicy calls in Related Logs" />
+          <img src="../images/iam-logs-en.png" width="851" height="495" loading="lazy" alt="Six SetIamPolicy calls in Related Logs" />
           <figcaption>③ Compare the timestamps and EVT.NAME. Identifying columns are omitted.</figcaption>
         </figure>
         <p>The first and last observations span 23:37:59–23:44:23. The preview also includes 23:34 and 23:36. Two-minute spacing suggests checking for automation, not assuming it was authorized.</p>
@@ -266,21 +266,21 @@
         <h3>Signal · 检测到了什么？</h3>
         <p>这条 Datadog 演示规则在 Google Cloud 审计日志里查找设置权限政策的调用。</p>
         <figure>
-          <img src="../images/iam-signal.png" width="615" height="66" loading="lazy" alt="INFO 级别的 IAM 政策变更信号" />
+          <img src="../images/iam-signal-zh.png" width="615" height="122" loading="lazy" alt="INFO 级别的 IAM 政策变更信号" />
           <figcaption>① 先看级别和标题。</figcaption>
         </figure>
         <p>经过审批的操作也会触发规则。命中并不等于入侵。</p>
         <h3>Triage · 谁需要先处理？</h3>
         <p>规则只要求匹配数量大于零。四条匹配日志并不意味着四次攻击成功。</p>
         <figure>
-          <img src="../images/iam-triage.png" width="676" height="131" loading="lazy" alt="四条匹配日志及待处理状态" />
+          <img src="../images/iam-triage-zh.png" width="676" height="187" loading="lazy" alt="四条匹配日志及待处理状态" />
           <figcaption>② 左侧是触发条件，右侧是处理状态和分配入口。</figcaption>
         </figure>
         <p>INFO 是严重级别，OPEN 是处理状态。若生产环境的变更没有对应的审批记录，应优先安排负责人核查。</p>
         <h3>Investigate · 为什么有六行？</h3>
         <p>Related Logs 显示四条触发日志，预览中却有六条相关日志。</p>
         <figure>
-          <img src="../images/iam-logs.png" width="851" height="439" loading="lazy" alt="六次 SetIamPolicy 调用" />
+          <img src="../images/iam-logs-zh.png" width="851" height="495" loading="lazy" alt="六次 SetIamPolicy 调用" />
           <figcaption>③ 对照时间和 EVT.NAME 列。已移除含身份信息的列。</figcaption>
         </figure>
         <p>首次和末次观测时间为 23:37:59 和 23:44:23。预览还包括 23:34 和 23:36 的调用。约两分钟的间隔提示我们核查自动任务，但不能证明操作已获批准。</p>
