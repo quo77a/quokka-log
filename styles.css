@@ -1871,3 +1871,32 @@ article {
     font-size: 1.8rem;
   }
 }
+
+/* AI Draft Notice Banner */
+.article-body .ai-draft-notice {
+  margin: 0 0 28px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: #FFF9EB;
+  border: 1px solid #F3D999;
+  border-left: 4px solid #E5A93B;
+  color: #5C4312;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+/* Giscus Comments Section */
+.giscus-section {
+  margin-top: 64px;
+  padding-top: 36px;
+  border-top: 1px solid var(--hairline);
+}
+
+.giscus-heading {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--grey-900);
+  margin: 0 0 20px;
+  letter-spacing: -0.02em;
+}

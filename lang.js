@@ -128,6 +128,8 @@ function applyLang(lang) {
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.classList.toggle("active", btn.getAttribute("data-set-lang") === safeLang);
   });
+
+  syncGiscusLang(safeLang);
 }
 
 function setCategoryFilter(filter) {
@@ -169,6 +171,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   initGitHubEditSystem();
+  initGiscusComments();
 });
 
 /* =========================================================
@@ -461,4 +464,73 @@ function initGitHubEditSystem() {
       footerLeft.appendChild(editLink);
     }
   }
+}
+
+/* =========================================================
+   Giscus Comments (GitHub Discussions) — Posts & Playbooks
+   ========================================================= */
+const GISCUS_HEADINGS = {
+  ko: "댓글 · 궁금한 점이나 의견을 남겨주세요",
+  en: "Comments · Leave a question or thought",
+  zh: "评论 · 欢迎留言交流"
+};
+
+function toGiscusLang(lang) {
+  return lang === "zh" ? "zh-CN" : (lang === "en" ? "en" : "ko");
+}
+
+function syncGiscusLang(lang) {
+  const safeLang = GISCUS_HEADINGS[lang] ? lang : "ko";
+  const heading = document.querySelector(".giscus-heading");
+  if (heading) {
+    heading.textContent = GISCUS_HEADINGS[safeLang];
+  }
+  const iframe = document.querySelector("iframe.giscus-frame");
+  if (iframe && iframe.contentWindow) {
+    iframe.contentWindow.postMessage(
+      { giscus: { setConfig: { lang: toGiscusLang(safeLang) } } },
+      "https://giscus.app"
+    );
+  }
+}
+
+function initGiscusComments() {
+  const path = window.location.pathname || "";
+  const isCommentable = /\/(posts|playbooks)\/[^/]+\.html$/i.test(path);
+  if (!isCommentable) return;
+  if (document.querySelector(".giscus-section")) return;
+
+  const container = document.querySelector("article") || document.querySelector(".article-wrap");
+  if (!container) return;
+
+  const currentLang = localStorage.getItem("jisu_lang") || "ko";
+
+  const section = document.createElement("section");
+  section.className = "giscus-section";
+  section.setAttribute("aria-label", "Comments");
+
+  const heading = document.createElement("h2");
+  heading.className = "giscus-heading";
+  heading.textContent = GISCUS_HEADINGS[currentLang] || GISCUS_HEADINGS.ko;
+  section.appendChild(heading);
+
+  const script = document.createElement("script");
+  script.src = "https://giscus.app/client.js";
+  script.setAttribute("data-repo", "quo77a/quokka-log");
+  script.setAttribute("data-repo-id", "R_kgDOWJoYNQ");
+  script.setAttribute("data-category", "General");
+  script.setAttribute("data-category-id", "DIC_kwDOWJoYNc4DOz56");
+  script.setAttribute("data-mapping", "pathname");
+  script.setAttribute("data-strict", "0");
+  script.setAttribute("data-reactions-enabled", "1");
+  script.setAttribute("data-emit-metadata", "0");
+  script.setAttribute("data-input-position", "top");
+  script.setAttribute("data-theme", "light");
+  script.setAttribute("data-lang", toGiscusLang(currentLang));
+  script.setAttribute("data-loading", "lazy");
+  script.crossOrigin = "anonymous";
+  script.async = true;
+
+  section.appendChild(script);
+  container.appendChild(section);
 }

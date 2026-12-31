@@ -6,7 +6,7 @@
   <title>AI의 추론이란 무엇일까요? — quokka.log</title>
   <meta name="description" content="Gemini Neon·Helium 모델 차이와 Thinking vs Fast 모드부터, 통계적 추측으로서의 AI 추론, 자체 모델 서빙 시 추적해야 할 KV Cache·GPU HBM·RAM 구조까지 정리한 글" />
   <link rel="icon" type="image/png" href="../images/avatar.png?v=20261228a" />
-  <link rel="stylesheet" href="../styles.css?v=20261228a" />
+  <link rel="stylesheet" href="../styles.css?v=20261231b" />
 </head>
 <body>
   <div class="container">
@@ -38,6 +38,7 @@
 
       <!-- KOREAN -->
       <div class="article-body lang-content active" data-lang="ko">
+        <div class="ai-draft-notice">✍️ 이 글은 AI가 작성한 초안이므로 제 검토를 거치길 기다리고 있습니다.</div>
         <h2>들어가며: 모델과 모드의 차이는 어디서 만들어질까?</h2>
         <p>
           요즘 Gemini를 쓰다 보면 흥미로운 이름들을 마주하게 된다. 밸런스형 프론티어 모델인 <strong>Neon</strong>, 초고속·경량 워크호스로 합류한 <strong>Helium</strong>(기존 Hydrogen을 잇는 모델), 그리고 최상위 체급인 <strong>Carbon</strong>까지 화학 원소 이름으로 모델들이 세분화되어 있다.
@@ -210,6 +211,7 @@ summary = client.interactions.create(
 
       <!-- ENGLISH -->
       <div class="article-body lang-content" data-lang="en">
+        <div class="ai-draft-notice">✍️ This post is an AI-generated draft awaiting my personal review.</div>
         <h2>Introduction: Where Do Model and Mode Differences Come From?</h2>
         <p>
           If you use Gemini today, you encounter chemical-element model names like <strong>Neon</strong> (balanced frontier reasoning), <strong>Helium</strong> (high-speed, cost-efficient successor to Hydrogen), and <strong>Carbon</strong> (heavyweight flagship). On top of picking a model, there is also the choice between <strong>Thinking</strong> and <strong>Fast</strong> modes (exposed in the model picker and API via <code>thinking_level</code>).
@@ -300,6 +302,7 @@ summary = client.interactions.create(
 
       <!-- CHINESE -->
       <div class="article-body lang-content" data-lang="zh">
+        <div class="ai-draft-notice">✍️ 本文为 AI 生成的初稿，目前正在等待作者本人审核。</div>
         <h2>引言：不同模型与模式的差异究竟从何而来？</h2>
         <p>
           如今使用 Gemini 时，我们会看到以化学元素命名的模型阵容：均衡主力旗舰 <strong>Neon</strong>、主打高速低成本的新主力 <strong>Helium</strong>（接替 Hydrogen），以及超重型长程推理模型 <strong>Carbon</strong>。而在选定模型之外，还有 <strong>Thinking（思考）</strong> 与 <strong>Fast（快速）</strong> 模式（即模型选择器与 API 中的 <code>thinking_level</code>）。
@@ -405,6 +408,6 @@ summary = client.interactions.create(
       </div>
     </footer>
   </div>
-  <script src="../lang.js?v=20261228a"></script>
+  <script src="../lang.js?v=20261231b"></script>
 </body>
 </html>
